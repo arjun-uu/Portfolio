@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiMail, FiSend, FiUser, FiMapPin, FiMessageSquare } from 'react-icons/fi';
+import { FiMail, FiSend, FiUser, FiMapPin, FiMessageSquare, FiDownload } from 'react-icons/fi';
 import { siteConfig } from '../../constants/site';
 import { SectionHeading } from '../../components/common/SectionHeading';
 import { Card } from '../../components/common/Card';
@@ -116,22 +116,26 @@ export function ContactPage() {
 
         {/* Right Column: Connection Specs & Social Profiles consolidated in a single card to match layout height */}
         <div className="md:col-span-1 flex">
-          <Card hoverGlow={false} className="w-full border border-brand-border-dark bg-brand-bg-panel/40 p-6 flex flex-col justify-between gap-6 font-mono">
+          <Card hoverGlow={false} className="w-full border border-brand-border-dark bg-brand-bg-panel/40 p-6 flex flex-col justify-center gap-8 font-mono">
             {/* Top section: Connection Specs */}
             <div className="flex flex-col gap-4">
               <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">// CONNECTION SPECS</h3>
               
-              <div className="flex flex-col gap-3.5 text-xs text-slate-400">
-                <div className="flex gap-2.5 items-start">
-                  <FiMapPin className="text-brand-accent-secondary mt-0.5 shrink-0" />
+              <div className="flex flex-col gap-4 text-xs text-slate-400">
+                <div className="flex gap-3 items-center">
+                  <div className="p-2 bg-brand-bg-dark border border-brand-border-dark/85 rounded-md text-brand-accent-secondary shrink-0 flex items-center justify-center">
+                    <FiMapPin className="text-base" />
+                  </div>
                   <div className="flex flex-col">
                     <span className="text-white font-bold">Node Location:</span>
                     <span className="text-[11px] font-sans mt-0.5 text-slate-400">{siteConfig.location}</span>
                   </div>
                 </div>
 
-                <div className="flex gap-2.5 items-start">
-                  <FiMail className="text-brand-accent-secondary mt-0.5 shrink-0" />
+                <div className="flex gap-3 items-center">
+                  <div className="p-2 bg-brand-bg-dark border border-brand-border-dark/85 rounded-md text-brand-accent-secondary shrink-0 flex items-center justify-center">
+                    <FiMail className="text-base" />
+                  </div>
                   <div className="flex flex-col">
                     <span className="text-white font-bold">Target Inbound:</span>
                     <a href={`mailto:${siteConfig.email}`} className="text-[11px] text-brand-accent-primary hover:underline mt-0.5 break-all">
@@ -166,6 +170,21 @@ export function ContactPage() {
                   );
                 })}
               </div>
+
+              {/* Download Resume Button */}
+              {siteConfig.resumeUrl && (
+                <div className="pt-2">
+                  <a
+                    href={siteConfig.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-bg-dark border border-brand-accent-primary/50 hover:border-brand-accent-primary rounded text-xs text-brand-accent-primary font-bold hover:bg-brand-accent-primary/10 shadow-sm transition-all select-none"
+                  >
+                    <FiDownload className="text-sm shrink-0" />
+                    <span>DOWNLOAD_RESUME.PDF</span>
+                  </a>
+                </div>
+              )}
             </div>
           </Card>
         </div>

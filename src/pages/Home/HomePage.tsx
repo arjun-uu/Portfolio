@@ -1,6 +1,5 @@
-import React from 'react';
-import { FiArrowRight, FiMail, FiSkipBack, FiPlay, FiPause, FiSkipForward } from 'react-icons/fi';
-import { SiSpotify } from 'react-icons/si';
+import React, { useState } from 'react';
+import { FiArrowRight, FiMail } from 'react-icons/fi';
 import { siteConfig } from '../../constants/site';
 import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
@@ -8,23 +7,30 @@ import { useHome } from './hooks/useHome';
 import { EditorMockup } from './components/EditorMockup';
 import { cn } from '../../utils/cn';
 import { useTheme } from '../../hooks/useTheme';
+import { skillsData } from '../../data/skills';
+import { Badge } from '../../components/common/Badge';
 
 export function HomePage() {
   const { resolvedTheme } = useTheme();
   const {
     navigate,
     quote,
-    stats,
-    isPlaying,
-    togglePlay,
-    nextTrack,
-    prevTrack,
-    currentTrack,
-    currentTimeStr,
-    durationStr,
-    progressPercent
+    stats
   } = useHome();
 
+  const [activeTab, setActiveTab] = useState(skillsData[0]?.id || 'languages');
+
+  const activeCategory = skillsData.find(cat => cat.id === activeTab);
+  const selectedCategorySkills = activeCategory ? activeCategory.skills : [];
+
+  const getSkillLevelColor = (level?: string) => {
+    switch (level) {
+      case 'advanced': return 'primary';
+      case 'intermediate': return 'secondary';
+      case 'beginner': return 'purple';
+      default: return 'outline';
+    }
+  };
 
   return (
     <div className="flex flex-col gap-5 max-w-4xl mx-auto animate-fade-in-up">
@@ -52,8 +58,8 @@ export function HomePage() {
               <h2 className="text-3xl md:text-5xl font-mono font-bold tracking-tight leading-normal pb-2 select-none flex items-center">
                 <span className={cn(
                   "bg-gradient-to-r bg-clip-text text-transparent font-extrabold transition-all duration-300",
-                  resolvedTheme === 'dark' 
-                    ? "from-white via-slate-200 to-brand-accent-primary drop-shadow-[0_0_15px_rgba(16,185,129,0.15)]" 
+                  resolvedTheme === 'dark'
+                    ? "from-white via-slate-200 to-brand-accent-primary drop-shadow-[0_0_15px_rgba(16,185,129,0.15)]"
                     : "from-slate-50 via-slate-200 to-brand-accent-primary"
                 )}>
                   {siteConfig.name}
@@ -105,7 +111,7 @@ export function HomePage() {
       </Card>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
         {stats.map((stat, index) => {
           const Icon = stat.icon;
           return (
@@ -113,23 +119,23 @@ export function HomePage() {
               key={index}
               hoverGlow={true}
               glowColor={stat.glowColor}
-              className="flex items-center gap-4 p-4 border border-brand-border-dark bg-brand-bg-panel relative overflow-hidden group select-none"
+              className="flex items-center gap-3 p-3 border border-brand-border-dark bg-brand-bg-panel relative overflow-hidden group select-none w-full h-full"
             >
-              {/* Left: Icon Outline Wrapper (gray border, dark bg, colored icon) */}
-              <div className="w-12 h-12 rounded-xl border border-slate-700/80 bg-slate-900/40 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5">
-                <Icon className={cn("text-lg", stat.color || "text-white")} />
+              {/* Left: Icon Outline Wrapper */}
+              <div className="w-9 h-9 rounded-lg border border-slate-700/80 bg-slate-900/40 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5">
+                <Icon className={cn("text-base", stat.color || "text-white")} />
               </div>
 
-              {/* Right: Stats text stack */}
-              <div className="flex flex-col text-left font-sans">
-                <span className="text-[10px] md:text-xs text-slate-500 font-mono tracking-wide">
-                  {stat.label}
-                </span>
-                <span className="text-xl md:text-2xl font-extrabold text-white leading-none mt-1">
+              {/* Right: Horizontal Stats content */}
+              <div className="flex flex-wrap items-baseline gap-x-1.5 font-sans min-w-0">
+                <span className="text-lg font-extrabold text-white leading-none tracking-tight">
                   {stat.count}
                 </span>
-                <span className={cn("text-[10px] md:text-xs mt-1", stat.subLabelClass)}>
-                  {stat.subLabel}
+                <span className="text-xs text-slate-400 font-mono tracking-wide">
+                  {stat.label}
+                </span>
+                <span className={cn("text-[10px] font-mono", stat.subLabelClass)}>
+                  ({stat.subLabel})
                 </span>
               </div>
             </Card>
@@ -137,10 +143,10 @@ export function HomePage() {
         })}
       </div>
 
-      {/* Footer Split Grid: Quotes & Spotify Music Player */}
+      {/* Footer Split Grid: Quotes & Current Tech Stack */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Featured Quote Widget */}
-        <Card hoverGlow={false} className="border border-brand-border-dark bg-brand-bg-panel/40 p-4 md:p-5 font-mono text-xs select-none flex flex-col justify-between min-h-[120px]">
+        <Card hoverGlow={false} className="border border-brand-border-dark bg-brand-bg-panel/40 p-4 md:p-5 font-mono text-xs select-none flex flex-col justify-between min-h-[160px]">
           <div>
             <div className="text-brand-accent-secondary font-bold mb-1.5">// DEV QUOTE OF THE DAY</div>
             <p className="text-slate-400 italic font-sans text-xs md:text-sm leading-relaxed">
@@ -152,75 +158,54 @@ export function HomePage() {
           )}
         </Card>
 
-        {/* Music Player Widget */}
-        <Card hoverGlow={false} className="border border-brand-border-dark bg-brand-bg-panel/40 p-4 md:p-5 font-mono text-xs select-none flex flex-col justify-between min-h-[120px] gap-3">
-          {/* Top Line: Spotify Header */}
-          <div className="flex items-center gap-2">
-            <SiSpotify className="text-[#1db954] text-lg animate-pulse" />
-            <span className="text-slate-300 font-bold text-xs uppercase tracking-wider">Now Playing</span>
-            {isPlaying && (
-              <div className="flex items-center gap-0.5 h-3 ml-1 select-none">
-                <span className="w-[2px] bg-[#1db954] rounded-full animate-[pulse_1s_infinite_alternate]" style={{ height: '60%' }} />
-                <span className="w-[2px] bg-[#1db954] rounded-full animate-[pulse_0.8s_infinite_alternate_0.2s]" style={{ height: '95%' }} />
-                <span className="w-[2px] bg-[#1db954] rounded-full animate-[pulse_1.2s_infinite_alternate_0.1s]" style={{ height: '40%' }} />
-              </div>
-            )}
+        {/* Tech Stack Widget */}
+        <Card hoverGlow={true} glowColor="primary" className="border border-brand-border-dark bg-brand-bg-panel/40 p-4 md:p-5 font-mono text-xs select-none flex flex-col justify-between min-h-[160px] gap-3">
+          {/* Top Line: Header */}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="text-brand-accent-primary font-bold">//</span>
+              <span className="text-slate-300 font-bold uppercase tracking-wider text-[11px] md:text-xs">Current Tech Stack</span>
+            </div>
+            <span className="text-[9px] text-slate-500 font-mono">active_env: production</span>
           </div>
 
-          {/* Middle Line: Song details & Controls */}
-          <div className="flex items-center justify-between gap-2">
-            {/* Left: Song Title / Artist */}
-            <div className="flex flex-col text-left min-w-0 flex-1">
-              <span className="text-sm font-bold text-white font-sans truncate">
-                {currentTrack.title}
-              </span>
-              <span className="text-[11px] text-slate-400 font-sans mt-0.5 truncate">
-                {currentTrack.artist}
-              </span>
-            </div>
-
-            {/* Right: Media Controls (Centered buttons layout) */}
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={prevTrack}
-                className="text-slate-400 hover:text-white transition-colors p-1"
-                title="Previous Track"
-              >
-                <FiSkipBack className="text-base" />
-              </button>
-              <button
-                onClick={togglePlay}
-                className="w-8 h-8 rounded-full bg-[#1db954]/10 hover:bg-[#1db954]/20 border border-[#1db954]/30 flex items-center justify-center transition-all hover:scale-105 shrink-0"
-                title={isPlaying ? "Pause" : "Play"}
-              >
-                {isPlaying ? (
-                  <FiPause className="text-xs text-[#1db954]" />
-                ) : (
-                  <FiPlay className="text-xs text-[#1db954] translate-x-[0.5px]" />
-                )}
-              </button>
-              <button
-                onClick={nextTrack}
-                className="text-slate-400 hover:text-white transition-colors p-1"
-                title="Next Track"
-              >
-                <FiSkipForward className="text-base" />
-              </button>
-            </div>
+          {/* Middle Line: Tabs list */}
+          <div className="flex flex-wrap gap-1 border-b border-brand-border-dark pb-2">
+            {skillsData.map((category) => {
+              const Icon = category.icon;
+              const isActive = activeTab === category.id;
+              const shortTitle = category.title.split(' ')[0];
+              return (
+                <button
+                  key={category.id}
+                  onClick={() => setActiveTab(category.id)}
+                  className={cn(
+                    "flex items-center gap-1.5 px-2.5 py-1 rounded text-[10px] md:text-[11px] transition-all border font-mono select-none outline-none",
+                    isActive
+                      ? "bg-brand-accent-primary/10 border-brand-accent-primary/30 text-brand-accent-primary font-bold shadow-[0_0_8px_rgba(16,185,129,0.1)]"
+                      : "bg-transparent border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/20"
+                  )}
+                >
+                  <Icon className="text-[10px] md:text-[11px]" />
+                  <span>{shortTitle}</span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Bottom Line: Real Progress Bar & Timers */}
-          <div className="flex flex-col gap-1.5 select-none">
-            <div className="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-[#1db954] transition-all duration-100 ease-out" 
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-            <div className="flex justify-between text-[9px] text-slate-500 font-mono">
-              <span>{currentTimeStr}</span>
-              <span>{durationStr}</span>
-            </div>
+          {/* Bottom Line: Skills Badge List */}
+          <div className="flex flex-wrap gap-1.5 py-1 flex-grow content-start min-h-[48px]">
+            {selectedCategorySkills.map((skill) => (
+              <Badge
+                key={skill.name}
+                variant={getSkillLevelColor(skill.level)}
+                size="sm"
+                className="select-none hover:scale-105 transition-all duration-200"
+                title={`Level: ${skill.level || 'intermediate'}`}
+              >
+                {skill.name}
+              </Badge>
+            ))}
           </div>
         </Card>
       </div>

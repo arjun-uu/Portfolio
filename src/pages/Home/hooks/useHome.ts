@@ -3,12 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { siteConfig } from '../../../constants/site';
 import { localDevQuotes, Quote } from '../../../data/quotes';
 import { homeStatsData } from '../../../data/homeData';
-import { useAudio } from '../../../context/AudioContext';
 
 export function useHome() {
   const navigate = useNavigate();
   const [quote, setQuote] = useState<Quote>({ text: '', author: '' });
-  const audioContext = useAudio();
 
   useEffect(() => {
     // 1. Instantly select a random quote from our curated local database
@@ -37,16 +35,6 @@ export function useHome() {
     navigate,
     quote,
     stats,
-    availability: siteConfig.availability,
-    isPlaying: audioContext.isPlaying,
-    trackIndex: audioContext.trackIndex,
-    togglePlay: audioContext.togglePlay,
-    nextTrack: audioContext.nextTrack,
-    prevTrack: audioContext.prevTrack,
-    currentTrack: audioContext.currentTrack,
-    tracks: audioContext.tracks,
-    currentTimeStr: audioContext.currentTimeStr,
-    durationStr: audioContext.durationStr,
-    progressPercent: audioContext.progressPercent
+    availability: siteConfig.availability
   };
 }
