@@ -21,6 +21,7 @@ export const skillsData: SkillCategory[] = [
       { name: "C#", level: "intermediate" },
       { name: "SQL", level: "intermediate" },
       { name: "Python", level: "beginner" },
+      { name: "C++", level: "intermediate" },
     ],
   },
 
