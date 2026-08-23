@@ -10,7 +10,7 @@
       (function() {
         try {
           const stored = localStorage.getItem('theme-pref');
-          const theme = stored ? JSON.parse(stored) : 'dark';
+          const theme = stored ? JSON.parse(stored) : 'light';
           if (theme === 'light' || (theme === 'system' && !window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.remove('dark');
           } else {

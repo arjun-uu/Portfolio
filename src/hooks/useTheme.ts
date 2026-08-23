@@ -12,15 +12,15 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useLocalStorage<Theme>('theme-pref', 'dark');
-  const [resolvedTheme, setResolvedTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useLocalStorage<Theme>('theme-pref', 'light');
+  const [resolvedTheme, setResolvedTheme] = useState<'dark' | 'light'>('light');
 
   useEffect(() => {
     const root = window.document.documentElement;
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     const applyTheme = () => {
-      let activeTheme: 'dark' | 'light' = 'dark';
+      let activeTheme: 'dark' | 'light' = 'light';
       
       if (theme === 'system') {
         activeTheme = mediaQuery.matches ? 'dark' : 'light';

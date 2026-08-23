@@ -56,10 +56,24 @@
     --color-glow-cyan: radial-gradient(circle, rgba(6, 182, 212, 0.05) 0%, transparent 70%);
     --color-glow-emerald: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
     --color-glow-purple: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+
+    --color-contrib-0: #ebedf0;
+    --color-contrib-1: #9be9a8;
+    --color-contrib-2: #40c463;
+    --color-contrib-3: #30a14e;
+    --color-contrib-4: #216e39;
+    --color-contrib-border: rgba(27, 31, 35, 0.06);
   }
 
   .dark {
     --color-white: #ffffff;
+
+    --color-contrib-0: #161b22;
+    --color-contrib-1: #0e4429;
+    --color-contrib-2: #006d32;
+    --color-contrib-3: #26a641;
+    --color-contrib-4: #39d353;
+    --color-contrib-border: rgba(240, 246, 252, 0.06);
 
     --color-bg-dark: #05070c;
     --color-bg-panel: #0c0f17;
@@ -187,5 +201,13 @@
 
   .glow-purple {
     background: var(--color-glow-purple);
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { FiArrowRight, FiMail } from 'react-icons/fi';
 import { siteConfig } from '../../constants/site';
 import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
 import { useHome } from './hooks/useHome';
 import { EditorMockup } from './components/EditorMockup';
+import { ActivityMonitor } from './components/ActivityMonitor';
 import { cn } from '../../utils/cn';
 import { useTheme } from '../../hooks/useTheme';
 import { skillsData } from '../../data/skills';
@@ -14,11 +15,30 @@ export function HomePage() {
   const { resolvedTheme } = useTheme();
   const {
     navigate,
-    quote,
     stats
   } = useHome();
 
   const [activeTab, setActiveTab] = useState(skillsData[0]?.id || 'languages');
+
+  const tabsContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = tabsContainerRef.current;
+    if (!container) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      container.scrollLeft += delta;
+    };
+
+    container.addEventListener('wheel', handleWheel, { passive: false });
+    return () => {
+      container.removeEventListener('wheel', handleWheel);
+    };
+  }, []);
+
+
 
   const activeCategory = skillsData.find(cat => cat.id === activeTab);
   const selectedCategorySkills = activeCategory ? activeCategory.skills : [];
@@ -144,71 +164,72 @@ export function HomePage() {
       </div>
 
       {/* Footer Split Grid: Quotes & Current Tech Stack */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Featured Quote Widget */}
-        <Card hoverGlow={false} className="border border-brand-border-dark bg-brand-bg-panel/40 p-4 md:p-5 font-mono text-xs select-none flex flex-col justify-between min-h-[160px]">
-          <div>
-            <div className="text-brand-accent-secondary font-bold mb-1.5">// DEV QUOTE OF THE DAY</div>
-            <p className="text-slate-400 italic font-sans text-xs md:text-sm leading-relaxed">
-              "{quote.text || 'Simplicity is the soul of efficiency.'}"
-            </p>
-          </div>
-          {quote.author && (
-            <span className="text-[10px] text-slate-500 font-mono block mt-2 text-right">— {quote.author}</span>
-          )}
-        </Card>
-
-        {/* Tech Stack Widget */}
-        <Card hoverGlow={true} glowColor="primary" className="border border-brand-border-dark bg-brand-bg-panel/40 p-4 md:p-5 font-mono text-xs select-none flex flex-col justify-between min-h-[160px] gap-3">
-          {/* Top Line: Header */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="text-brand-accent-primary font-bold">//</span>
-              <span className="text-slate-300 font-bold uppercase tracking-wider text-[11px] md:text-xs">Current Tech Stack</span>
-            </div>
-            <span className="text-[9px] text-slate-500 font-mono">active_env: production</span>
-          </div>
-
-          {/* Middle Line: Tabs list */}
-          <div className="flex flex-wrap gap-1 border-b border-brand-border-dark pb-2">
-            {skillsData.map((category) => {
-              const Icon = category.icon;
-              const isActive = activeTab === category.id;
-              const shortTitle = category.title.split(' ')[0];
-              return (
-                <button
-                  key={category.id}
-                  onClick={() => setActiveTab(category.id)}
-                  className={cn(
-                    "flex items-center gap-1.5 px-2.5 py-1 rounded text-[10px] md:text-[11px] transition-all border font-mono select-none outline-none",
-                    isActive
-                      ? "bg-brand-accent-primary/10 border-brand-accent-primary/30 text-brand-accent-primary font-bold shadow-[0_0_8px_rgba(16,185,129,0.1)]"
-                      : "bg-transparent border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/20"
-                  )}
-                >
-                  <Icon className="text-[10px] md:text-[11px]" />
-                  <span>{shortTitle}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Bottom Line: Skills Badge List */}
-          <div className="flex flex-wrap gap-1.5 py-1 flex-grow content-start min-h-[48px]">
-            {selectedCategorySkills.map((skill) => (
-              <Badge
-                key={skill.name}
-                variant={getSkillLevelColor(skill.level)}
-                size="sm"
-                className="select-none hover:scale-105 transition-all duration-200"
-                title={`Level: ${skill.level || 'intermediate'}`}
-              >
-                {skill.name}
-              </Badge>
-            ))}
-          </div>
-        </Card>
-      </div>
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch min-w-0"> 
+  {/* Activity / Contributions Monitor Widget */} 
+  <ActivityMonitor /> 
+ 
+  {/* Tech Stack Widget */} 
+  <Card hoverGlow={true} glowColor="primary" className="border border-brand-border-dark bg-brand-bg-panel/40 p-4 md:p-5 font-mono text-xs select-none flex flex-col h-[240px] gap-3 min-w-0 overflow-hidden"> 
+    {/* Top Line: Header */} 
+    <div className="flex items-center justify-between gap-3 shrink-0"> 
+      <div className="flex items-center gap-2 min-w-0"> 
+        <span className="text-brand-accent-primary font-bold">//</span> 
+        <span className="text-slate-300 font-bold uppercase tracking-wider text-[11px] md:text-xs truncate">Current Tech Stack</span> 
+      </div> 
+      <span className="text-[9px] text-slate-500 font-mono shrink-0">active_env: production</span> 
+    </div> 
+ 
+    {/* Middle Line: Tabs list */} 
+    <div  
+      ref={tabsContainerRef} 
+      className="flex w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden gap-1 border-b border-brand-border-dark pb-2 scrollbar-none shrink-0 touch-pan-x cursor-grab active:cursor-grabbing" 
+      onWheel={(e) => { 
+        if (e.deltaY !== 0) { 
+          e.currentTarget.scrollLeft += e.deltaY; 
+          e.preventDefault(); 
+        } 
+      }} 
+    > 
+      {skillsData.map((category) => { 
+        const Icon = category.icon; 
+        const isActive = activeTab === category.id; 
+        const shortTitle = category.title.split(' ')[0]; 
+        return ( 
+          <button 
+            key={category.id} 
+            onClick={() => setActiveTab(category.id)} 
+            className={cn( 
+              "flex items-center gap-1.5 px-2.5 py-1 rounded text-[10px] md:text-[11px] transition-all border font-mono select-none outline-none shrink-0 whitespace-nowrap", 
+              isActive 
+                ? "bg-brand-accent-primary/10 border-brand-accent-primary/30 text-brand-accent-primary font-bold shadow-[0_0_8px_rgba(16,185,129,0.1)]" 
+                : "bg-transparent border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/20" 
+            )} 
+          > 
+            <Icon className="text-[10px] md:text-[11px]" /> 
+            <span>{shortTitle}</span> 
+          </button> 
+        ); 
+      })} 
+    </div> 
+ 
+    {/* Bottom Line: Skills Badge List */} 
+    <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-2 py-1 content-start scrollbar-thin"> 
+      <div className="flex flex-wrap gap-1.5"> 
+        {selectedCategorySkills.map((skill) => ( 
+          <Badge 
+            key={skill.name} 
+            variant={getSkillLevelColor(skill.level)} 
+            size="sm" 
+            className="select-none hover:scale-105 transition-all duration-200" 
+            title={`Level: ${skill.level || 'intermediate'}`} 
+          > 
+            {skill.name} 
+          </Badge> 
+        ))} 
+      </div> 
+    </div> 
+  </Card> 
+</div>
     </div>
   );
 }
