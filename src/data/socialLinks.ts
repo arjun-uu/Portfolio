@@ -1,5 +1,5 @@
 import { siteConfig } from '../constants/site';
-import { FiGithub, FiLinkedin, FiMail, FiTerminal, FiEdit2 } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiTerminal, FiEdit2 } from 'react-icons/fi';
 import { IconType } from 'react-icons';
 
 export interface SocialLink {

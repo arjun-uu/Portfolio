@@ -15,22 +15,22 @@ export const educationData: EducationItem[] = [
     duration: "2022 - 2026",
     grade: "8.75 CGPA",
     details: [
-      "Specialized in Software Engineering, Full-Stack Web Development, and Distributed Systems.",
-      "Hands-on experience in building performant systems using React, TypeScript, and Node.js.",
-      "Completed projects on web architecture, REST APIs, and database indexing optimizations.",
-      "Active participant in college coding clubs, technical symposiums, and local hackathons."
+      "Focused on software engineering, full-stack development, database systems, and distributed systems.",
+      "Built full-stack applications using React, TypeScript, ASP.NET Core, Entity Framework Core, and SQL Server.",
+      "Developed projects involving REST APIs, authentication, role-based authorization, real-time communication, and database design.",
+      "Worked with Clean Architecture, Git, GitHub, CI/CD, and modern software development practices.",
+      "Explored SignalR, ABP.io, Redux Toolkit, RTK Query, and AI development tools."
     ]
   },
   {
     type: '12th',
     institution: "Gulab Memorial College, Bettiah",
-    degree: "Class XII (BSEB - Non-Medical / Science)",
+    degree: "Class XII (BSEB - Science)",
     duration: "2019 - 2021",
-    grade: "86.6%",
+    grade: "85.2%",
     details: [
-      "Core subjects: Physics, Chemistry, Mathematics, and Computer Science.",
-      "Gained foundational training in C++ programming, data handling, and logical reasoning.",
-      "Represented school in state-level science exhibitions."
+      "Subjects: Physics, Chemistry, Mathematics, English, and Hindi.",
+      "Developed a strong foundation in mathematics, problem-solving, and computer science."
     ]
   },
   {
@@ -40,8 +40,8 @@ export const educationData: EducationItem[] = [
     duration: "2018 - 2019",
     grade: "86.6%",
     details: [
-      "Core subjects: Mathematics, Science, Social Sciences, Languages.",
-      "Awarded School Certificate of Merit for academic excellence."
+      "Subjects: Mathematics, Science, Social Science, English, and Hindi.",
+      "Built a strong foundation in mathematics, science, and analytical reasoning."
     ]
   }
 ];
