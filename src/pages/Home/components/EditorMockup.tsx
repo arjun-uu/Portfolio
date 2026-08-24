@@ -37,7 +37,26 @@ export function EditorMockup() {
           </div>
           
           {/* Code Body */}
-          <div className="flex-1 flex flex-col overflow-x-hidden select-none">
+          <div 
+            contentEditable={true}
+            suppressContentEditableWarning={true}
+            onKeyDown={(e) => {
+              // Allow navigation keys
+              const isNavigation = [
+                'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+                'Home', 'End', 'PageUp', 'PageDown'
+              ].includes(e.key);
+              
+              // Allow copy (C) and select all (A)
+              const isCopyOrSelectAll = (e.ctrlKey || e.metaKey) && ['c', 'a'].includes(e.key.toLowerCase());
+              
+              if (!isNavigation && !isCopyOrSelectAll) {
+                e.preventDefault();
+              }
+            }}
+            className="flex-1 flex flex-col overflow-x-hidden select-text outline-none cursor-text"
+            style={{ caretColor: '#10b981' }}
+          >
             <div><span className="text-slate-500">{`{`}</span></div>
             <div className="pl-3">
               <span className="text-rose-400">"name"</span>
