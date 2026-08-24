@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, KeyboardEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { 
   FiHome, FiCode, FiFolder, FiBookOpen, FiBriefcase, 
-  FiFileText, FiMail, FiGithub, FiSun, FiMoon, FiCornerDownLeft, FiTerminal 
+  FiFileText, FiMail, FiGithub, FiSun, FiMoon, FiCornerDownLeft, FiTerminal, FiAward 
 } from 'react-icons/fi';
 import { siteConfig } from '../../constants/site';
 import { useTheme } from '../../hooks/useTheme';
@@ -66,6 +66,13 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
       category: 'Navigation',
       icon: FiCode,
       action: () => { navigate('/skills'); onClose(); }
+    },
+    {
+      id: 'certifications',
+      name: 'View Certifications & Credentials',
+      category: 'Navigation',
+      icon: FiAward,
+      action: () => { navigate('/certifications'); onClose(); }
     },
     {
       id: 'projects',

@@ -5,7 +5,7 @@ import { StatusBadge } from '../common/StatusBadge';
 
 export function DesktopSidebar() {
   return (
-    <aside className="hidden lg:flex flex-col w-60 bg-brand-bg-panel border-r border-brand-border-dark p-4 gap-6 shrink-0 select-none">
+    <aside className="hidden lg:flex flex-col w-60 bg-brand-bg-panel border-r border-brand-border-dark p-4 gap-6 shrink-0 select-none overflow-y-auto scrollbar-thin">
       {/* Navigation Links */}
       <SidebarNavigation />
 

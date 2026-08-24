@@ -22,7 +22,7 @@ export function ContactPage() {
       {/* Heading */}
       <SectionHeading
         title="contact --send"
-        subtitle="Establish a socket connection. Send me inquiries, contract proposals, or greeting packages."
+        subtitle="Establish a connection. Send me inquiries, contract proposals, or messages."
         icon={FiMail}
         badge="Socket"
       />
@@ -38,7 +38,7 @@ export function ContactPage() {
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="name" className="text-slate-400 font-bold flex items-center gap-1.5 select-none">
                     <FiUser className="text-brand-accent-secondary" />
-                    <span>SENDER_NAME:</span>
+                    <span>Name:</span>
                   </label>
                   <input
                     id="name"
@@ -59,7 +59,7 @@ export function ContactPage() {
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="email" className="text-slate-400 font-bold flex items-center gap-1.5 select-none">
                     <FiMail className="text-brand-accent-secondary" />
-                    <span>SENDER_EMAIL:</span>
+                    <span>Email:</span>
                   </label>
                   <input
                     id="email"
@@ -80,7 +80,7 @@ export function ContactPage() {
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="message" className="text-slate-400 font-bold flex items-center gap-1.5 select-none">
                     <FiMessageSquare className="text-brand-accent-secondary" />
-                    <span>MESSAGE_PAYLOAD:</span>
+                    <span>Message:</span>
                   </label>
                   <textarea
                     id="message"
@@ -89,7 +89,7 @@ export function ContactPage() {
                     value={form.message}
                     onChange={handleInputChange}
                     onBlur={handleBlur}
-                    placeholder="Type your connection details here (min 10 characters)..."
+                    placeholder="Type your message here (min 10 characters)..."
                     className="bg-brand-bg-dark border border-brand-border-dark focus:border-brand-accent-primary/60 focus:ring-1 focus:ring-brand-accent-primary/40 rounded p-2.5 text-white placeholder-slate-600 focus:outline-none resize-none"
                   />
                   {errors.message && (
@@ -107,7 +107,7 @@ export function ContactPage() {
                   rightIcon={<FiSend />}
                   className="w-full sm:w-auto"
                 >
-                  Compile & Send Message
+                  Send Message
                 </Button>
               </div>
             </form>
@@ -127,7 +127,7 @@ export function ContactPage() {
                     <FiMapPin className="text-base" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-white font-bold">Node Location:</span>
+                    <span className="text-white font-bold">Location:</span>
                     <span className="text-[11px] font-sans mt-0.5 text-slate-400">{siteConfig.location}</span>
                   </div>
                 </div>
@@ -137,7 +137,7 @@ export function ContactPage() {
                     <FiMail className="text-base" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-white font-bold">Target Inbound:</span>
+                    <span className="text-white font-bold">Email:</span>
                     <a href={`mailto:${siteConfig.email}`} className="text-[11px] text-brand-accent-primary hover:underline mt-0.5 break-all">
                       {siteConfig.email}
                     </a>
@@ -181,7 +181,7 @@ export function ContactPage() {
                     className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-bg-dark border border-brand-accent-primary/50 hover:border-brand-accent-primary rounded text-xs text-brand-accent-primary font-bold hover:bg-brand-accent-primary/10 shadow-sm transition-all select-none"
                   >
                     <FiDownload className="text-sm shrink-0" />
-                    <span>DOWNLOAD_RESUME.PDF</span>
+                    <span>Download Resume</span>
                   </a>
                 </div>
               )}

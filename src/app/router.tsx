@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from '../components/layout/AppLayout';
 import { HomePage } from '../pages/Home/HomePage';
 import { SkillsPage } from '../pages/Skills/SkillsPage';
+import { CertificationsPage } from '../pages/Certifications/CertificationsPage';
 import { ProjectsPage } from '../pages/Projects/ProjectsPage';
 import { ProjectDetailsPage } from '../pages/Projects/ProjectDetailsPage';
 import { ExperiencePage } from '../pages/Experience/ExperiencePage';
@@ -24,6 +25,10 @@ export const router = createBrowserRouter([
       {
         path: 'skills',
         element: <SkillsPage />
+      },
+      {
+        path: 'certifications',
+        element: <CertificationsPage />
       },
       {
         path: 'projects',
