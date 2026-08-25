@@ -54,13 +54,13 @@ export function HomePage() {
               </p>
             </div>
 
-            <div className="font-mono text-xs flex flex-wrap gap-4 pt-2">
-              <div className="flex items-center gap-2 bg-brand-bg-panelLight border border-brand-border-dark px-3 py-1.5 rounded select-none">
-                <span className="w-2.5 h-2.5 rounded-full bg-brand-accent-primary animate-subtle-pulse" />
+            <div className="font-mono text-[11px] sm:text-xs flex flex-wrap gap-2.5 pt-1">
+              <div className="flex items-center gap-1.5 bg-brand-bg-panelLight border border-brand-border-dark px-2.5 py-1 rounded-md select-none">
+                <span className="w-2 h-2 rounded-full bg-brand-accent-primary animate-subtle-pulse" />
                 <span className="text-slate-400">Status:</span>
                 <span className="text-white font-bold">Open to Work</span>
               </div>
-              <div className="flex items-center gap-2 bg-brand-bg-panelLight border border-brand-border-dark px-3 py-1.5 rounded select-none">
+              <div className="flex items-center gap-1.5 bg-brand-bg-panelLight border border-brand-border-dark px-2.5 py-1 rounded-md select-none">
                 <span className="text-brand-accent-secondary font-bold">@</span>
                 <span className="text-slate-400">Location:</span>
                 <span className="text-white font-bold">{siteConfig.location}</span>
@@ -68,9 +68,10 @@ export function HomePage() {
             </div>
 
             {/* Action CTAs */}
-            <div className="flex flex-wrap gap-3 pt-2 select-none">
+            <div className="flex flex-wrap gap-2 pt-1 select-none">
               <Button
                 variant="primary"
+                size="sm"
                 leftIcon={<FiFolder />}
                 rightIcon={<FiArrowRight />}
                 onClick={() => navigate('/projects')}
@@ -79,6 +80,7 @@ export function HomePage() {
               </Button>
               <Button
                 variant="secondary"
+                size="sm"
                 leftIcon={<FiGithub />}
                 onClick={() => window.open(siteConfig.github, '_blank', 'noopener,noreferrer')}
               >
@@ -87,6 +89,7 @@ export function HomePage() {
               {siteConfig.resumeUrl && (
                 <Button
                   variant="secondary"
+                  size="sm"
                   leftIcon={<FiFileText />}
                   onClick={() => window.open(siteConfig.resumeUrl, '_blank', 'noopener,noreferrer')}
                 >
