@@ -18,11 +18,11 @@ export function Badge({
       className={cn(
         "inline-flex items-center font-mono rounded font-medium tracking-wide transition-colors duration-150",
         {
-          "bg-brand-accent-primary/10 text-brand-accent-primary border border-brand-accent-primary/20": variant === 'primary',
-          "bg-brand-accent-secondary/10 text-brand-accent-secondary border border-brand-accent-secondary/20": variant === 'secondary',
-          "bg-brand-accent-purple/10 text-brand-accent-purple border border-brand-accent-purple/20": variant === 'purple',
-          "bg-brand-accent-orange/10 text-brand-accent-orange border border-brand-accent-orange/20": variant === 'orange',
-          "bg-brand-bg-panelLight text-slate-300 border border-brand-border-dark": variant === 'outline',
+          "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20": variant === 'primary',
+          "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20": variant === 'secondary',
+          "bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20": variant === 'purple',
+          "bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20": variant === 'orange',
+          "bg-brand-bg-panelLight text-slate-300 border border-brand-border-dark dark:border-zinc-800": variant === 'outline',
           "bg-slate-800/50 text-slate-400 border border-transparent": variant === 'gray',
         },
         {

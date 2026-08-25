@@ -26,7 +26,7 @@ export function SectionHeading({
           <span className="text-brand-accent-primary ml-0.5 animate-cursor-blink">_</span>
         </h1>
         {badge && (
-          <span className="ml-2 bg-brand-bg-panelLight text-slate-400 text-[10px] font-semibold px-2 py-0.5 rounded border border-brand-border-dark uppercase tracking-wider">
+          <span className="ml-2 bg-brand-bg-panelLight text-slate-400 text-[10px] font-semibold px-2 py-0.5 rounded border border-brand-border-dark dark:border-zinc-800 uppercase tracking-wider">
             {badge}
           </span>
         )}

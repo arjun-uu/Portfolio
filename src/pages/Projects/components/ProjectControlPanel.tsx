@@ -14,9 +14,9 @@ interface ProjectControlPanelProps {
 
 export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps) {
   return (
-    <Card hoverGlow={false} className="border border-brand-border-dark bg-brand-bg-panel/40 p-5 md:p-6 flex flex-col gap-6 relative select-none font-mono">
+    <Card hoverGlow={false} className="border border-brand-border-dark dark:border-zinc-800 bg-brand-bg-panel/40 p-5 md:p-6 flex flex-col gap-6 relative select-none font-mono">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-brand-border-dark/40">
+      <div className="flex items-center justify-between pb-3 border-b border-brand-border-dark/40 dark:border-zinc-800/40">
         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">// CONTROL PANEL</span>
         <span className="text-[9px] text-slate-500 font-bold uppercase tracking-wider font-mono">ID: {project.id}</span>
       </div>
@@ -30,7 +30,7 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 bg-brand-bg-dark border border-brand-border-dark hover:border-brand-accent-secondary px-4 py-2.5 rounded text-xs text-white hover:bg-slate-900/60 transition-all w-full select-none"
+              className="flex items-center justify-center gap-2 bg-brand-bg-dark border border-brand-border-dark dark:border-zinc-800 hover:border-brand-accent-secondary px-4 py-2.5 rounded text-xs text-white hover:bg-slate-900/60 transition-all w-full select-none"
             >
               <FiGithub className="text-sm text-slate-400" />
               <span>Explore Source Code</span>
@@ -56,12 +56,12 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
       </div>
 
       {/* Divider */}
-      <div className="border-t border-brand-border-dark/40 my-1" />
+      <div className="border-t border-brand-border-dark/40 dark:border-zinc-800/40 my-1" />
 
       {/* System Metrics & Stats Grid */}
       <div className="flex flex-col gap-2.5">
         <span className="text-[9px] text-slate-500 font-bold uppercase tracking-wider font-semibold">// STATS GRID</span>
-        <div className="grid grid-cols-2 gap-[1px] bg-brand-border-dark border border-brand-border-dark rounded-lg overflow-hidden select-none">
+        <div className="grid grid-cols-2 gap-[1px] bg-brand-border-dark dark:bg-zinc-800 border border-brand-border-dark dark:border-zinc-800 rounded-lg overflow-hidden select-none">
           
           {/* Commits */}
           <div className="bg-brand-bg-panel/85 p-2.5 flex items-center justify-between pr-3.5">
@@ -103,7 +103,7 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
       </div>
 
       {/* Divider */}
-      <div className="border-t border-brand-border-dark/40 my-1" />
+      <div className="border-t border-brand-border-dark/40 dark:border-zinc-800/40 my-1" />
 
       {/* Tech Stack Specs */}
       <div className="flex flex-col gap-3">

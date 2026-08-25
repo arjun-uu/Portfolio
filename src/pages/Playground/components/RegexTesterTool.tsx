@@ -164,7 +164,7 @@ export function RegexTesterTool() {
           <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">// Match Capture Logs:</div>
           <div className="flex flex-col gap-1 text-[10px] font-sans">
             {regexMatches.slice(0, 10).map((match, idx) => (
-              <div key={idx} className="bg-brand-bg-panelLight/40 border border-brand-border-dark/50 px-2.5 py-1 rounded flex items-center justify-between font-mono">
+              <div key={idx} className="bg-brand-bg-panelLight/40 border border-brand-border-dark/50 dark:border-zinc-800/40 px-2.5 py-1 rounded flex items-center justify-between font-mono">
                 <span className="text-brand-accent-primary">Match {idx + 1}: "{match[0]}"</span>
                 <span className="text-slate-500">Index: {match.index}</span>
               </div>

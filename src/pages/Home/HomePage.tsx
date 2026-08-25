@@ -16,9 +16,9 @@ export function HomePage() {
   return (
     <div className="flex flex-col gap-5 max-w-4xl mx-auto animate-fade-in-up">
       {/* Hero Terminal Panel */}
-      <Card hoverGlow={false} className="p-0 border border-brand-border-dark overflow-hidden font-mono text-xs md:text-sm">
+      <Card hoverGlow={false} className="p-0 border border-brand-border-dark dark:border-zinc-800 overflow-hidden font-mono text-xs md:text-sm">
         {/* Terminal Header */}
-        <div className="bg-brand-bg-dark/80 px-4 py-2 border-b border-brand-border-dark flex items-center justify-between select-none">
+        <div className="bg-brand-bg-dark/80 px-4 py-2 border-b border-brand-border-dark dark:border-zinc-800 flex items-center justify-between select-none">
           <span className="text-slate-500 font-bold">bash - hero.sh</span>
           <span className="text-slate-600 text-[10px]">utf-8</span>
         </div>
@@ -42,15 +42,15 @@ export function HomePage() {
                   <span className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-accent-secondary bg-clip-text text-transparent">
                     {siteConfig.name}
                   </span>
-                  <span className="font-mono text-[9px] px-2 py-0.5 rounded border border-brand-accent-primary/20 bg-brand-accent-primary/5 text-brand-accent-primary font-bold uppercase tracking-wider animate-subtle-pulse">
+                  <span className="inline-flex items-center align-middle font-mono text-[9px] px-2 py-0.5 rounded border border-emerald-500/20 bg-emerald-500/5 text-brand-accent-primary font-bold uppercase tracking-wider animate-subtle-pulse">
                     sys.active
                   </span>
                 </div>
               </div>
 
-              <h1 className="text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-white leading-normal select-none">
+              <h1 className="text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-white leading-relaxed select-none">
                 <span>Full-Stack Developer building scalable web apps with </span>
-                <span className="inline-block text-brand-accent-primary font-extrabold bg-brand-accent-primary/10 px-2 py-0.5 rounded border border-brand-accent-primary/20 whitespace-nowrap">
+                <span className="inline-flex items-center align-middle text-brand-accent-primary font-extrabold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 whitespace-nowrap my-1">
                   React &amp; .NET
                 </span>
               </h1>
@@ -105,10 +105,10 @@ export function HomePage() {
               key={index}
               hoverGlow={true}
               glowColor={stat.glowColor}
-              className="flex items-center gap-3 p-3 border border-brand-border-dark bg-brand-bg-panel relative overflow-hidden group select-none w-full h-full"
+              className="flex items-center gap-3 p-3 border border-brand-border-dark dark:border-zinc-800 bg-brand-bg-panel relative overflow-hidden group select-none w-full h-full"
             >
               {/* Left: Icon Outline Wrapper */}
-              <div className="w-9 h-9 rounded-lg border border-slate-700/80 bg-slate-900/40 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5">
+              <div className="w-9 h-9 rounded-lg border border-slate-700 dark:border-zinc-800/80 bg-zinc-100/40 dark:bg-zinc-900/40 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5">
                 <Icon className={cn("text-base", stat.color || "text-white")} />
               </div>
 

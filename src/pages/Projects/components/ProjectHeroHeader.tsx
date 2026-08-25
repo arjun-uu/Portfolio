@@ -9,7 +9,7 @@ interface ProjectHeroHeaderProps {
 
 export function ProjectHeroHeader({ project }: ProjectHeroHeaderProps) {
   return (
-    <Card hoverGlow={false} className="border border-brand-border-dark bg-brand-bg-panel/40 p-5 md:p-6 flex flex-col gap-4 relative overflow-hidden">
+    <Card hoverGlow={false} className="border border-brand-border-dark dark:border-zinc-800 bg-brand-bg-panel/40 p-5 md:p-6 flex flex-col gap-4 relative overflow-hidden">
       {/* Decorative corner grid effect */}
       <div className="absolute top-0 right-0 w-24 h-24 subtle-grid opacity-10 pointer-events-none" />
 
@@ -47,7 +47,7 @@ export function ProjectHeroHeader({ project }: ProjectHeroHeaderProps) {
               {project.progress}%
             </span>
           </div>
-          <div className="w-full bg-slate-900 border border-brand-border-dark/60 h-2.5 rounded-full overflow-hidden relative">
+          <div className="w-full bg-slate-900 border border-brand-border-dark/60 dark:border-zinc-800/60 h-2.5 rounded-full overflow-hidden relative">
             <div 
               className={`h-full rounded-full transition-all duration-1000 ${
                 project.status === 'Completed' ? 'bg-gradient-to-r from-emerald-500 to-teal-400 shadow-[0_0_8px_rgba(16,185,129,0.4)]' : 

@@ -206,8 +206,33 @@
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
+
   .scrollbar-none {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  /* Left-to-right dot blink animations */
+  @keyframes blink-dot {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  .animate-blink-1 {
+    animation: blink-dot 2s infinite ease-in-out;
+  }
+
+  .animate-blink-2 {
+    animation: blink-dot 2s infinite ease-in-out;
+    animation-delay: 0.4s;
+  }
+
+  .animate-blink-3 {
+    animation: blink-dot 2s infinite ease-in-out;
+    animation-delay: 0.8s;
   }
 }

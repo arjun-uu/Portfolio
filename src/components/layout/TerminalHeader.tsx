@@ -20,9 +20,9 @@ export function TerminalHeader({ onMenuToggle, onCommandPaletteToggle }: Termina
       <div className="flex items-center gap-3">
         {/* macOS Dots */}
         <div className="flex gap-1.5 mr-2">
-          <span className="w-3 h-3 rounded-full bg-rose-500/80 hover:bg-rose-500 transition-colors cursor-pointer" />
-          <span className="w-3 h-3 rounded-full bg-amber-500/80 hover:bg-amber-500 transition-colors cursor-pointer" />
-          <span className="w-3 h-3 rounded-full bg-emerald-500/80 hover:bg-emerald-500 transition-colors cursor-pointer" />
+          <span className="w-3 h-3 rounded-full bg-[#ff5f56] animate-blink-1 hover:opacity-85 transition-opacity cursor-pointer" />
+          <span className="w-3 h-3 rounded-full bg-[#ffbd2e] animate-blink-2 hover:opacity-85 transition-opacity cursor-pointer" />
+          <span className="w-3 h-3 rounded-full bg-[#27c93f] animate-blink-3 hover:opacity-85 transition-opacity cursor-pointer" />
         </div>
         
         {/* Prompt */}

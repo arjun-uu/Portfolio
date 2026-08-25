@@ -123,7 +123,7 @@ export function ContactPage() {
               
               <div className="flex flex-col gap-4 text-xs text-slate-400">
                 <div className="flex gap-3 items-center">
-                  <div className="p-2 bg-brand-bg-dark border border-brand-border-dark/85 rounded-md text-brand-accent-secondary shrink-0 flex items-center justify-center">
+                  <div className="p-2 bg-brand-bg-dark border border-brand-border-dark/85 dark:border-zinc-800 rounded-md text-brand-accent-secondary shrink-0 flex items-center justify-center">
                     <FiMapPin className="text-base" />
                   </div>
                   <div className="flex flex-col">
@@ -133,7 +133,7 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex gap-3 items-center">
-                  <div className="p-2 bg-brand-bg-dark border border-brand-border-dark/85 rounded-md text-brand-accent-secondary shrink-0 flex items-center justify-center">
+                  <div className="p-2 bg-brand-bg-dark border border-brand-border-dark/85 dark:border-zinc-800 rounded-md text-brand-accent-secondary shrink-0 flex items-center justify-center">
                     <FiMail className="text-base" />
                   </div>
                   <div className="flex flex-col">
@@ -147,7 +147,7 @@ export function ContactPage() {
             </div>
 
             {/* Visual separator */}
-            <div className="border-t border-brand-border-dark/65 w-full" />
+            <div className="border-t border-brand-border-dark/65 dark:border-zinc-800/40 w-full" />
 
             {/* Bottom section: Social Networks */}
             <div className="flex flex-col gap-4">
@@ -162,7 +162,7 @@ export function ContactPage() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-3 py-2 bg-brand-bg-panel border border-brand-border-dark/65 rounded text-slate-400 hover:text-brand-accent-primary hover:border-brand-accent-primary/40 transition-all select-none"
+                      className="flex items-center gap-2 px-3 py-2 bg-brand-bg-panel border border-brand-border-dark/65 dark:border-zinc-800/40 rounded text-slate-400 hover:text-brand-accent-primary hover:border-brand-accent-primary/40 transition-all select-none"
                     >
                       <Icon className="text-sm shrink-0" />
                       <span>{link.name}</span>
@@ -178,7 +178,7 @@ export function ContactPage() {
                     href={siteConfig.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-bg-dark border border-brand-accent-primary/50 hover:border-brand-accent-primary rounded text-xs text-brand-accent-primary font-bold hover:bg-brand-accent-primary/10 shadow-sm transition-all select-none"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-bg-dark border border-brand-accent-primary/50 dark:border-emerald-500/50 hover:border-brand-accent-primary dark:hover:border-emerald-500 rounded text-xs text-brand-accent-primary font-bold hover:bg-brand-accent-primary/10 shadow-sm transition-all select-none"
                   >
                     <FiDownload className="text-sm shrink-0" />
                     <span>Download Resume</span>

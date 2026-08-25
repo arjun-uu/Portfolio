@@ -8,9 +8,9 @@ export function EditorMockup() {
         {/* Window Bar */}
         <div className="bg-brand-bg-panelLight/65 px-4 py-2.5 border-b border-brand-border-dark flex items-center justify-between select-none">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56] animate-blink-1" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] animate-blink-2" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f] animate-blink-3" />
             <span className="text-slate-400 ml-2 font-bold font-sans">developer.ts</span>
           </div>
           <span className="text-slate-500 text-[10px] font-bold">TypeScript</span>
