@@ -33,7 +33,7 @@ export function SkillsPage() {
   );
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl mx-auto animate-fade-in-up">
+    <div className="flex flex-col gap-6 max-w-4xl mx-auto animate-fade-in-up">
       {/* Page Heading */}
       <SectionHeading
         title="skills --list"

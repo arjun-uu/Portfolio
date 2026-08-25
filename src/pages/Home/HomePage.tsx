@@ -35,13 +35,19 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="font-sans flex flex-col gap-3">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500 font-mono select-none">
-                <span>const developer = </span>
-                <span className="text-brand-accent-secondary font-bold">"{siteConfig.name}"</span>
-                <span>;</span>
+            <div className="font-sans flex flex-col gap-4">
+              {/* Creative Cybernetic Name Header */}
+              <div className="flex flex-col gap-0.5 select-none">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-accent-secondary bg-clip-text text-transparent">
+                    {siteConfig.name}
+                  </span>
+                  <span className="font-mono text-[9px] px-2 py-0.5 rounded border border-brand-accent-primary/20 bg-brand-accent-primary/5 text-brand-accent-primary font-bold uppercase tracking-wider animate-subtle-pulse">
+                    sys.active
+                  </span>
+                </div>
               </div>
-              
+
               <h1 className="text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-white leading-normal select-none">
                 <span>Full-Stack Developer building scalable web apps with </span>
                 <span className="inline-block text-brand-accent-primary font-extrabold bg-brand-accent-primary/10 px-2 py-0.5 rounded border border-brand-accent-primary/20 whitespace-nowrap">
@@ -53,20 +59,6 @@ export function HomePage() {
                 Specializing in building high-performance web applications. I combine interactive frontend interfaces with clean, database-driven ASP.NET Core backend APIs.
               </p>
             </div>
-
-            <div className="font-mono text-[11px] sm:text-xs flex flex-wrap gap-2.5 pt-1">
-              <div className="flex items-center gap-1.5 bg-brand-bg-panelLight border border-brand-border-dark px-2.5 py-1 rounded-md select-none">
-                <span className="w-2 h-2 rounded-full bg-brand-accent-primary animate-subtle-pulse" />
-                <span className="text-slate-400">Status:</span>
-                <span className="text-white font-bold">Open to Work</span>
-              </div>
-              <div className="flex items-center gap-1.5 bg-brand-bg-panelLight border border-brand-border-dark px-2.5 py-1 rounded-md select-none">
-                <span className="text-brand-accent-secondary font-bold">@</span>
-                <span className="text-slate-400">Location:</span>
-                <span className="text-white font-bold">{siteConfig.location}</span>
-              </div>
-            </div>
-
             {/* Action CTAs */}
             <div className="flex flex-wrap gap-2 pt-1 select-none">
               <Button
