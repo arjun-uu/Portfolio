@@ -1,4 +1,3 @@
-import React from 'react';
 import { FiBriefcase, FiCalendar, FiMapPin, FiLink2 } from 'react-icons/fi';
 import { experienceData } from '../../data/experience';
 import { SectionHeading } from '../../components/common/SectionHeading';

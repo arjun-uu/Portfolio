@@ -1,4 +1,3 @@
-import React from 'react';
 import { FiFileText, FiClock, FiCalendar, FiArrowRight } from 'react-icons/fi';
 import { articlesData } from '../../data/articles';
 import { SectionHeading } from '../../components/common/SectionHeading';

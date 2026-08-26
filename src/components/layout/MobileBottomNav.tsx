@@ -1,4 +1,3 @@
-import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { FiHome, FiCode, FiFolder, FiMail, FiBook } from 'react-icons/fi';
 import { cn } from '../../utils/cn';

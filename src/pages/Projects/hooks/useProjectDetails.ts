@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { projectsData } from '../../../data/projects';
-import { Project, ProjectStats } from '../../../types/project';
+import { ProjectStats } from '../../../types/project';
 
 // Re-export type for component compatibility
 export type { ProjectStats };

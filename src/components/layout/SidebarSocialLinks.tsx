@@ -1,4 +1,3 @@
-import React from 'react';
 import { socialLinks } from '../../data/socialLinks';
 import { FiExternalLink } from 'react-icons/fi';
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { FiGithub, FiSun, FiMoon, FiSearch, FiMenu } from 'react-icons/fi';
 import { useTheme } from '../../hooks/useTheme';
 import { siteConfig } from '../../constants/site';

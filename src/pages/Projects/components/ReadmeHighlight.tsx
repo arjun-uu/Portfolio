@@ -1,4 +1,3 @@
-import React from 'react';
 import { 
   FiFileText, FiLayers, FiActivity, FiDatabase, FiExternalLink, FiInfo 
 } from 'react-icons/fi';

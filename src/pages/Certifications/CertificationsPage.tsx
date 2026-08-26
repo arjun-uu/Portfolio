@@ -1,4 +1,3 @@
-import React from 'react';
 import { FiAward, FiExternalLink } from 'react-icons/fi';
 import { certificationsData } from '../../data/certifications';
 import { SectionHeading } from '../../components/common/SectionHeading';

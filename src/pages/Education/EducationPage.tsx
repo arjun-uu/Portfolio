@@ -1,9 +1,7 @@
-import React from 'react';
 import { FiBookOpen, FiCalendar, FiAward } from 'react-icons/fi';
 import { educationData } from '../../data/education';
 import { SectionHeading } from '../../components/common/SectionHeading';
 import { Card } from '../../components/common/Card';
-import { Badge } from '../../components/common/Badge';
 
 export function EducationPage() {
   return (

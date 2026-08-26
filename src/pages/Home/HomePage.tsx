@@ -1,5 +1,4 @@
-import React from 'react';
-import { FiArrowRight, FiFolder, FiGithub, FiFileText } from 'react-icons/fi';
+import { FiArrowRight } from 'react-icons/fi';
 import { siteConfig } from '../../constants/site';
 import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
@@ -42,8 +41,12 @@ export function HomePage() {
                   <span className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-accent-secondary bg-clip-text text-transparent">
                     {siteConfig.name}
                   </span>
-                  <span className="inline-flex items-center align-middle font-mono text-[9px] px-2 py-0.5 rounded border border-emerald-500/20 bg-emerald-500/5 text-brand-accent-primary font-bold uppercase tracking-wider animate-subtle-pulse">
-                    sys.active
+                  <span className="inline-flex items-center gap-1.5 align-middle font-mono text-[9px] px-2.5 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/5 text-brand-accent-primary font-bold uppercase tracking-widest select-none shadow-[0_0_10px_rgba(16,185,129,0.15)]">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                    </span>
+                    <span>sys.active</span>
                   </span>
                 </div>
               </div>
@@ -59,35 +62,18 @@ export function HomePage() {
                 Specializing in building high-performance web applications. I combine interactive frontend interfaces with clean, database-driven ASP.NET Core backend APIs.
               </p>
             </div>
-            {/* Action CTAs */}
-            <div className="flex flex-wrap gap-2 pt-1 select-none">
+            {/* Explore Projects Button */}
+            <div className="pt-2 select-none">
               <Button
                 variant="primary"
-                size="sm"
-                leftIcon={<FiFolder />}
-                rightIcon={<FiArrowRight />}
                 onClick={() => navigate('/projects')}
+                className="group shadow-md hover:shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all duration-300 px-5 py-2.5 rounded-lg text-xs font-bold font-mono tracking-wide border-0"
+                rightIcon={
+                  <FiArrowRight className="text-sm transition-transform duration-300 transform group-hover:translate-x-1" />
+                }
               >
-                View Projects
+                Explore Projects
               </Button>
-              <Button
-                variant="secondary"
-                size="sm"
-                leftIcon={<FiGithub />}
-                onClick={() => window.open(siteConfig.github, '_blank', 'noopener,noreferrer')}
-              >
-                GitHub
-              </Button>
-              {siteConfig.resumeUrl && (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  leftIcon={<FiFileText />}
-                  onClick={() => window.open(siteConfig.resumeUrl, '_blank', 'noopener,noreferrer')}
-                >
-                  Resume
-                </Button>
-              )}
             </div>
           </div>
 

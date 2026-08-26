@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { FiCode, FiChevronDown, FiChevronUp, FiAward } from 'react-icons/fi';
+import { useState } from 'react';
+import { FiCode, FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import { skillsData } from '../../data/skills';
 import { SectionHeading } from '../../components/common/SectionHeading';
 import { Card } from '../../components/common/Card';

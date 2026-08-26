@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiFolder, FiSearch, FiGithub, FiExternalLink, FiCpu, FiEye } from 'react-icons/fi';
 import { projectsData } from '../../data/projects';
 import { SectionHeading } from '../../components/common/SectionHeading';
 import { Card } from '../../components/common/Card';
-import { Badge } from '../../components/common/Badge';
 import { cn } from '../../utils/cn';
 
 export function ProjectsPage() {

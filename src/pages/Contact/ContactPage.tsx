@@ -1,4 +1,3 @@
-import React from 'react';
 import { FiMail, FiSend, FiUser, FiMapPin, FiMessageSquare, FiDownload } from 'react-icons/fi';
 import { siteConfig } from '../../constants/site';
 import { SectionHeading } from '../../components/common/SectionHeading';

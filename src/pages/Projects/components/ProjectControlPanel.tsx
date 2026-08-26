@@ -1,4 +1,3 @@
-import React from 'react';
 import { 
   FiGithub, FiExternalLink, FiGitCommit, FiClock, FiActivity, FiTag 
 } from 'react-icons/fi';

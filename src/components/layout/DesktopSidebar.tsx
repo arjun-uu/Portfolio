@@ -1,4 +1,3 @@
-import React from 'react';
 import { SidebarNavigation } from './SidebarNavigation';
 import { SidebarSocialLinks } from './SidebarSocialLinks';
 import { StatusBadge } from '../common/StatusBadge';

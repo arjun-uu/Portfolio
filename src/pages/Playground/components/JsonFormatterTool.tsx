@@ -1,4 +1,3 @@
-import React from 'react';
 import { FiAlertTriangle, FiCheck, FiCopy } from 'react-icons/fi';
 import { Button } from '../../../components/common/Button';
 import { useJsonFormatter } from '../hooks/useJsonFormatter';

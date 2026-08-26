@@ -1,4 +1,3 @@
-import React from 'react';
 import { FiLock, FiAlertTriangle, FiCheck, FiCopy } from 'react-icons/fi';
 import { useJwtDecoder } from '../hooks/useJwtDecoder';
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { siteConfig } from '../../../constants/site';
 
 export function EditorMockup() {

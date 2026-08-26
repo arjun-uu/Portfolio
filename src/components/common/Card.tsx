@@ -1,7 +1,7 @@
-import React from 'react';
+import { HTMLAttributes } from 'react';
 import { cn } from '../../utils/cn';
 
-interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface CardProps extends HTMLAttributes<HTMLDivElement> {
   hoverGlow?: boolean;
   glowColor?: 'primary' | 'secondary' | 'purple' | 'orange';
 }

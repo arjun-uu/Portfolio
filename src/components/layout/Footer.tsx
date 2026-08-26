@@ -1,4 +1,3 @@
-import React from 'react';
 import { useCurrentTime } from '../../hooks/useCurrentTime';
 import { siteConfig } from '../../constants/site';
 import { cn } from '../../utils/cn';
