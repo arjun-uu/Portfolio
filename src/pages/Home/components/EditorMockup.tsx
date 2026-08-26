@@ -50,7 +50,7 @@ export function EditorMockup() {
             className="flex-1 flex flex-col overflow-x-auto outline-none cursor-text select-text"
             style={{ caretColor: '#06b6d4' }}
           >
-            <div className="flex items-center gap-1 flex-wrap">
+            <div className="flex items-center gap-1 whitespace-nowrap">
               <span className="text-brand-accent-purple font-semibold">const</span>
               <span className="text-brand-accent-secondary font-bold">developer</span>
               <span className="text-slate-500">:</span>
@@ -58,25 +58,25 @@ export function EditorMockup() {
               <span className="text-slate-500">=</span>
               <span className="text-slate-500">{'{'}</span>
             </div>
-            <div className="pl-4 flex items-center gap-1">
+            <div className="pl-4 flex items-center gap-1 whitespace-nowrap">
               <span className="text-slate-300">name</span>
               <span className="text-slate-500">:</span>
               <span className="text-brand-accent-orange font-medium">"{siteConfig.name}"</span>
               <span className="text-slate-500">,</span>
             </div>
-            <div className="pl-4 flex items-center gap-1">
+            <div className="pl-4 flex items-center gap-1 whitespace-nowrap">
               <span className="text-slate-300">role</span>
               <span className="text-slate-500">:</span>
               <span className="text-brand-accent-orange font-medium">"{siteConfig.role}"</span>
               <span className="text-slate-500">,</span>
             </div>
-            <div className="pl-4 flex items-center gap-1">
+            <div className="pl-4 flex items-center gap-1 whitespace-nowrap">
               <span className="text-slate-300">status</span>
               <span className="text-slate-500">:</span>
               <span className="text-brand-accent-orange font-medium">"{siteConfig.availability.label}"</span>
               <span className="text-slate-500">,</span>
             </div>
-            <div className="pl-4 flex items-center gap-1">
+            <div className="pl-4 flex items-center gap-1 whitespace-nowrap">
               <span className="text-slate-300">location</span>
               <span className="text-slate-500">:</span>
               <span className="text-brand-accent-orange font-medium">"{siteConfig.location}"</span>
