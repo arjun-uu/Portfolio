@@ -1,5 +1,5 @@
 import { siteConfig } from '../constants/site';
-import { FiGithub, FiLinkedin, FiTerminal, FiEdit2 } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiCode, FiEdit2 } from 'react-icons/fi';
 import { IconType } from 'react-icons';
 
 export interface SocialLink {
@@ -22,7 +22,7 @@ export const socialLinks: SocialLink[] = [
   {
     name: "LeetCode",
     url: siteConfig.leetcode,
-    icon: FiTerminal
+    icon: FiCode
   },
   {
     name: "Medium",

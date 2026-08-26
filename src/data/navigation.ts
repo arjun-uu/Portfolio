@@ -1,5 +1,5 @@
 import { NavItem } from '../types/navigation';
-import { FiHome, FiCode, FiFolder, FiBriefcase, FiFileText, FiMail, FiTerminal, FiBookOpen, FiAward } from 'react-icons/fi';
+import { FiHome, FiCode, FiFolder, FiBriefcase, FiFileText, FiMail, FiSliders, FiBookOpen, FiAward } from 'react-icons/fi';
 
 export const navigationItems: NavItem[] = [
   {
@@ -41,7 +41,7 @@ export const navigationItems: NavItem[] = [
   {
     name: "Playground",
     path: "/playground",
-    icon: FiTerminal
+    icon: FiSliders
   },
   {
     name: "Contact",

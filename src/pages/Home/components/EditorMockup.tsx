@@ -14,7 +14,7 @@ export function EditorMockup() {
           </div>
           <span className="text-slate-500 text-[10px] font-bold">TypeScript</span>
         </div>
-        
+
         {/* Editor Workspace */}
         <div className="p-4 flex gap-4 text-slate-400 leading-relaxed bg-brand-bg-panelLight/65">
           {/* Line Numbers */}
@@ -28,9 +28,9 @@ export function EditorMockup() {
             <span>7</span>
             <span>8</span>
           </div>
-          
+
           {/* Code Body */}
-          <div 
+          <div
             contentEditable={true}
             suppressContentEditableWarning={true}
             onKeyDown={(e) => {
@@ -39,10 +39,10 @@ export function EditorMockup() {
                 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
                 'Home', 'End', 'PageUp', 'PageDown'
               ].includes(e.key);
-              
+
               // Allow copy (C) and select all (A)
               const isCopyOrSelectAll = (e.ctrlKey || e.metaKey) && ['c', 'a'].includes(e.key.toLowerCase());
-              
+
               if (!isNavigation && !isCopyOrSelectAll) {
                 e.preventDefault();
               }
