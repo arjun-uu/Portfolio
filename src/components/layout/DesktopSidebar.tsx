@@ -9,7 +9,7 @@ export function DesktopSidebar() {
       <SidebarNavigation />
 
       {/* Divider */}
-      <div className="border-t border-brand-border-dark/40 my-1" />
+      <div className="border-t  border-brand-border-dark/65 dark:border-zinc-800/40" />
 
       {/* Status Section */}
       <div className="flex flex-col gap-2">
@@ -22,7 +22,7 @@ export function DesktopSidebar() {
       </div>
 
       {/* Divider */}
-      <div className="border-t border-brand-border-dark/40 my-1" />
+      <div className="border-t  border-brand-border-dark/65 dark:border-zinc-800/40 " />
 
       {/* Social / External Links */}
       <SidebarSocialLinks />

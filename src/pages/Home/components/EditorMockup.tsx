@@ -18,15 +18,8 @@ export function EditorMockup() {
         {/* Editor Workspace */}
         <div className="p-4 flex gap-4 text-slate-400 leading-relaxed bg-brand-bg-panelLight/65">
           {/* Line Numbers */}
-          <div className="text-slate-600 select-none text-right flex flex-col pr-2 border-r border-brand-border-dark">
-            <span>1</span>
-            <span>2</span>
-            <span>3</span>
-            <span>4</span>
-            <span>5</span>
-            <span>6</span>
-            <span>7</span>
-            <span>8</span>
+          <div className="text-slate-600 select-none text-right flex flex-col  border-r border-brand-border-dark">
+           
           </div>
 
           {/* Code Body */}

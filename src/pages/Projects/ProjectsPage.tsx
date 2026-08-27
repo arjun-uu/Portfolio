@@ -137,7 +137,7 @@ export function ProjectsPage() {
               </div>
 
               {/* Footer CTA Actions */}
-              <div className="flex justify-between items-center mt-5 pt-3 border-t border-brand-border-dark/40 select-none">
+              <div className="flex justify-between items-center mt-5 pt-3 border-t  border-brand-border-dark/65 dark:border-zinc-800/40 select-none">
                 {/* Left: Nav details */}
                 <button
                   onClick={() => navigate(`/projects/${project.id}`)}
