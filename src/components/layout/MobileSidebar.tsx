@@ -62,7 +62,7 @@ export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         <SidebarNavigation onItemClick={onClose} />
 
         {/* Divider */}
-        <div className="border-t border-brand-border-dark/40 my-1" />
+        <div className="border-t  border-brand-border-dark/65 dark:border-zinc-800/40 my-1" />
 
         {/* Status */}
         <div className="flex flex-col gap-2">
@@ -75,7 +75,7 @@ export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         </div>
 
         {/* Divider */}
-        <div className="border-t border-brand-border-dark/40 my-1" />
+        <div className="border-t  border-brand-border-dark/65 dark:border-zinc-800/40 my-1" />
 
         {/* Quick Socials */}
         <SidebarSocialLinks />
