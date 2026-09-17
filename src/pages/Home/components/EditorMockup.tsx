@@ -16,10 +16,17 @@ export function EditorMockup() {
         </div>
 
         {/* Editor Workspace */}
-        <div className="p-4 flex gap-4 text-slate-400 leading-relaxed bg-brand-bg-panelLight/65">
+        <div className="p-3 sm:p-4 flex gap-3 sm:gap-4 text-slate-400 leading-relaxed bg-brand-bg-panelLight/65 overflow-hidden">
           {/* Line Numbers */}
-          <div className="text-slate-600 select-none text-right flex flex-col  border-r border-brand-border-dark">
-           
+          <div className="text-slate-600 select-none text-right flex flex-col pr-3 border-r border-brand-border-dark font-mono text-[11px] sm:text-xs">
+            <span>1</span>
+            <span>2</span>
+            <span>3</span>
+            <span>4</span>
+            <span>5</span>
+            <span>6</span>
+            <span>7</span>
+            <span>8</span>
           </div>
 
           {/* Code Body */}
@@ -40,7 +47,7 @@ export function EditorMockup() {
                 e.preventDefault();
               }
             }}
-            className="flex-1 flex flex-col overflow-x-auto outline-none cursor-text select-text"
+            className="flex-1 flex flex-col overflow-x-auto outline-none cursor-text select-text scrollbar-none"
             style={{ caretColor: '#06b6d4' }}
           >
             <div className="flex items-center gap-1 whitespace-nowrap">
@@ -57,10 +64,22 @@ export function EditorMockup() {
               <span className="text-brand-accent-orange font-medium">"{siteConfig.name}"</span>
               <span className="text-slate-500">,</span>
             </div>
-            <div className="pl-4 flex items-center gap-1 whitespace-nowrap">
+            <div className="pl-4 flex items-center gap-1 whitespace-nowrap bg-emerald-500/10 -mx-1 px-1 rounded">
               <span className="text-slate-300">role</span>
               <span className="text-slate-500">:</span>
-              <span className="text-brand-accent-orange font-medium">"{siteConfig.role}"</span>
+              <span className="text-brand-accent-primary font-semibold">"{siteConfig.role}"</span>
+              <span className="text-slate-500">,</span>
+            </div>
+            <div className="pl-4 flex items-center gap-1 whitespace-nowrap">
+              <span className="text-slate-300">stack</span>
+              <span className="text-slate-500">:</span>
+              <span className="text-slate-500">[</span>
+              <span className="text-brand-accent-primary font-medium">".NET 8"</span>
+              <span className="text-slate-500">,</span>
+              <span className="text-brand-accent-secondary font-medium">"C#"</span>
+              <span className="text-slate-500">,</span>
+              <span className="text-amber-400 font-medium">"React"</span>
+              <span className="text-slate-500">]</span>
               <span className="text-slate-500">,</span>
             </div>
             <div className="pl-4 flex items-center gap-1 whitespace-nowrap">
@@ -74,7 +93,10 @@ export function EditorMockup() {
               <span className="text-slate-500">:</span>
               <span className="text-brand-accent-orange font-medium">"{siteConfig.location}"</span>
             </div>
-            <div><span className="text-slate-500">{'};'}</span></div>
+            <div className="flex items-center">
+              <span className="text-slate-500">{'};'}</span>
+              <span className="inline-block w-0.5 h-3.5 bg-brand-accent-secondary ml-1 animate-cursor-blink" />
+            </div>
           </div>
         </div>
       </div>

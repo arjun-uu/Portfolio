@@ -10,6 +10,7 @@ import { MobileBottomNav } from './MobileBottomNav';
 import { Footer } from './Footer';
 import { TerminalBreadcrumb } from './TerminalBreadcrumb';
 import { CommandPalette } from '../common/CommandPalette';
+import { TechBackground } from '../common/TechBackground';
 import { useTheme } from '../../hooks/useTheme';
 import { siteConfig } from '../../constants/site';
 
@@ -58,8 +59,11 @@ export function AppLayout() {
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-brand-bg-dark text-slate-300 relative pb-14 lg:pb-0">
 
+      {/* Floating dynamic Tech Stack background animation */}
+      <TechBackground />
+
       {/* Subtle developer grid background pattern */}
-      <div className="fixed inset-0 pointer-events-none subtle-grid opacity-80 z-0" />
+      <div className="fixed inset-0 pointer-events-none subtle-grid opacity-75 z-0" />
 
       {/* Subtle green ambient glow top-left */}
       <div className="fixed top-0 left-0 w-[45vw] h-[45vw] glow-emerald pointer-events-none opacity-[0.15] z-0 blur-[80px]" />

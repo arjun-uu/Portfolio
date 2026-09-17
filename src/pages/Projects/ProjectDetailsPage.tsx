@@ -67,10 +67,10 @@ export function ProjectDetailsPage() {
   }
 
   const tabs = [
-    { id: 'readme', name: 'README.md', icon: FiFileText, color: 'text-emerald-400' },
-    { id: 'problem', name: 'problem_statement.json', icon: FiAlertCircle, color: 'text-amber-400' },
-    { id: 'architecture', name: 'architecture.yaml', icon: FiLayers, color: 'text-cyan-400' },
-    { id: 'challenges', name: 'challenges.log', icon: FiSliders, color: 'text-rose-400' },
+    { id: 'readme', name: 'README', icon: FiFileText, color: 'text-emerald-400' },
+    { id: 'problem', name: 'problem_statement', icon: FiAlertCircle, color: 'text-amber-400' },
+    { id: 'architecture', name: 'architecture', icon: FiLayers, color: 'text-cyan-400' },
+    { id: 'challenges', name: 'challenges', icon: FiSliders, color: 'text-rose-400' },
   ];
 
   return (
@@ -105,7 +105,7 @@ export function ProjectDetailsPage() {
             onMouseLeave={handleMouseLeave}
             onMouseUp={handleMouseUp}
             onMouseMove={handleMouseMove}
-            className="flex items-center gap-2 p-2 bg-slate-950/60 border-b border-brand-border-dark dark:border-zinc-800 select-none overflow-x-auto overflow-y-hidden scrollbar-none cursor-grab active:cursor-grabbing">
+            className="flex items-center gap-1 p-2 bg-slate-950/60 border-b border-brand-border-dark dark:border-zinc-800 select-none overflow-x-auto overflow-y-hidden scrollbar-none cursor-grab active:cursor-grabbing">
             {tabs.map((tab, index) => {
               const TabIcon = tab.icon;
               const isActive = activeTab === tab.id;

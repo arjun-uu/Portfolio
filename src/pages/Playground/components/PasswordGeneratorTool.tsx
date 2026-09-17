@@ -21,11 +21,11 @@ export function PasswordGeneratorTool() {
         <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">// Generated Key Code:</label>
         <div className="flex items-center justify-between bg-brand-bg-dark border border-brand-border-dark rounded p-3.5 text-sm font-semibold select-text text-white">
           <span className="break-all tracking-wider font-mono">{generatedPassword || 'Choose options...'}</span>
-          
+      
           {generatedPassword && (
             <button
               onClick={handleCopy}
-              className="p-1.5 text-slate-500 hover:text-slate-300 transition-colors ml-4 bg-brand-bg-panel border border-brand-border-dark/60 rounded"
+              className="p-1.5 text-slate-500 hover:text-slate-300 transition-colors ml-4 bg-brand-bg-panel border border-brand-border-dark/65 dark:border-zinc-800/40 rounded"
               title="Copy Password"
             >
               {copied ? <FiCheck className="text-brand-accent-primary" /> : <FiCopy />}
@@ -53,7 +53,7 @@ export function PasswordGeneratorTool() {
 
           <div className="flex items-center justify-between border border-brand-border-dark bg-brand-bg-dark/40 px-3 py-2.5 rounded text-xs select-none">
             <span className="text-slate-400">Entropy Strength:</span>
-            <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${strength.color}`}>
+            <span className={`px-2 py-0.5 rounded text-[10px] font-bold border border-brand-border-dark/65 dark:border-zinc-800/40 ${strength.color}`}>
               {strength.label}
             </span>
           </div>
@@ -106,7 +106,7 @@ export function PasswordGeneratorTool() {
         <Button
           variant="terminal"
           onClick={generatePassword}
-          className="text-xs"
+          className="text-xs border-2 border-brand-border-dark/65 dark:border-zinc-800/40"
         >
           Regenerate key()
         </Button>
