@@ -15,7 +15,7 @@ export function StatusBadge() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent-orange opacity-75"></span>
           )}
           <span className={cn(
-            "relative inline-flex rounded-full h-2 w-2",
+            "relative inline-flex rounded-full h-2 w-2 ",
             {
               "bg-brand-accent-primary": state === 'available',
               "bg-brand-accent-orange": state === 'busy',
@@ -28,9 +28,9 @@ export function StatusBadge() {
       <span className={cn(
         "px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider",
         {
-          "bg-brand-accent-primary/10 text-brand-accent-primary border border-brand-accent-primary/20": state === 'available',
-          "bg-brand-accent-orange/10 text-brand-accent-orange border border-brand-accent-orange/20": state === 'busy',
-          "bg-slate-800 text-slate-500 border border-slate-700": state === 'unavailable',
+          "bg-brand-accent-primary/10 text-brand-accent-primary border border-brand-border-dark ": state === 'available',
+          "bg-brand-accent-orange/10 text-brand-accent-orange border border-brand-border-dark ": state === 'busy',
+          "bg-slate-800 text-slate-500 border border-brand-border-dark ": state === 'unavailable',
         }
       )}>
         {state === 'available' ? 'Available' : state === 'busy' ? 'Busy' : 'Away'}

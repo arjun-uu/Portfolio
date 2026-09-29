@@ -3,7 +3,6 @@ import { siteConfig } from '../../constants/site';
 import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
 import { TiltCard } from '../../components/common/TiltCard';
-import { BorderBeam } from '../../components/common/BorderBeam';
 import { useHome } from './hooks/useHome';
 import { EditorMockup } from './components/EditorMockup';
 import { cn } from '../../utils/cn';
@@ -25,10 +24,10 @@ export function HomePage() {
       {/* 3D Perspective Tilt Card with Specular Mouse Spotlight */}
       <TiltCard maxTilt={4} spotlightColor="rgba(16, 185, 129, 0.16)">
         {/* Hero Terminal Panel */}
-        <Card hoverGlow={false} className="p-0 border border-brand-border-dark dark:border-zinc-800 overflow-hidden font-mono text-xs md:text-sm shadow-2xl relative">
-          {/* Continuous Cyber Border Laser Beam */}
-          <BorderBeam duration={7} borderWidth={1.5} colorFrom="#10b981" colorTo="#06b6d4" />
-
+        <Card
+          hoverGlow={false}
+          className="p-0 border border-brand-border-dark dark:border-zinc-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 group-hover:border-emerald-500/50 dark:group-hover:border-emerald-500/50 focus-within:border-emerald-500/50 dark:focus-within:border-emerald-500/50 hover:shadow-[0_0_25px_rgba(16,185,129,0.15)] group-hover:shadow-[0_0_25px_rgba(16,185,129,0.15)] transition-all duration-300 overflow-hidden font-mono text-xs md:text-sm shadow-2xl relative"
+        >
           {/* Terminal Header */}
           <div className="bg-brand-bg-dark/95 px-4 py-2.5 border-b border-brand-border-dark dark:border-zinc-800 flex items-center justify-between select-none">
             <div className="flex items-center gap-2">
@@ -36,7 +35,7 @@ export function HomePage() {
               <span className="text-slate-400 font-bold text-xs tracking-wide">bash - hero.sh</span>
             </div>
             <div className="flex items-center gap-3 text-slate-500 text-[10px]">
-              <span className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-slate-800/60 border border-slate-700/60 font-mono text-slate-300 shadow-sm">
+              <span className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-slate-800/60 border border-brand-border-dark  font-mono text-slate-300 shadow-sm">
                 .NET 8.0 Core
               </span>
               <span className="font-mono">utf-8</span>
@@ -128,7 +127,7 @@ export function HomePage() {
                 <Button
                   variant="outline"
                   onClick={() => navigate('/projects')}
-                  className="group flex-1 sm:flex-none border border-brand-border-dark/80 hover:border-slate-600 px-4 py-2.5 rounded-lg text-xs font-semibold font-mono tracking-wide hover-lift transition-all duration-300"
+                  className="group flex-1 sm:flex-none border border-brand-border-dark hover:border-brand-accent-secondary px-4 py-2.5 rounded-lg text-xs font-semibold font-mono tracking-wide hover-lift transition-all duration-300"
                   rightIcon={
                     <FiArrowRight className="text-sm transition-transform duration-300 transform group-hover:translate-x-1" />
                   }

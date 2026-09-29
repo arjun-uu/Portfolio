@@ -30,7 +30,7 @@ export function ArticlesPage() {
                 <span className="text-brand-accent-secondary font-bold uppercase tracking-wider">
                   {article.category}
                 </span>
-                
+
                 <div className="flex items-center gap-2">
                   <span className="flex items-center gap-0.5">
                     <FiCalendar />
@@ -64,7 +64,7 @@ export function ArticlesPage() {
               </div>
 
               {/* CTA Link */}
-              <div className="mt-5 pt-3 border-t border-brand-border-dark/40 select-none">
+              <div className="mt-5 pt-3 border-t border-brand-border-dark select-none">
                 {article.externalUrl ? (
                   <a
                     href={article.externalUrl}

@@ -40,7 +40,7 @@ export function ExperiencePage() {
                     </span>
                   </div>
                   {/* Category Year Pill */}
-                  <span className="font-mono text-[9px] px-1.5 py-0.5 rounded border border-brand-accent-primary/20 bg-brand-accent-primary/5 text-brand-accent-primary font-bold uppercase tracking-wider">
+                  <span className="font-mono text-[9px] px-1.5 py-0.5 rounded border border-brand-border-dark bg-brand-accent-primary/5 text-brand-accent-primary font-bold uppercase tracking-wider">
                     {exp.duration.split(' ').pop()}
                   </span>
                 </div>

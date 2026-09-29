@@ -13,10 +13,10 @@ export function DesktopSidebar() {
 
       {/* Status Section */}
       <div className="flex flex-col gap-2">
-        <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider px-2 font-mono">
+        <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider px-2 font-mono ">
           Status
         </div>
-        <div className="px-1">
+        <div className="px-1 ">
           <StatusBadge />
         </div>
       </div>
