@@ -1,4 +1,3 @@
-import React from 'react';
 import { FiArrowLeft, FiAlertCircle, FiSliders, FiFileText, FiLayers } from 'react-icons/fi';
 import { useProjectDetails } from './hooks/useProjectDetails';
 import { useDragScroll } from '../../hooks/useDragScroll';
@@ -61,47 +60,42 @@ export function ProjectDetailsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Interactive IDE Editor Workspace */}
         <div className="lg:col-span-2 flex flex-col border border-brand-border-dark bg-brand-bg-panel rounded-lg overflow-hidden relative min-h-[460px] shadow-sm">
-          {/* Tab Header Bar */}
+          {/* Code Editor Style Tab Selector */}
           <div
             ref={scrollRef}
             {...dragScrollProps}
             role="tablist"
             aria-label="Project documentation tabs"
-            className="flex items-center gap-1 p-2 bg-brand-bg-panelLight/80 border-b border-brand-border-dark select-none overflow-x-auto overflow-y-hidden scrollbar-none cursor-grab active:cursor-grabbing"
+            className="flex overflow-x-auto overflow-y-hidden scrollbar-none cursor-grab active:cursor-grabbing bg-brand-bg-dark/60 shadow-[inset_0_-1px_0_0_var(--color-border-dark)] font-mono text-[12px] select-none"
           >
             {tabs.map((tab, index) => {
               const TabIcon = tab.icon;
               const isActive = activeTab === tab.id;
               return (
-                <React.Fragment key={tab.id}>
-                  {index > 0 && (
-                    <span
-                      aria-hidden="true"
-                      className="h-4 w-[1px] bg-brand-border-dark select-none pointer-events-none mx-0.5"
-                    />
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={cn(
+                    'flex-1 min-w-[162px] justify-center px-2.5 py-2.5 border-t-2 border-x transition-colors rounded-t-md flex items-center gap-1.5 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-accent-primary/60',
+                    isActive
+                      ? 'bg-brand-bg-panel border-x-brand-border-dark border-t-brand-accent-primary text-brand-accent-primary font-semibold'
+                      : 'bg-transparent border-x-transparent border-t-transparent text-slate-400 hover:text-white hover:bg-brand-bg-panel/40',
+                    index === 0 && 'border-l-transparent rounded-tl-none',
+                    index === tabs.length - 1 && 'border-r-transparent rounded-tr-none'
                   )}
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={cn(
-                      'flex items-center gap-2 px-3.5 py-1.5 rounded-md font-mono text-xs transition-colors duration-150 whitespace-nowrap border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60',
-                      isActive
-                        ? 'bg-brand-accent-primary/10 text-brand-accent-primary border-emerald-500/35 font-semibold'
-                        : 'text-slate-400 border-transparent hover:bg-brand-bg-panel hover:text-white'
-                    )}
-                  >
-                    <TabIcon className={`text-xs ${tab.color}`} aria-hidden="true" />
-                    <span>{tab.name}</span>
-                  </button>
-                </React.Fragment>
+                >
+                  <TabIcon className={cn('text-xs shrink-0', tab.color)} aria-hidden="true" />
+                  <span>{tab.name}</span>
+                </button>
               );
             })}
           </div>
 
           {/* Sub-header Path Bar */}
-          <div className="bg-brand-bg-panelLight/40 px-4 py-1.5 border-b border-brand-border-dark font-mono text-[11px] text-slate-500 select-none">
+          <div className="bg-brand-bg-panel px-4 py-1.5 border-b border-brand-border-dark font-mono text-[11px] text-slate-500 select-none">
             <span>src/projects/{project.id}/{tabs.find((t) => t.id === activeTab)?.name}</span>
           </div>
 
