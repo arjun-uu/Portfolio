@@ -29,36 +29,12 @@ export function EditorMockup() {
             <span>5</span>
             <span>6</span>
             <span>7</span>
-            <span>8</span>
           </div>
 
           {/* Code Body */}
           <div
-            contentEditable={true}
-            suppressContentEditableWarning={true}
-            role="textbox"
-            aria-readonly="true"
             aria-label="TypeScript developer profile snippet"
-            onKeyDown={(e) => {
-              const isNavigation = [
-                'ArrowUp',
-                'ArrowDown',
-                'ArrowLeft',
-                'ArrowRight',
-                'Home',
-                'End',
-                'PageUp',
-                'PageDown',
-              ].includes(e.key);
-
-              const isCopyOrSelectAll =
-                (e.ctrlKey || e.metaKey) && ['c', 'a'].includes(e.key.toLowerCase());
-
-              if (!isNavigation && !isCopyOrSelectAll) {
-                e.preventDefault();
-              }
-            }}
-            className="flex-1 flex flex-col overflow-x-auto outline-none focus-visible:ring-1 focus-visible:ring-brand-accent-secondary/50 rounded-sm cursor-text select-text scrollbar-none caret-brand-accent-secondary"
+            className="flex-1 flex flex-col overflow-x-auto cursor-text select-text scrollbar-none"
           >
             <div className="flex items-center gap-1 whitespace-nowrap">
               <span className="text-brand-accent-purple font-semibold">const</span>
@@ -74,7 +50,7 @@ export function EditorMockup() {
               <span className="text-brand-accent-orange font-medium">&quot;{siteConfig.name}&quot;</span>
               <span className="text-slate-500">,</span>
             </div>
-            <div className="pl-4 flex items-center gap-1 whitespace-nowrap bg-brand-accent-primary/10 -mx-1 px-1 rounded">
+            <div className="pl-4 flex items-center gap-1 whitespace-nowrap bg-emerald-500/10 -mx-1 px-1 rounded">
               <span className="text-slate-300">role</span>
               <span className="text-slate-500">:</span>
               <span className="text-brand-accent-primary font-semibold">&quot;{siteConfig.role}&quot;</span>
@@ -107,10 +83,6 @@ export function EditorMockup() {
             </div>
             <div className="flex items-center">
               <span className="text-slate-500">{'};'}</span>
-              <span
-                className="inline-block w-0.5 h-3.5 bg-brand-accent-secondary ml-1 animate-cursor-blink"
-                aria-hidden="true"
-              />
             </div>
           </div>
         </div>

@@ -9,7 +9,7 @@ export const siteConfig = {
   utcOffset: "+5:30",
   email: "arjunadps662@gmail.com",
   github: "https://github.com/arjun-uu",
-  linkedin: "https://linkedin.com/arjun-uit",
+  linkedin: "https://linkedin.com/in/arjun-uit",
   leetcode: "https://leetcode.com/arjun_uit",
   medium: "https://medium.com",
   resumeUrl: "/resume.pdf",

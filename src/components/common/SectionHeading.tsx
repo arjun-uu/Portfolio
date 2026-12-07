@@ -22,7 +22,7 @@ export function SectionHeading({
         {Icon && <Icon className={cn('text-xl md:text-2xl shrink-0', iconColorClass)} aria-hidden="true" />}
         <h1 className="text-lg md:text-2xl font-bold tracking-tight text-white flex items-center">
           {title}
-          <span className="text-brand-accent-primary ml-0.5 animate-cursor-blink" aria-hidden="true">
+          <span className="text-brand-accent-primary ml-0.5" aria-hidden="true">
             _
           </span>
         </h1>

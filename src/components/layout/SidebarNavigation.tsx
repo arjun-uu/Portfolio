@@ -36,7 +36,7 @@ function SidebarNavLink({ item, badge, nested = false, onClick }: SidebarNavLink
       onClick={onClick}
       className={({ isActive }) =>
         cn(
-          'flex items-center justify-between rounded-md transition-colors duration-150 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60',
+          'flex items-center justify-between rounded-md transition-colors duration-150 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-accent-primary/60',
           nested ? 'px-2.5 py-1.5' : 'px-3 py-2',
           isActive
             ? 'bg-brand-accent-primary/10 text-brand-accent-primary border-l-2 border-brand-accent-primary rounded-l-none font-semibold'
@@ -146,7 +146,7 @@ export function SidebarNavigation({ onItemClick }: SidebarNavigationProps) {
               aria-expanded={isOpen}
               aria-controls={panelId}
               className={cn(
-                'w-full flex items-center justify-between px-3 py-2 rounded-md transition-colors duration-150 select-none cursor-pointer group border-l-2 border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60',
+                'w-full flex items-center justify-between px-3 py-2 rounded-md transition-colors duration-150 select-none cursor-pointer group border-l-2 border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-accent-primary/60',
                 hasActiveChild
                   ? 'text-brand-accent-primary font-semibold hover:bg-brand-bg-panelLight/80'
                   : 'text-slate-300 hover:text-white hover:bg-brand-bg-panelLight/80'

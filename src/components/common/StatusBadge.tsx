@@ -21,9 +21,9 @@ export function StatusBadge() {
         className={cn(
           'px-1.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider shrink-0 border',
           {
-            'bg-brand-accent-primary/10 text-brand-accent-primary border-emerald-500/25':
+            'bg-emerald-500/10 text-brand-accent-primary border-emerald-500/25':
               state === 'available',
-            'bg-brand-accent-orange/10 text-brand-accent-orange border-orange-500/25':
+            'bg-orange-500/10 text-brand-accent-orange border-orange-500/25':
               state === 'busy',
             'bg-brand-bg-dark text-slate-400 border-brand-border-dark':
               state === 'unavailable',

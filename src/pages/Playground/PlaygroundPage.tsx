@@ -37,7 +37,7 @@ export function PlaygroundPage() {
         {...dragScrollProps}
         role="tablist"
         aria-label="Developer playground tools"
-        className="flex overflow-x-auto overflow-y-hidden scrollbar-none cursor-grab active:cursor-grabbing border-b border-brand-border-dark font-mono text-xs select-none pb-[2px]"
+        className="flex overflow-x-auto overflow-y-hidden scrollbar-none cursor-grab active:cursor-grabbing border-b border-brand-border-dark font-mono text-xs select-none pb-0"
       >
         {TOOL_TABS.map((tab) => {
           const isActive = activeTab === tab.id;

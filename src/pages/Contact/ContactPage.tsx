@@ -1,13 +1,15 @@
-import { FiMail, FiSend, FiUser, FiMapPin, FiMessageSquare, FiDownload } from 'react-icons/fi';
+import { FiMail, FiSend, FiUser, FiMapPin, FiMessageSquare, FiDownload, FiCopy, FiCheck } from 'react-icons/fi';
 import { siteConfig } from '../../constants/site';
 import { SectionHeading } from '../../components/common/SectionHeading';
 import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { useContact } from './hooks/useContact';
+import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';
 import { socialLinks } from '../../data/socialLinks';
 import { cn } from '../../utils/cn';
 
 export function ContactPage() {
+  const { copiedKey, copy } = useCopyToClipboard();
   const {
     form,
     errors,
@@ -173,14 +175,29 @@ export function ContactPage() {
                   <div className="p-2 bg-brand-bg-panelLight border border-brand-border-dark rounded-md text-brand-accent-secondary shrink-0 flex items-center justify-center">
                     <FiMail className="text-base" aria-hidden="true" />
                   </div>
-                  <div className="flex flex-col min-w-0">
+                  <div className="flex flex-col min-w-0 flex-1">
                     <span className="text-white font-semibold">Email:</span>
-                    <a
-                      href={`mailto:${siteConfig.email}`}
-                      className="text-[11px] text-brand-accent-primary hover:underline mt-0.5 break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60 rounded"
-                    >
-                      {siteConfig.email}
-                    </a>
+                    <div className="flex items-center gap-1.5 mt-0.5 min-w-0">
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="text-[11px] text-brand-accent-primary hover:underline break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60 rounded"
+                      >
+                        {siteConfig.email}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => copy(siteConfig.email, 'email')}
+                        className="p-1 rounded text-slate-500 hover:text-white hover:bg-brand-bg-panelLight transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60"
+                        title={copiedKey === 'email' ? 'Copied!' : 'Copy email address'}
+                        aria-label="Copy email address"
+                      >
+                        {copiedKey === 'email' ? (
+                          <FiCheck className="text-xs text-brand-accent-primary" aria-hidden="true" />
+                        ) : (
+                          <FiCopy className="text-xs" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>

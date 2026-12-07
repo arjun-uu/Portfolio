@@ -45,10 +45,6 @@ export function HomePage() {
               <div className="flex items-center gap-2 font-mono text-xs sm:text-sm">
                 <span className="text-brand-accent-primary font-bold">$</span>
                 <span className="text-white font-semibold">whoami --verbose</span>
-                <span
-                  className="inline-block w-2 h-4 bg-brand-accent-primary/80 animate-cursor-blink"
-                  aria-hidden="true"
-                />
               </div>
             </div>
 
@@ -58,7 +54,7 @@ export function HomePage() {
                 <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
                   {siteConfig.name}
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-emerald-500/30 bg-brand-accent-primary/10 text-brand-accent-primary font-semibold uppercase tracking-wider select-none">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-brand-accent-primary font-semibold uppercase tracking-wider select-none">
                   <span className="inline-flex rounded-full h-1.5 w-1.5 bg-brand-accent-primary" aria-hidden="true" />
                   <span>sys.active</span>
                 </span>
@@ -66,7 +62,7 @@ export function HomePage() {
 
               {/* Role Badge */}
               <div className="flex items-center gap-2 select-none">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-brand-accent-primary/10 border border-emerald-500/30 text-brand-accent-primary font-mono text-xs sm:text-sm font-semibold">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-brand-accent-primary font-mono text-xs sm:text-sm font-semibold">
                   <span className="text-brand-accent-secondary" aria-hidden="true">⚡</span>
                   <span className="tracking-wide">{siteConfig.role}</span>
                 </div>
@@ -75,11 +71,11 @@ export function HomePage() {
               {/* Strong One-Line Introduction */}
               <h1 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-white leading-snug">
                 Architecting high-performance enterprise backends and sleek, reactive interfaces with{' '}
-                <span className="inline-flex items-center text-brand-accent-primary font-bold bg-brand-accent-primary/10 px-1.5 py-0.5 rounded border border-emerald-500/25 whitespace-nowrap">
+                <span className="inline-flex items-center text-brand-accent-primary font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/25 whitespace-nowrap">
                   ASP.NET Core
                 </span>{' '}
                 &amp;{' '}
-                <span className="inline-flex items-center text-brand-accent-secondary font-bold bg-brand-accent-secondary/10 px-1.5 py-0.5 rounded border border-cyan-500/25 whitespace-nowrap">
+                <span className="inline-flex items-center text-brand-accent-secondary font-bold bg-cyan-500/10 px-1.5 py-0.5 rounded border border-cyan-500/25 whitespace-nowrap">
                   React
                 </span>
                 .
