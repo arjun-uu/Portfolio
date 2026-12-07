@@ -95,12 +95,12 @@ export function ProjectDetailsPage() {
           </div>
 
           {/* Sub-header Path Bar */}
-          <div className="bg-brand-bg-panel px-4 py-1.5 border-b border-brand-border-dark font-mono text-[11px] text-slate-500 select-none">
+          <div className="bg-brand-bg-panel px-3 sm:px-4 py-1.5 border-b border-brand-border-dark font-mono text-[11px] text-slate-500 select-none">
             <span>src/projects/{project.id}/{tabs.find((t) => t.id === activeTab)?.name}</span>
           </div>
 
           {/* Editor Body */}
-          <div className="flex-1 p-5 md:p-6 overflow-y-auto max-h-[520px]" role="tabpanel">
+          <div className="flex-1 p-3.5 sm:p-5 md:p-6 overflow-y-auto max-h-[520px]" role="tabpanel">
             {activeTab === 'readme' && <ReadmeHighlight project={project} />}
             {activeTab === 'problem' && <JsonHighlight project={project} />}
             {activeTab === 'architecture' && <YamlHighlight project={project} />}

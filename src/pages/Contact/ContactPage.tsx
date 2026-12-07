@@ -34,7 +34,7 @@ export function ContactPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
         {/* Left Column: The Form */}
         <div className="md:col-span-2 flex">
-          <Card hoverGlow={false} className="w-full p-6 flex flex-col justify-between">
+          <Card hoverGlow={false} className="w-full p-4 sm:p-6 flex flex-col justify-between">
             <form
               onSubmit={handleSubmit}
               noValidate
@@ -151,7 +151,7 @@ export function ContactPage() {
 
         {/* Right Column: Connection Specs & Social Profiles */}
         <div className="md:col-span-1 flex">
-          <Card hoverGlow={false} className="w-full bg-brand-bg-panel/80 p-6 flex flex-col justify-center gap-7 font-mono">
+          <Card hoverGlow={false} className="w-full bg-brand-bg-panel/80 p-4 sm:p-6 flex flex-col justify-center gap-5 sm:gap-7 font-mono">
             {/* Connection Specs */}
             <div className="flex flex-col gap-4">
               <h2 className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">

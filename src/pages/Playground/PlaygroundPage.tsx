@@ -65,7 +65,7 @@ export function PlaygroundPage() {
       <Card
         hoverGlow={false}
         role="tabpanel"
-        className="p-5 sm:p-6 min-h-[450px] flex flex-col justify-between"
+        className="p-3.5 sm:p-6 min-h-[400px] sm:min-h-[450px] flex flex-col justify-between"
       >
         {activeTab === 'jwt' && <JwtDecoderTool />}
         {activeTab === 'regex' && <RegexTesterTool />}

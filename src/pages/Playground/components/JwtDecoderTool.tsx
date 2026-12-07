@@ -130,7 +130,7 @@ export function JwtDecoderTool() {
       )}
 
       {!jwtHeader && !jwtPayload && !jwtError && (
-        <div className="flex flex-col items-center justify-center gap-2.5 text-slate-500 flex-1 border border-dashed border-brand-border-dark rounded-md py-12 px-4 text-center select-none">
+        <div className="flex flex-col items-center justify-center gap-2.5 text-slate-500 flex-1 border border-dashed border-brand-border-dark rounded-md py-8 sm:py-12 px-3 sm:px-4 text-center select-none">
           <FiLock className="text-3xl text-slate-500" aria-hidden="true" />
           <span className="text-xs">Paste an encoded token above to inspect its claims payload.</span>
         </div>

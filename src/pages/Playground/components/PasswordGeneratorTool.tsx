@@ -31,7 +31,7 @@ export function PasswordGeneratorTool() {
         <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
           // Generated Key Code:
         </span>
-        <div className="flex items-center justify-between bg-brand-bg-dark border border-brand-border-dark rounded-md p-3.5 text-sm font-semibold select-text text-white gap-3">
+        <div className="flex items-center justify-between bg-brand-bg-dark border border-brand-border-dark rounded-md p-2.5 sm:p-3.5 text-sm font-semibold select-text text-white gap-2.5 sm:gap-3">
           <span className="break-all tracking-wider font-mono">
             {generatedPassword || 'Choose options...'}
           </span>
@@ -80,7 +80,7 @@ export function PasswordGeneratorTool() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 justify-center select-none bg-brand-bg-panelLight/40 border border-brand-border-dark rounded-md p-4 text-xs">
+        <div className="flex flex-col gap-3 justify-center select-none bg-brand-bg-panelLight/40 border border-brand-border-dark rounded-md p-3 sm:p-4 text-xs">
           {PASSWORD_OPTION_ITEMS.map((opt) => (
             <label key={opt.key} className="flex items-center gap-3 cursor-pointer">
               <input

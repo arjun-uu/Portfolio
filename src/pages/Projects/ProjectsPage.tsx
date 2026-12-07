@@ -79,7 +79,7 @@ export function ProjectsPage() {
 
       {/* Projects Grid */}
       {filteredProjects.length === 0 ? (
-        <Card hoverGlow={false} className="p-12 text-center text-slate-500 select-none">
+        <Card hoverGlow={false} className="p-8 sm:p-12 text-center text-slate-500 select-none">
           <FiCpu className="mx-auto text-4xl text-slate-600 mb-3" aria-hidden="true" />
           <p className="font-mono text-sm text-slate-300">No projects matched your criteria.</p>
           <button
@@ -100,7 +100,7 @@ export function ProjectsPage() {
               key={project.id}
               hoverGlow={true}
               glowColor={project.featured ? 'secondary' : 'primary'}
-              className="flex flex-col p-5"
+              className="flex flex-col p-3.5 sm:p-5"
             >
               {/* Featured Badge Decoration */}
               {project.featured && (

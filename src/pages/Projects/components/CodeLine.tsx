@@ -9,7 +9,7 @@ interface CodeLineProps {
 export function CodeLine({ lineNumber, indent = 0, children }: CodeLineProps) {
   return (
     <div className="flex items-start">
-      <span className="text-slate-600 select-none font-semibold w-8 shrink-0 text-right pr-3 tabular-nums">
+      <span className="text-slate-600 select-none font-semibold w-6 sm:w-8 shrink-0 text-right pr-2 sm:pr-3 tabular-nums">
         {lineNumber}
       </span>
 

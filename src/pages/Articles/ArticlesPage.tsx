@@ -21,7 +21,7 @@ export function ArticlesPage() {
             key={article.id}
             hoverGlow={true}
             glowColor="primary"
-            className="flex flex-col p-5 group"
+            className="flex flex-col p-3.5 sm:p-5 group"
           >
             {/* Top Meta Details */}
             <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-slate-500 mb-2.5 select-none">

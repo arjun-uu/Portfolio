@@ -5,7 +5,7 @@ export function EditorMockup() {
     <div className="lg:col-span-5 w-full select-none">
       <div className="bg-brand-bg-dark border border-brand-border-dark rounded-lg overflow-hidden font-mono text-[11px] sm:text-xs shadow-sm transition-colors duration-200 hover:border-cyan-500/40">
         {/* Window Bar */}
-        <div className="bg-brand-bg-panelLight px-4 py-2.5 border-b border-brand-border-dark flex items-center justify-between select-none">
+        <div className="bg-brand-bg-panelLight px-3 sm:px-4 py-2 sm:py-2.5 border-b border-brand-border-dark flex items-center justify-between select-none">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/90 ring-1 ring-black/10" aria-hidden="true" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/90 ring-1 ring-black/10" aria-hidden="true" />
@@ -16,11 +16,11 @@ export function EditorMockup() {
         </div>
 
         {/* Editor Workspace */}
-        <div className="p-3 sm:p-4 flex gap-3 sm:gap-4 text-slate-400 leading-relaxed bg-brand-bg-panel/80 overflow-hidden">
+        <div className="p-2.5 sm:p-4 flex gap-2.5 sm:gap-4 text-slate-400 leading-relaxed bg-brand-bg-panel/80 overflow-hidden">
           {/* Line Numbers */}
           <div
             aria-hidden="true"
-            className="text-slate-600 select-none text-right flex flex-col pr-3 border-r border-brand-border-dark font-mono text-[11px] sm:text-xs tabular-nums"
+            className="text-slate-600 select-none text-right flex flex-col pr-2 sm:pr-3 border-r border-brand-border-dark font-mono text-[11px] sm:text-xs tabular-nums"
           >
             <span>1</span>
             <span>2</span>

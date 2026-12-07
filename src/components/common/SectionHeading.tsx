@@ -17,7 +17,7 @@ export function SectionHeading({
   iconColorClass = 'text-brand-accent-primary',
 }: SectionHeadingProps) {
   return (
-    <div className="mb-6 font-mono select-none">
+    <div className="mb-4 sm:mb-6 font-mono select-none">
       <div className="flex items-center gap-2.5 flex-wrap">
         {Icon && <Icon className={cn('text-xl md:text-2xl shrink-0', iconColorClass)} aria-hidden="true" />}
         <h1 className="text-lg md:text-2xl font-bold tracking-tight text-white flex items-center">

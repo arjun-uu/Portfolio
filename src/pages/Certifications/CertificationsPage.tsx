@@ -22,7 +22,7 @@ export function CertificationsPage() {
             key={cert.credentialId || cert.title}
             hoverGlow={true}
             glowColor="secondary"
-            className="flex flex-col h-full p-5"
+            className="flex flex-col h-full p-3.5 sm:p-5"
           >
             <div className="flex justify-between items-start gap-3 select-none">
               <div className="min-w-0">

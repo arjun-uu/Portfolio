@@ -96,7 +96,7 @@ export function SkillsPage() {
               key={category.id}
               hoverGlow={true}
               glowColor="primary"
-              className="flex flex-col h-full p-5"
+              className="flex flex-col h-full p-3.5 sm:p-5"
             >
               {/* Category Header */}
               <div className="flex items-start justify-between gap-2 select-none">

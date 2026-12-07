@@ -16,7 +16,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'bg-brand-bg-panel border border-brand-border-dark rounded-lg p-5 transition-all duration-200 relative overflow-hidden shadow-sm',
+        'bg-brand-bg-panel border border-brand-border-dark rounded-lg p-3.5 sm:p-5 transition-all duration-200 relative overflow-hidden shadow-sm',
         {
           'hover:border-emerald-500/45 hover:shadow-glow-primary':
             hoverGlow && glowColor === 'primary',

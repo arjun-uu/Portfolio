@@ -7,7 +7,7 @@ export function NotFoundPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="max-w-md mx-auto text-center py-16 animate-fade-in-up font-mono select-none">
+    <div className="max-w-md mx-auto text-center py-10 sm:py-16 animate-fade-in-up font-mono select-none">
       <FiAlertTriangle className="mx-auto text-5xl text-brand-accent-orange mb-5" aria-hidden="true" />
 
       <div className="flex flex-col gap-3 mb-7">
@@ -20,7 +20,7 @@ export function NotFoundPage() {
         </p>
       </div>
 
-      <Card hoverGlow={false} className="p-4 bg-brand-bg-panelLight/50 text-left text-xs mb-6 max-w-sm mx-auto">
+      <Card hoverGlow={false} className="p-3.5 sm:p-4 bg-brand-bg-panelLight/50 text-left text-xs mb-6 max-w-sm mx-auto">
         <div className="text-slate-500 mb-1">~/portfolio</div>
         <div className="flex items-center gap-2">
           <span className="text-brand-accent-primary font-bold">$</span>

@@ -199,7 +199,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 font-sans select-none"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] sm:pt-[14vh] px-3 sm:px-4 font-sans select-none"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
@@ -214,7 +214,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
       {/* Palette Container */}
       <div className="relative w-full max-w-lg bg-brand-bg-panel border border-brand-border-dark rounded-lg shadow-2xl flex flex-col overflow-hidden max-h-[65vh] z-10 animate-fade-in-up">
         {/* Input Bar */}
-        <div className="flex items-center gap-3 px-4 border-b border-brand-border-dark bg-brand-bg-dark/50">
+        <div className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 border-b border-brand-border-dark bg-brand-bg-dark/50">
           <span className="text-brand-accent-primary font-mono text-sm font-bold">$</span>
           <input
             ref={inputRef}
@@ -227,7 +227,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
             }}
             onKeyDown={handleKeyDown}
             aria-label="Search commands"
-            className="w-full bg-transparent py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none font-mono"
+            className="w-full bg-transparent py-3 sm:py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none font-mono"
           />
           <kbd className="text-[11px] text-slate-400 font-mono bg-brand-bg-panelLight border border-brand-border-dark px-1.5 py-0.5 rounded uppercase">
             ESC
@@ -295,7 +295,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         </div>
 
         {/* Help Footer */}
-        <div className="bg-brand-bg-dark/40 border-t border-brand-border-dark px-4 py-2 flex items-center justify-between font-mono text-[11px] text-slate-500">
+        <div className="bg-brand-bg-dark/40 border-t border-brand-border-dark px-3 sm:px-4 py-2 flex items-center justify-between font-mono text-[11px] text-slate-500">
           <div className="flex gap-3">
             <span>
               <kbd className="bg-brand-bg-panelLight border border-brand-border-dark px-1.5 py-0.5 rounded text-slate-400">↑↓</kbd> Navigate

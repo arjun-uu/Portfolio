@@ -58,7 +58,7 @@ export function TimelineItem({
       <Card
         hoverGlow={true}
         glowColor={accent}
-        className="p-4 md:p-5 flex flex-col gap-4 rounded-lg"
+        className="p-3.5 sm:p-4 md:p-5 flex flex-col gap-3.5 sm:gap-4 rounded-lg"
       >
         {/* Simulated File Tab Bar */}
         <div className="flex items-center justify-between gap-3 border-b border-brand-border-dark pb-3 select-none">
@@ -100,7 +100,7 @@ export function TimelineItem({
           </div>
 
           {/* Console Output Bullets */}
-          <div className="flex flex-col gap-2 font-mono text-xs text-slate-400 bg-brand-bg-dark/60 border border-brand-border-dark p-3.5 rounded-md leading-relaxed">
+          <div className="flex flex-col gap-2 font-mono text-xs text-slate-400 bg-brand-bg-dark/60 border border-brand-border-dark p-3 sm:p-3.5 rounded-md leading-relaxed">
             {details.map((detail, idx) => (
               <div key={idx} className="flex gap-2 items-start">
                 <span className="text-brand-accent-primary select-none font-bold mt-[1px]" aria-hidden="true">

@@ -23,7 +23,7 @@ export function HomePage() {
         className="p-0 border border-brand-border-dark hover:border-emerald-500/40 transition-colors duration-200 overflow-hidden font-mono text-xs md:text-sm shadow-panel relative"
       >
         {/* Terminal Header */}
-        <div className="bg-brand-bg-panelLight/70 px-4 py-2.5 border-b border-brand-border-dark flex items-center justify-between select-none">
+        <div className="bg-brand-bg-panelLight/70 px-3 sm:px-4 py-2 sm:py-2.5 border-b border-brand-border-dark flex items-center justify-between select-none">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-brand-accent-primary" aria-hidden="true" />
             <span className="text-slate-300 font-semibold text-xs tracking-wide">bash - hero.sh</span>
@@ -37,7 +37,7 @@ export function HomePage() {
         </div>
 
         {/* Terminal Body */}
-        <div className="p-4 sm:p-6 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 text-slate-300 items-center">
+        <div className="p-3.5 sm:p-6 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 text-slate-300 items-center">
           {/* Left: Terminal Output / Details */}
           <div className="lg:col-span-7 flex flex-col gap-5 w-full">
             <div>
@@ -135,7 +135,7 @@ export function HomePage() {
               hoverGlow={true}
               glowColor={stat.glowColor}
               className={cn(
-                'flex items-center gap-3.5 p-4 bg-brand-bg-panel relative overflow-hidden group select-none w-full h-full hover-lift',
+                'flex items-center gap-3 sm:gap-3.5 p-3 sm:p-4 bg-brand-bg-panel relative overflow-hidden group select-none w-full h-full hover-lift',
                 index === 0 && 'animation-delay-75',
                 index === 1 && 'animation-delay-150',
                 index === 2 && 'animation-delay-225',

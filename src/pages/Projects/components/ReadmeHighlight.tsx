@@ -48,7 +48,7 @@ export function ReadmeHighlight({ project }: ReadmeHighlightProps) {
         </div>
 
         {/* Overview Description inside blockquote card */}
-        <div className="pl-4 py-2 pr-3 border-l-[3px] border-brand-accent-secondary bg-brand-bg-panelLight/50 rounded-r-md">
+        <div className="pl-3 sm:pl-4 py-2 pr-2.5 sm:pr-3 border-l-[3px] border-brand-accent-secondary bg-brand-bg-panelLight/50 rounded-r-md">
           {Array.isArray(project.longDescription) ? (
             <div className="flex flex-col gap-2.5 text-slate-300 text-xs md:text-sm">
               {project.longDescription.map((point, idx) => (
@@ -71,7 +71,7 @@ export function ReadmeHighlight({ project }: ReadmeHighlightProps) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
-            <div className="flex items-center gap-3 p-3 bg-brand-bg-panelLight/50 border border-brand-border-dark rounded-md">
+            <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 bg-brand-bg-panelLight/50 border border-brand-border-dark rounded-md">
               <FiLayers className="text-brand-accent-purple text-base shrink-0" aria-hidden="true" />
               <div className="flex flex-col min-w-0">
                 <span className="text-[10px] text-slate-500 uppercase font-semibold">Category</span>
@@ -79,7 +79,7 @@ export function ReadmeHighlight({ project }: ReadmeHighlightProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 bg-brand-bg-panelLight/50 border border-brand-border-dark rounded-md">
+            <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 bg-brand-bg-panelLight/50 border border-brand-border-dark rounded-md">
               <FiActivity className="text-brand-accent-primary text-base shrink-0" aria-hidden="true" />
               <div className="flex flex-col min-w-0">
                 <span className="text-[10px] text-slate-500 uppercase font-semibold">Build Phase</span>
@@ -87,7 +87,7 @@ export function ReadmeHighlight({ project }: ReadmeHighlightProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 bg-brand-bg-panelLight/50 border border-brand-border-dark rounded-md">
+            <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 bg-brand-bg-panelLight/50 border border-brand-border-dark rounded-md">
               <FiDatabase className="text-brand-accent-orange text-base shrink-0" aria-hidden="true" />
               <div className="flex flex-col min-w-0">
                 <span className="text-[10px] text-slate-500 uppercase font-semibold">Schema Store</span>
@@ -96,7 +96,7 @@ export function ReadmeHighlight({ project }: ReadmeHighlightProps) {
             </div>
 
             {project.liveUrl && (
-              <div className="flex items-center gap-3 p-3 bg-brand-bg-panelLight/50 border border-brand-border-dark rounded-md">
+              <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 bg-brand-bg-panelLight/50 border border-brand-border-dark rounded-md">
                 <FiExternalLink className="text-brand-accent-secondary text-base shrink-0" aria-hidden="true" />
                 <div className="flex flex-col min-w-0">
                   <span className="text-[10px] text-slate-500 uppercase font-semibold">Distribution</span>

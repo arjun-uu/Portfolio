@@ -23,7 +23,7 @@ export function ProjectHeroHeader({ project }: ProjectHeroHeaderProps) {
         : 'bg-brand-accent-orange';
 
   return (
-    <Card hoverGlow={false} className="p-5 md:p-6 flex flex-col gap-4 relative overflow-hidden">
+    <Card hoverGlow={false} className="p-3.5 sm:p-5 md:p-6 flex flex-col gap-3.5 sm:gap-4 relative overflow-hidden">
       {/* Decorative corner grid */}
       <div className="absolute top-0 right-0 w-24 h-24 subtle-grid opacity-20 pointer-events-none" />
 

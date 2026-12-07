@@ -18,7 +18,7 @@ export function TerminalHeader({ onMenuToggle, onCommandPaletteToggle }: Termina
   };
 
   return (
-    <header className="h-14 bg-brand-bg-panel/95 backdrop-blur-sm border-b border-brand-border-dark flex items-center justify-between px-4 sticky top-0 z-40 select-none shrink-0">
+    <header className="h-14 bg-brand-bg-panel/95 backdrop-blur-sm border-b border-brand-border-dark flex items-center justify-between px-3 sm:px-4 sticky top-0 z-40 select-none shrink-0">
       <div className="flex items-center gap-3">
         {/* Window Chrome Dots */}
         <div className="flex items-center gap-1.5 mr-1.5" aria-hidden="true">

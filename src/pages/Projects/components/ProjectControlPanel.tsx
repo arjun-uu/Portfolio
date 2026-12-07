@@ -11,7 +11,7 @@ interface ProjectControlPanelProps {
 
 export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps) {
   return (
-    <Card hoverGlow={false} className="p-5 md:p-6 flex flex-col gap-6 relative select-none font-mono">
+    <Card hoverGlow={false} className="p-3.5 sm:p-5 md:p-6 flex flex-col gap-5 sm:gap-6 relative select-none font-mono">
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-brand-border-dark">
         <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
@@ -66,7 +66,7 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
           // STATS GRID
         </span>
         <div className="grid grid-cols-2 gap-[1px] bg-brand-border-dark border border-brand-border-dark rounded-lg overflow-hidden">
-          <div className="bg-brand-bg-panelLight/60 p-3 flex items-center justify-between gap-2">
+          <div className="bg-brand-bg-panelLight/60 p-2.5 sm:p-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-slate-400 text-[11px] uppercase font-semibold">
               <FiGitCommit className="text-brand-accent-secondary shrink-0" aria-hidden="true" />
               <span>Commits</span>
@@ -74,7 +74,7 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
             <span className="font-bold text-white text-xs tabular-nums">{stats.commits}</span>
           </div>
 
-          <div className="bg-brand-bg-panelLight/60 p-3 flex items-center justify-between gap-2">
+          <div className="bg-brand-bg-panelLight/60 p-2.5 sm:p-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-slate-400 text-[11px] uppercase font-semibold">
               <FiClock className="text-brand-accent-purple shrink-0" aria-hidden="true" />
               <span>Hours</span>
@@ -82,7 +82,7 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
             <span className="font-bold text-white text-xs tabular-nums">{stats.hours}h</span>
           </div>
 
-          <div className="bg-brand-bg-panelLight/60 p-3 flex items-center justify-between gap-2">
+          <div className="bg-brand-bg-panelLight/60 p-2.5 sm:p-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-slate-400 text-[11px] uppercase font-semibold">
               <FiActivity className="text-brand-accent-primary shrink-0" aria-hidden="true" />
               <span>Tests</span>
@@ -90,7 +90,7 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
             <span className="font-bold text-white text-xs tabular-nums">{stats.coverage}</span>
           </div>
 
-          <div className="bg-brand-bg-panelLight/60 p-3 flex items-center justify-between gap-2">
+          <div className="bg-brand-bg-panelLight/60 p-2.5 sm:p-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-slate-400 text-[11px] uppercase font-semibold">
               <FiTag className="text-brand-accent-orange shrink-0" aria-hidden="true" />
               <span>Files</span>
