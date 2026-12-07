@@ -12,11 +12,25 @@
   animation: blink 1s step-end infinite;
 }
 
+/* Simple fade-in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
 /* Page fade-in-up animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -25,7 +39,7 @@
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Page slide-in from right for mobile drawer */
@@ -39,53 +53,16 @@
 }
 
 .animate-slide-in-right {
-  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Subtle breathing glow animation */
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.8;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.03);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 3s ease-in-out infinite;
-}
-
-/* Subtle shimmer highlight animation */
-@keyframes shimmerSweep {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(16, 185, 129, 0.12) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmerSweep 3.5s infinite linear;
+  animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Gentle hover lift utility */
 .hover-lift {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .hover-lift:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 /* Stagger delay classes for sequential entrance */
@@ -105,89 +82,15 @@
   animation-delay: 300ms;
 }
 
-/* Cyber Glitch & Hologram Effect */
-@keyframes glitch-skew {
-  0%, 100% {
-    transform: skew(0deg);
-  }
-  20% {
-    transform: skew(-2deg);
-  }
-  40% {
-    transform: skew(2.5deg);
-  }
-  60% {
-    transform: skew(-1.5deg);
-  }
-  80% {
-    transform: skew(1deg);
-  }
-}
-
-.hover-glitch:hover {
-  animation: glitch-skew 0.25s ease infinite;
-  text-shadow: 1.5px 0 #06b6d4, -1.5px 0 #10b981;
-}
-
-/* Rotating laser border effect */
-@keyframes borderSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-border-spin {
-  animation: borderSpin 6s linear infinite;
-}
-
-/* Scanline radar sweep */
-@keyframes scanline {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(300%);
-  }
-}
-
-.animate-scanline {
-  animation: scanline 5s linear infinite;
-}
-
-/* Laser beam border stroke animation */
-@keyframes borderLaser {
-  0% {
-    stroke-dashoffset: 660;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.animate-border-laser {
-  animation: borderLaser 6s linear infinite;
-}
-
 /* Respect user's system preferences for reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
   .animate-fade-in-up,
   .animate-slide-in-right,
   .animate-cursor-blink,
-  .animate-pulse-glow,
-  .animate-shimmer,
-  .animate-border-spin,
-  .animate-border-laser,
-  .animate-scanline,
-  .hover-glitch:hover,
   .hover-lift {
     animation: none !important;
     transition: none !important;
     transform: none !important;
   }
 }
-
-
-

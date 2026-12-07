@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useCopyToClipboard } from '../../../hooks/useCopyToClipboard';
 
 export function useJwtDecoder() {
   const [jwtInput, setJwtInput] = useState('');
-  const [jwtHeader, setJwtHeader] = useState<any>(null);
-  const [jwtPayload, setJwtPayload] = useState<any>(null);
+  const [jwtHeader, setJwtHeader] = useState<Record<string, unknown> | null>(null);
+  const [jwtPayload, setJwtPayload] = useState<Record<string, unknown> | null>(null);
   const [jwtError, setJwtError] = useState<string | null>(null);
-  const [copied, setCopied] = useState<string | null>(null);
+  const { copiedKey, copy } = useCopyToClipboard();
 
   useEffect(() => {
     if (!jwtInput.trim()) {
@@ -32,7 +33,7 @@ export function useJwtDecoder() {
         return decodeURIComponent(
           atob(base64)
             .split('')
-            .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+            .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
             .join('')
         );
       };
@@ -43,24 +44,23 @@ export function useJwtDecoder() {
       setJwtHeader(decodedHeader);
       setJwtPayload(decodedPayload);
       setJwtError(null);
-    } catch (err: any) {
-      setJwtError(`Failed to decode token base64 payload: ${err.message}`);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Unknown decode error';
+      setJwtError(`Failed to decode token base64 payload: ${message}`);
       setJwtHeader(null);
       setJwtPayload(null);
     }
   }, [jwtInput]);
 
   const handleCopy = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(key);
-    setTimeout(() => setCopied(null), 2000);
+    void copy(text, key);
   };
 
   const formatTimestamp = (ts: number) => {
     try {
       const date = new Date(ts * 1000);
       return `${date.toLocaleDateString()} ${date.toLocaleTimeString()} (Local)`;
-    } catch (e) {
+    } catch {
       return 'Invalid Timestamp';
     }
   };
@@ -71,8 +71,8 @@ export function useJwtDecoder() {
     jwtHeader,
     jwtPayload,
     jwtError,
-    copied,
+    copied: copiedKey,
     handleCopy,
-    formatTimestamp
+    formatTimestamp,
   };
 }

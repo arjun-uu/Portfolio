@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, KeyboardEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { 
-  FiHome, FiCode, FiFolder, FiBookOpen, FiBriefcase, 
-  FiFileText, FiMail, FiGithub, FiSun, FiMoon, FiCornerDownLeft, FiTerminal, FiAward 
+import {
+  FiHome, FiCode, FiFolder, FiBookOpen, FiBriefcase,
+  FiFileText, FiMail, FiGithub, FiSun, FiMoon, FiCornerDownLeft, FiTerminal, FiAward
 } from 'react-icons/fi';
 import { siteConfig } from '../../constants/site';
 import { useTheme } from '../../hooks/useTheme';
@@ -17,7 +17,7 @@ interface CommandItem {
   id: string;
   name: string;
   category: string;
-  icon: React.ComponentType<any>;
+  icon: React.ComponentType<{ className?: string }>;
   shortcut?: string;
   action: () => void;
 }
@@ -31,7 +31,6 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  // Close command palette on route changes (like browser back/forward or tab routing)
   const lastLocationKey = useRef(location.key);
   useEffect(() => {
     if (isOpen && location.key !== lastLocationKey.current) {
@@ -40,18 +39,27 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
     lastLocationKey.current = location.key;
   }, [location.key, isOpen, onClose]);
 
-  // Focus input on open
   useEffect(() => {
-    if (isOpen) {
-      setSearch('');
-      setActiveIndex(0);
-      // Timeout to ensure modal has mounted
-      const timer = setTimeout(() => inputRef.current?.focus(), 50);
-      return () => clearTimeout(timer);
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
 
-  // Define commands list
+    setSearch('');
+    setActiveIndex(0);
+    const timer = setTimeout(() => inputRef.current?.focus(), 40);
+
+    const handleGlobalEscape = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleGlobalEscape);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('keydown', handleGlobalEscape);
+    };
+  }, [isOpen, onClose]);
+
   const commands: CommandItem[] = [
     {
       id: 'home',
@@ -141,14 +149,21 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
     }
   ];
 
-  // Filter commands by query
-  const filteredCommands = commands.filter(cmd => 
-    cmd.name.toLowerCase().includes(search.toLowerCase()) ||
-    cmd.category.toLowerCase().includes(search.toLowerCase())
+  const filteredCommands = commands.filter(
+    (cmd) =>
+      cmd.name.toLowerCase().includes(search.toLowerCase()) ||
+      cmd.category.toLowerCase().includes(search.toLowerCase())
   );
 
-  // Keyboard navigation inside menu
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (filteredCommands.length === 0) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+      return;
+    }
+
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setActiveIndex((prev) => (prev + 1) % filteredCommands.length);
@@ -160,13 +175,9 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
       if (filteredCommands[activeIndex]) {
         filteredCommands[activeIndex].action();
       }
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      onClose();
     }
   };
 
-  // Keep active item in scroll viewport view
   useEffect(() => {
     const listElement = listRef.current;
     if (listElement && listElement.children[activeIndex]) {
@@ -187,21 +198,21 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   if (!isOpen) return null;
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh] px-4 font-sans select-none"
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 font-sans select-none"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
     >
       {/* Backdrop overlay */}
-      <div 
+      <div
         className="fixed inset-0 bg-brand-bg-dark/80 backdrop-blur-sm transition-opacity"
         onClick={onClose}
+        aria-hidden="true"
       />
 
       {/* Palette Container */}
-      <div className="relative w-full max-w-lg bg-brand-bg-panel border border-brand-border-dark rounded-lg shadow-2xl flex flex-col overflow-hidden max-h-[50vh] z-10 animate-fade-in-up">
-        
+      <div className="relative w-full max-w-lg bg-brand-bg-panel border border-brand-border-dark rounded-lg shadow-2xl flex flex-col overflow-hidden max-h-[65vh] z-10 animate-fade-in-up">
         {/* Input Bar */}
         <div className="flex items-center gap-3 px-4 border-b border-brand-border-dark bg-brand-bg-dark/50">
           <span className="text-brand-accent-primary font-mono text-sm font-bold">$</span>
@@ -215,17 +226,19 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
               setActiveIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            className="w-full bg-transparent py-4 text-sm text-white placeholder-slate-500 focus:outline-none font-mono"
+            aria-label="Search commands"
+            className="w-full bg-transparent py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none font-mono"
           />
-          <span className="text-[10px] text-slate-500 font-mono bg-slate-900 border border-slate-800 px-1.5 py-0.5 rounded uppercase">
+          <kbd className="text-[11px] text-slate-400 font-mono bg-brand-bg-panelLight border border-brand-border-dark px-1.5 py-0.5 rounded uppercase">
             ESC
-          </span>
+          </kbd>
         </div>
 
         {/* Command List */}
-        <div 
+        <div
           ref={listRef}
-          className="flex-1 overflow-y-auto p-2 divide-y divide-transparent max-h-[300px]"
+          className="flex-1 overflow-y-auto p-2 flex flex-col gap-0.5 max-h-[320px]"
+          role="listbox"
         >
           {filteredCommands.length === 0 ? (
             <div className="py-8 px-4 text-center font-mono text-xs text-slate-500">
@@ -234,50 +247,62 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
           ) : (
             filteredCommands.map((cmd, idx) => {
               const Icon = cmd.icon;
+              const isSelected = idx === activeIndex;
               return (
-                <div
+                <button
                   key={cmd.id}
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
                   onClick={() => cmd.action()}
+                  onMouseEnter={() => setActiveIndex(idx)}
                   className={cn(
-                    "flex items-center justify-between px-3 py-2.5 rounded cursor-pointer transition-all duration-100",
-                    {
-                      "bg-brand-accent-primary/10 text-white font-semibold": idx === activeIndex,
-                      "text-slate-400 hover:text-slate-200": idx !== activeIndex
-                    }
+                    'w-full text-left flex items-center justify-between px-3 py-2.5 rounded-md cursor-pointer transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60',
+                    isSelected
+                      ? 'bg-brand-accent-primary/10 text-white font-semibold'
+                      : 'text-slate-400 hover:text-white hover:bg-brand-bg-panelLight/60'
                   )}
                 >
-                  <div className="flex items-center gap-3">
-                    <Icon className={cn(
-                      "text-base shrink-0",
-                      idx === activeIndex ? "text-brand-accent-primary" : "text-slate-500"
-                    )} />
-                    <div className="flex flex-col">
-                      <span className="text-xs">{cmd.name}</span>
-                      <span className="text-[9px] text-slate-500 font-medium tracking-wide uppercase font-mono">{cmd.category}</span>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Icon
+                      className={cn(
+                        'text-base shrink-0',
+                        isSelected ? 'text-brand-accent-primary' : 'text-slate-500'
+                      )}
+                    />
+                    <div className="flex flex-col min-w-0">
+                      <span className="text-xs truncate">{cmd.name}</span>
+                      <span className="text-[11px] text-slate-500 font-medium tracking-wide uppercase font-mono">
+                        {cmd.category}
+                      </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     {cmd.shortcut && (
-                      <kbd className="font-mono text-[9px] bg-brand-bg-dark border border-brand-border-dark px-1.5 py-0.5 rounded text-slate-500">
+                      <kbd className="font-mono text-[11px] bg-brand-bg-dark border border-brand-border-dark px-1.5 py-0.5 rounded text-slate-400">
                         {cmd.shortcut}
                       </kbd>
                     )}
-                    {idx === activeIndex && (
-                      <FiCornerDownLeft className="text-brand-accent-primary text-xs opacity-80" />
+                    {isSelected && (
+                      <FiCornerDownLeft className="text-brand-accent-primary text-xs" />
                     )}
                   </div>
-                </div>
+                </button>
               );
             })
           )}
         </div>
 
         {/* Help Footer */}
-        <div className="bg-brand-bg-dark/40 border-t border-brand-border-dark px-4 py-2 flex items-center justify-between font-mono text-[9px] text-slate-500">
+        <div className="bg-brand-bg-dark/40 border-t border-brand-border-dark px-4 py-2 flex items-center justify-between font-mono text-[11px] text-slate-500">
           <div className="flex gap-3">
-            <span><kbd className="bg-slate-900 px-1 rounded">↑↓</kbd> Navigate</span>
-            <span><kbd className="bg-slate-900 px-1 rounded">Enter</kbd> Select</span>
+            <span>
+              <kbd className="bg-brand-bg-panelLight border border-brand-border-dark px-1.5 py-0.5 rounded text-slate-400">↑↓</kbd> Navigate
+            </span>
+            <span>
+              <kbd className="bg-brand-bg-panelLight border border-brand-border-dark px-1.5 py-0.5 rounded text-slate-400">Enter</kbd> Select
+            </span>
           </div>
           <span>Command Menu</span>
         </div>

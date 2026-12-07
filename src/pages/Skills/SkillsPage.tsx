@@ -7,10 +7,12 @@ import { Badge } from '../../components/common/Badge';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { cn } from '../../utils/cn';
 
+type SkillFilterId = 'all' | (typeof skillsData)[number]['id'];
+
 export function SkillsPage() {
   const isMobile = useMediaQuery('(max-width: 767px)');
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
-  const [activeFilter, setActiveFilter] = useState<'all' | 'languages' | 'frontend' | 'backend' | 'databases' | 'cs' | 'tools'>('all');
+  const [activeFilter, setActiveFilter] = useState<SkillFilterId>('all');
 
   const toggleCategory = (categoryId: string) => {
     setExpandedCategories((prev) => ({
@@ -21,10 +23,14 @@ export function SkillsPage() {
 
   const getSkillLevelColor = (level?: string) => {
     switch (level) {
-      case 'advanced': return 'primary';
-      case 'intermediate': return 'secondary';
-      case 'beginner': return 'purple';
-      default: return 'outline';
+      case 'advanced':
+        return 'primary';
+      case 'intermediate':
+        return 'secondary';
+      case 'beginner':
+        return 'purple';
+      default:
+        return 'outline';
     }
   };
 
@@ -34,7 +40,6 @@ export function SkillsPage() {
 
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto animate-fade-in-up">
-      {/* Page Heading */}
       <SectionHeading
         title="skills --list"
         subtitle="Core programming languages, technologies, databases, and environments I work with daily."
@@ -43,14 +48,16 @@ export function SkillsPage() {
       />
 
       {/* Category Filters */}
-      <div className="flex flex-wrap gap-2 select-none font-mono text-[10px] md:text-xs">
+      <div className="flex flex-wrap gap-2 select-none font-mono text-[11px] md:text-xs" role="group" aria-label="Filter skills by category">
         <button
+          type="button"
           onClick={() => setActiveFilter('all')}
+          aria-pressed={activeFilter === 'all'}
           className={cn(
-            "px-3 py-1.5 rounded transition-all border",
+            'px-3 py-1.5 rounded-md transition-colors border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60',
             activeFilter === 'all'
-              ? "bg-brand-accent-primary border-brand-accent-primary text-brand-bg-dark font-bold shadow-glow-primary"
-              : "bg-brand-bg-panelLight border-brand-border-dark text-slate-400 hover:text-white"
+              ? 'bg-brand-accent-primary border-brand-accent-primary text-brand-accent-onAccent font-semibold shadow-sm'
+              : 'bg-brand-bg-panelLight border-brand-border-dark text-slate-400 hover:text-white hover:border-brand-border-light'
           )}
         >
           All Categories
@@ -58,12 +65,14 @@ export function SkillsPage() {
         {skillsData.map((cat) => (
           <button
             key={cat.id}
-            onClick={() => setActiveFilter(cat.id as any)}
+            type="button"
+            onClick={() => setActiveFilter(cat.id)}
+            aria-pressed={activeFilter === cat.id}
             className={cn(
-              "px-3 py-1.5 rounded transition-all border",
+              'px-3 py-1.5 rounded-md transition-colors border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60',
               activeFilter === cat.id
-                ? "bg-brand-accent-primary border-brand-accent-primary text-brand-bg-dark font-bold shadow-glow-primary"
-                : "bg-brand-bg-panelLight border-brand-border-dark text-slate-400 hover:text-white"
+                ? 'bg-brand-accent-primary border-brand-accent-primary text-brand-accent-onAccent font-semibold shadow-sm'
+                : 'bg-brand-bg-panelLight border-brand-border-dark text-slate-400 hover:text-white hover:border-brand-border-light'
             )}
           >
             {cat.title}
@@ -79,7 +88,6 @@ export function SkillsPage() {
           const skillsList = category.skills;
           const totalCount = skillsList.length;
 
-          // Limit displayed skills on mobile if collapsed
           const displayedSkills = isMobile && !isExpanded ? skillsList.slice(0, 3) : skillsList;
           const hiddenCount = totalCount - displayedSkills.length;
 
@@ -88,36 +96,37 @@ export function SkillsPage() {
               key={category.id}
               hoverGlow={true}
               glowColor="primary"
-              className="flex flex-col h-full border border-brand-border-dark bg-brand-bg-panel p-5 relative overflow-hidden"
+              className="flex flex-col h-full p-5"
             >
               {/* Category Header */}
-              <div className="flex items-start justify-between select-none">
-                <div className="flex items-center gap-3">
-                  <span className="p-2 bg-brand-bg-panelLight border border-brand-border-dark rounded text-brand-accent-primary">
-                    <Icon className="text-lg" />
+              <div className="flex items-start justify-between gap-2 select-none">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="p-2 bg-brand-bg-panelLight border border-brand-border-dark rounded-md text-brand-accent-primary shrink-0">
+                    <Icon className="text-lg" aria-hidden="true" />
                   </span>
-                  <div>
-                    <h3 className="font-mono text-sm font-bold text-white leading-tight">
+                  <div className="min-w-0">
+                    <h2 className="font-mono text-sm font-bold text-white leading-tight">
                       {category.title}
-                    </h3>
-                    <p className="text-[11px] text-slate-500 font-sans mt-0.5">
+                    </h2>
+                    <p className="text-[11px] text-slate-500 font-sans mt-0.5 leading-snug">
                       {category.description}
                     </p>
                   </div>
                 </div>
 
-                {/* Badge Count or Toggle Button on Mobile */}
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10px] bg-slate-900 border border-slate-800 text-slate-400 font-bold px-1.5 py-0.5 rounded">
+                {/* Badge Count & Mobile Toggle */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="font-mono text-[11px] bg-brand-bg-dark border border-brand-border-dark text-slate-400 font-semibold px-1.5 py-0.5 rounded tabular-nums">
                     {totalCount}
                   </span>
 
                   {isMobile && (
                     <button
+                      type="button"
                       onClick={() => toggleCategory(category.id)}
-                      className="p-1 text-slate-400 hover:text-white border border-brand-border-dark bg-brand-bg-panelLight rounded hover:bg-brand-bg-panelLight/80 transition-colors"
+                      className="p-1 text-slate-400 hover:text-white border border-brand-border-dark bg-brand-bg-panelLight rounded hover:border-brand-border-light transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60"
                       aria-expanded={isExpanded}
-                      aria-label={`${isExpanded ? "Collapse" : "Expand"} ${category.title} skills`}
+                      aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${category.title} skills`}
                     >
                       {isExpanded ? <FiChevronUp /> : <FiChevronDown />}
                     </button>
@@ -132,18 +141,18 @@ export function SkillsPage() {
                     key={skill.name}
                     variant={getSkillLevelColor(skill.level)}
                     size="sm"
-                    className="select-none hover:scale-105 transition-transform"
+                    className="select-none"
                     title={`Level: ${skill.level || 'intermediate'}`}
                   >
                     {skill.name}
                   </Badge>
                 ))}
 
-                {/* Collapsed "+X" indicator for mobile */}
                 {isMobile && !isExpanded && hiddenCount > 0 && (
                   <button
+                    type="button"
                     onClick={() => toggleCategory(category.id)}
-                    className="inline-flex items-center font-mono rounded font-bold text-[10px] px-2 py-0.5 bg-brand-bg-panelLight text-brand-accent-secondary border border-brand-accent-secondary/20 hover:border-brand-accent-secondary/50 transition-colors"
+                    className="inline-flex items-center font-mono rounded font-semibold text-[11px] px-2 py-0.5 bg-brand-bg-panelLight text-brand-accent-secondary border border-cyan-500/25 hover:border-cyan-500/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-secondary/60"
                     aria-label={`Show ${hiddenCount} more skills`}
                   >
                     +{hiddenCount} more

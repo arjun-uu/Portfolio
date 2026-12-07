@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { useCopyToClipboard } from '../../../hooks/useCopyToClipboard';
 
 export function usePasswordGenerator() {
   const [pwLength, setPwLength] = useState(16);
@@ -9,9 +10,9 @@ export function usePasswordGenerator() {
     symbols: true,
   });
   const [generatedPassword, setGeneratedPassword] = useState('');
-  const [copied, setCopied] = useState(false);
+  const { copiedKey, copy } = useCopyToClipboard();
 
-  const generatePassword = () => {
+  const generatePassword = useCallback(() => {
     const chars = {
       uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
       lowercase: 'abcdefghijklmnopqrstuvwxyz',
@@ -56,40 +57,35 @@ export function usePasswordGenerator() {
       .join('');
 
     setGeneratedPassword(shuffledPassword);
-  };
+  }, [pwLength, pwOptions]);
 
   useEffect(() => {
     generatePassword();
-  }, [pwLength, pwOptions]);
+  }, [generatePassword]);
 
   const toggleOption = (option: 'uppercase' | 'lowercase' | 'numbers' | 'symbols') => {
-    setPwOptions(prev => ({ ...prev, [option]: !prev[option] }));
+    setPwOptions((prev) => ({ ...prev, [option]: !prev[option] }));
   };
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(generatedPassword);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    void copy(generatedPassword, 'password');
   };
 
   const getPasswordStrength = () => {
     if (!generatedPassword) return { label: 'Empty', color: 'text-slate-500 bg-slate-500/10' };
-    
-    let entropy = 0;
-    const poolSize = 
+
+    const poolSize =
       (pwOptions.uppercase ? 26 : 0) +
       (pwOptions.lowercase ? 26 : 0) +
       (pwOptions.numbers ? 10 : 0) +
       (pwOptions.symbols ? 32 : 0);
 
-    if (poolSize > 0) {
-      entropy = Math.log2(poolSize) * pwLength;
-    }
+    const entropy = poolSize > 0 ? Math.log2(poolSize) * pwLength : 0;
 
-    if (entropy < 40) return { label: 'Weak', color: 'text-rose-500 bg-rose-500/10 border-rose-500/20' };
-    if (entropy < 60) return { label: 'Medium', color: 'text-amber-500 bg-amber-500/10 border-amber-500/20' };
-    if (entropy < 80) return { label: 'Strong', color: 'text-brand-accent-secondary bg-brand-accent-secondary/10 border-brand-accent-secondary/20' };
-    return { label: 'Excellent', color: 'text-brand-accent-primary bg-brand-accent-primary/10 border-brand-accent-primary/20 animate-pulse' };
+    if (entropy < 40) return { label: 'Weak', color: 'text-rose-500 bg-rose-500/10 border-rose-500/25' };
+    if (entropy < 60) return { label: 'Medium', color: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/25' };
+    if (entropy < 80) return { label: 'Strong', color: 'text-brand-accent-secondary bg-brand-accent-secondary/10 border-cyan-500/25' };
+    return { label: 'Excellent', color: 'text-brand-accent-primary bg-brand-accent-primary/10 border-emerald-500/25' };
   };
 
   return {
@@ -99,8 +95,8 @@ export function usePasswordGenerator() {
     toggleOption,
     generatedPassword,
     generatePassword,
-    copied,
+    copied: copiedKey === 'password',
     handleCopy,
-    strength: getPasswordStrength()
+    strength: getPasswordStrength(),
   };
 }

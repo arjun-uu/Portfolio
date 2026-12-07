@@ -6,27 +6,32 @@ export interface SocialLink {
   name: string;
   url: string;
   icon: IconType;
+  handle?: string;
 }
 
 export const socialLinks: SocialLink[] = [
   {
-    name: "GitHub",
+    name: 'GitHub',
     url: siteConfig.github,
-    icon: FiGithub
+    icon: FiGithub,
+    handle: '@arjun-uu',
   },
   {
-    name: "LinkedIn",
+    name: 'LinkedIn',
     url: siteConfig.linkedin,
-    icon: FiLinkedin
+    icon: FiLinkedin,
+    handle: 'in/arjun-uit',
   },
   {
-    name: "LeetCode",
+    name: 'LeetCode',
     url: siteConfig.leetcode,
-    icon: FiCode
+    icon: FiCode,
+    handle: 'arjun_uit',
   },
   {
-    name: "Medium",
+    name: 'Medium',
     url: siteConfig.medium,
-    icon: FiEdit2
+    icon: FiEdit2,
+    handle: 'blog',
   },
 ];

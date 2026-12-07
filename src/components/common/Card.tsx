@@ -6,22 +6,26 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
   glowColor?: 'primary' | 'secondary' | 'purple' | 'orange';
 }
 
-export function Card({ 
-  className, 
-  children, 
-  hoverGlow = true, 
+export function Card({
+  className,
+  children,
+  hoverGlow = true,
   glowColor = 'primary',
-  ...props 
+  ...props
 }: CardProps) {
   return (
     <div
       className={cn(
-        "bg-brand-bg-panel border border-brand-border-dark dark:border-zinc-800 rounded-lg p-5 transition-all duration-300 relative overflow-hidden",
+        'bg-brand-bg-panel border border-brand-border-dark rounded-lg p-5 transition-all duration-200 relative overflow-hidden shadow-sm',
         {
-          "hover:border-brand-accent-primary/40 hover:shadow-glow-primary": hoverGlow && glowColor === 'primary',
-          "hover:border-brand-accent-secondary/40 hover:shadow-glow-secondary": hoverGlow && glowColor === 'secondary',
-          "hover:border-brand-accent-purple/40 hover:shadow-[0_0_15px_rgba(139,92,246,0.15)]": hoverGlow && glowColor === 'purple',
-          "hover:border-brand-accent-orange/40 hover:shadow-[0_0_15px_rgba(249,115,22,0.15)]": hoverGlow && glowColor === 'orange',
+          'hover:border-emerald-500/45 hover:shadow-glow-primary':
+            hoverGlow && glowColor === 'primary',
+          'hover:border-cyan-500/45 hover:shadow-glow-secondary':
+            hoverGlow && glowColor === 'secondary',
+          'hover:border-violet-500/45 hover:shadow-[0_1px_12px_rgba(139,92,246,0.14)]':
+            hoverGlow && glowColor === 'purple',
+          'hover:border-orange-500/45 hover:shadow-[0_1px_12px_rgba(249,115,22,0.14)]':
+            hoverGlow && glowColor === 'orange',
         },
         className
       )}

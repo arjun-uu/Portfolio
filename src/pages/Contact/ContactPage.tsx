@@ -5,6 +5,7 @@ import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { useContact } from './hooks/useContact';
 import { socialLinks } from '../../data/socialLinks';
+import { cn } from '../../utils/cn';
 
 export function ContactPage() {
   const {
@@ -13,12 +14,14 @@ export function ContactPage() {
     isSubmitting,
     handleInputChange,
     handleBlur,
-    handleSubmit
+    handleSubmit,
   } = useContact();
+
+  const inputBaseClass =
+    'bg-brand-bg-dark border rounded-md p-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-1 transition-colors';
 
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto animate-fade-in-up">
-      {/* Heading */}
       <SectionHeading
         title="contact --send"
         subtitle="Establish a connection. Send me inquiries, contract proposals, or messages."
@@ -26,17 +29,20 @@ export function ContactPage() {
         badge="Socket"
       />
 
-      {/* Grid Layout designed to stretch and align left/right columns evenly */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
         {/* Left Column: The Form */}
         <div className="md:col-span-2 flex">
-          <Card hoverGlow={false} className="w-full border border-brand-border-dark bg-brand-bg-panel p-6 flex flex-col justify-between">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4 font-mono text-xs h-full justify-between">
+          <Card hoverGlow={false} className="w-full p-6 flex flex-col justify-between">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="flex flex-col gap-4 font-mono text-xs h-full justify-between"
+            >
               <div className="flex flex-col gap-4">
                 {/* Field: Name */}
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="name" className="text-slate-400 font-bold flex items-center gap-1.5 select-none">
-                    <FiUser className="text-brand-accent-secondary" />
+                  <label htmlFor="name" className="text-slate-300 font-semibold flex items-center gap-1.5 select-none">
+                    <FiUser className="text-brand-accent-secondary" aria-hidden="true" />
                     <span>Name:</span>
                   </label>
                   <input
@@ -47,17 +53,26 @@ export function ContactPage() {
                     onChange={handleInputChange}
                     onBlur={handleBlur}
                     placeholder="e.g., Arjun Dev"
-                    className="bg-brand-bg-dark border border-brand-border-dark focus:border-brand-accent-primary/60 focus:ring-1 focus:ring-brand-accent-primary/40 rounded p-2.5 text-white placeholder-slate-600 focus:outline-none"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
+                    className={cn(
+                      inputBaseClass,
+                      errors.name
+                        ? 'border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/40'
+                        : 'border-brand-border-dark focus:border-emerald-500/60 focus:ring-brand-accent-primary/40'
+                    )}
                   />
                   {errors.name && (
-                    <span className="text-[10px] text-rose-500 font-bold mt-0.5">{errors.name}</span>
+                    <span id="name-error" role="alert" className="text-[11px] text-rose-500 font-semibold mt-0.5">
+                      {errors.name}
+                    </span>
                   )}
                 </div>
 
                 {/* Field: Email */}
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="email" className="text-slate-400 font-bold flex items-center gap-1.5 select-none">
-                    <FiMail className="text-brand-accent-secondary" />
+                  <label htmlFor="email" className="text-slate-300 font-semibold flex items-center gap-1.5 select-none">
+                    <FiMail className="text-brand-accent-secondary" aria-hidden="true" />
                     <span>Email:</span>
                   </label>
                   <input
@@ -68,17 +83,26 @@ export function ContactPage() {
                     onChange={handleInputChange}
                     onBlur={handleBlur}
                     placeholder="e.g., sender@example.com"
-                    className="bg-brand-bg-dark border border-brand-border-dark focus:border-brand-accent-primary/60 focus:ring-1 focus:ring-brand-accent-primary/40 rounded p-2.5 text-white placeholder-slate-600 focus:outline-none"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
+                    className={cn(
+                      inputBaseClass,
+                      errors.email
+                        ? 'border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/40'
+                        : 'border-brand-border-dark focus:border-emerald-500/60 focus:ring-brand-accent-primary/40'
+                    )}
                   />
                   {errors.email && (
-                    <span className="text-[10px] text-rose-500 font-bold mt-0.5">{errors.email}</span>
+                    <span id="email-error" role="alert" className="text-[11px] text-rose-500 font-semibold mt-0.5">
+                      {errors.email}
+                    </span>
                   )}
                 </div>
 
                 {/* Field: Message */}
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="message" className="text-slate-400 font-bold flex items-center gap-1.5 select-none">
-                    <FiMessageSquare className="text-brand-accent-secondary" />
+                  <label htmlFor="message" className="text-slate-300 font-semibold flex items-center gap-1.5 select-none">
+                    <FiMessageSquare className="text-brand-accent-secondary" aria-hidden="true" />
                     <span>Message:</span>
                   </label>
                   <textarea
@@ -89,10 +113,20 @@ export function ContactPage() {
                     onChange={handleInputChange}
                     onBlur={handleBlur}
                     placeholder="Type your message here (min 10 characters)..."
-                    className="bg-brand-bg-dark border border-brand-border-dark focus:border-brand-accent-primary/60 focus:ring-1 focus:ring-brand-accent-primary/40 rounded p-2.5 text-white placeholder-slate-600 focus:outline-none resize-none"
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'message-error' : undefined}
+                    className={cn(
+                      inputBaseClass,
+                      'resize-none',
+                      errors.message
+                        ? 'border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/40'
+                        : 'border-brand-border-dark focus:border-emerald-500/60 focus:ring-brand-accent-primary/40'
+                    )}
                   />
                   {errors.message && (
-                    <span className="text-[10px] text-rose-500 font-bold mt-0.5">{errors.message}</span>
+                    <span id="message-error" role="alert" className="text-[11px] text-rose-500 font-semibold mt-0.5">
+                      {errors.message}
+                    </span>
                   )}
                 </div>
               </div>
@@ -113,31 +147,38 @@ export function ContactPage() {
           </Card>
         </div>
 
-        {/* Right Column: Connection Specs & Social Profiles consolidated in a single card to match layout height */}
+        {/* Right Column: Connection Specs & Social Profiles */}
         <div className="md:col-span-1 flex">
-          <Card hoverGlow={false} className="w-full border border-brand-border-dark bg-brand-bg-panel/40 p-6 flex flex-col justify-center gap-8 font-mono">
-            {/* Top section: Connection Specs */}
+          <Card hoverGlow={false} className="w-full bg-brand-bg-panel/80 p-6 flex flex-col justify-center gap-7 font-mono">
+            {/* Connection Specs */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">// CONNECTION SPECS</h3>
-              
+              <h2 className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                // CONNECTION SPECS
+              </h2>
+
               <div className="flex flex-col gap-4 text-xs text-slate-400">
                 <div className="flex gap-3 items-center">
-                  <div className="p-2 bg-brand-bg-dark border border-brand-border-dark/85 dark:border-zinc-800 rounded-md text-brand-accent-secondary shrink-0 flex items-center justify-center">
-                    <FiMapPin className="text-base" />
+                  <div className="p-2 bg-brand-bg-panelLight border border-brand-border-dark rounded-md text-brand-accent-secondary shrink-0 flex items-center justify-center">
+                    <FiMapPin className="text-base" aria-hidden="true" />
                   </div>
-                  <div className="flex flex-col">
-                    <span className="text-white font-bold">Location:</span>
-                    <span className="text-[11px] font-sans mt-0.5 text-slate-400">{siteConfig.location}</span>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-white font-semibold">Location:</span>
+                    <span className="text-[11px] font-sans mt-0.5 text-slate-400">
+                      {siteConfig.location}
+                    </span>
                   </div>
                 </div>
 
                 <div className="flex gap-3 items-center">
-                  <div className="p-2 bg-brand-bg-dark border border-brand-border-dark/85 dark:border-zinc-800 rounded-md text-brand-accent-secondary shrink-0 flex items-center justify-center">
-                    <FiMail className="text-base" />
+                  <div className="p-2 bg-brand-bg-panelLight border border-brand-border-dark rounded-md text-brand-accent-secondary shrink-0 flex items-center justify-center">
+                    <FiMail className="text-base" aria-hidden="true" />
                   </div>
-                  <div className="flex flex-col">
-                    <span className="text-white font-bold">Email:</span>
-                    <a href={`mailto:${siteConfig.email}`} className="text-[11px] text-brand-accent-primary hover:underline mt-0.5 break-all">
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-white font-semibold">Email:</span>
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="text-[11px] text-brand-accent-primary hover:underline mt-0.5 break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60 rounded"
+                    >
                       {siteConfig.email}
                     </a>
                   </div>
@@ -145,13 +186,14 @@ export function ContactPage() {
               </div>
             </div>
 
-            {/* Visual separator */}
-            <div className="border-t border-brand-border-dark/65 dark:border-zinc-800/40 w-full" />
+            <div className="border-t border-brand-border-dark w-full" />
 
-            {/* Bottom section: Social Networks */}
+            {/* Social Networks */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">// SOCIAL NETWORKS</h3>
-              
+              <h2 className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                // SOCIAL NETWORKS
+              </h2>
+
               <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                 {socialLinks.map((link) => {
                   const Icon = link.icon;
@@ -161,25 +203,24 @@ export function ContactPage() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-3 py-2 bg-brand-bg-panel border border-brand-border-dark/65 dark:border-zinc-800/40 rounded text-slate-400 hover:text-brand-accent-primary hover:border-brand-accent-primary/40 transition-all select-none"
+                      className="flex items-center gap-2 px-3 py-2 bg-brand-bg-panelLight/70 border border-brand-border-dark rounded-md text-slate-300 hover:text-brand-accent-primary hover:border-emerald-500/45 transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60"
                     >
-                      <Icon className="text-sm shrink-0" />
-                      <span>{link.name}</span>
+                      <Icon className="text-sm shrink-0" aria-hidden="true" />
+                      <span className="truncate">{link.name}</span>
                     </a>
                   );
                 })}
               </div>
 
-              {/* Download Resume Button */}
               {siteConfig.resumeUrl && (
-                <div className="pt-2">
+                <div className="pt-1">
                   <a
                     href={siteConfig.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-bg-dark border border-brand-accent-primary/50 dark:border-emerald-500/50 hover:border-brand-accent-primary dark:hover:border-emerald-500 rounded text-xs text-brand-accent-primary font-bold hover:bg-brand-accent-primary/10 shadow-sm transition-all select-none"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-bg-dark border border-emerald-500/50 hover:border-brand-accent-primary rounded-md text-xs text-brand-accent-primary font-semibold hover:bg-brand-accent-primary/10 transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60"
                   >
-                    <FiDownload className="text-sm shrink-0" />
+                    <FiDownload className="text-sm shrink-0" aria-hidden="true" />
                     <span>Download Resume</span>
                   </a>
                 </div>

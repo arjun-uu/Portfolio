@@ -7,7 +7,6 @@ import { Badge } from '../../components/common/Badge';
 export function CertificationsPage() {
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto animate-fade-in-up">
-      {/* Page Heading */}
       <SectionHeading
         title="certifications --list"
         subtitle="Professional credentials, course certifications, and specializations validating my technical expertise."
@@ -18,23 +17,23 @@ export function CertificationsPage() {
 
       {/* Certifications Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {certificationsData.map((cert, index) => (
+        {certificationsData.map((cert) => (
           <Card
-            key={index}
+            key={cert.credentialId || cert.title}
             hoverGlow={true}
             glowColor="secondary"
-            className="flex flex-col h-full border border-brand-border-dark bg-brand-bg-panel p-5 relative overflow-hidden"
+            className="flex flex-col h-full p-5"
           >
-            <div className="flex justify-between items-start select-none">
-              <div>
-                <h3 className="font-mono text-sm font-bold text-white leading-tight">
+            <div className="flex justify-between items-start gap-3 select-none">
+              <div className="min-w-0">
+                <h2 className="font-mono text-sm font-bold text-white leading-snug">
                   {cert.title}
-                </h3>
-                <p className="text-[11px] text-brand-accent-secondary font-sans mt-1">
+                </h2>
+                <p className="text-xs text-brand-accent-secondary font-sans mt-1 font-medium">
                   {cert.issuer} &bull; {cert.issueDate}
                 </p>
                 {cert.credentialId && (
-                  <p className="text-[9px] text-slate-500 font-mono mt-0.5">
+                  <p className="text-[11px] text-slate-500 font-mono mt-0.5">
                     ID: {cert.credentialId}
                   </p>
                 )}
@@ -45,10 +44,11 @@ export function CertificationsPage() {
                   href={cert.verificationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-1.5 bg-brand-bg-panelLight border border-brand-border-dark rounded text-slate-400 hover:text-brand-accent-primary hover:border-brand-accent-primary/40 transition-all shrink-0 ml-2"
+                  className="p-2 bg-brand-bg-panelLight border border-brand-border-dark rounded-md text-slate-400 hover:text-brand-accent-primary hover:border-emerald-500/45 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60"
                   title="Verify Credential"
+                  aria-label={`Verify ${cert.title} credential`}
                 >
-                  <FiExternalLink className="text-xs md:text-sm" />
+                  <FiExternalLink className="text-sm" />
                 </a>
               )}
             </div>
@@ -60,7 +60,7 @@ export function CertificationsPage() {
                   key={skill}
                   variant="outline"
                   size="sm"
-                  className="text-[9px] px-1.5 py-0.5 font-mono select-none"
+                  className="font-mono select-none"
                 >
                   {skill}
                 </Badge>

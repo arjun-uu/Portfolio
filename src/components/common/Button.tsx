@@ -20,6 +20,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       leftIcon,
       rightIcon,
       disabled,
+      type = 'button',
       ...props
     },
     ref
@@ -27,23 +28,22 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         ref={ref}
+        type={type}
         disabled={disabled || isLoading}
         className={cn(
-          "inline-flex items-center justify-center font-mono rounded transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-accent-primary/50 disabled:opacity-50 disabled:cursor-not-allowed",
-          // Variants
+          'inline-flex items-center justify-center font-mono rounded-md transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60 focus-visible:ring-offset-1 focus-visible:ring-offset-brand-bg-dark disabled:opacity-50 disabled:cursor-not-allowed',
           {
-            'bg-brand-accent-primary hover:bg-brand-accent-primary/90 text-brand-bg-dark font-medium shadow-glow-primary':
+            'bg-brand-accent-primary hover:bg-brand-accent-primary/90 text-brand-accent-onAccent font-semibold shadow-sm':
               variant === 'primary',
-            'bg-brand-bg-panelLight border border-brand-border-dark hover:bg-brand-accent-secondary/10 hover:border-brand-accent-secondary text-brand-accent-secondary':
+            'bg-brand-bg-panelLight border border-brand-border-dark hover:bg-brand-accent-secondary/10 hover:border-brand-accent-secondary text-brand-accent-secondary font-semibold':
               variant === 'secondary',
-            'bg-transparent border border-brand-border-dark hover:bg-brand-bg-panelLight text-slate-300 hover:text-white':
+            'bg-transparent border border-brand-border-dark hover:border-brand-border-light hover:bg-brand-bg-panelLight text-slate-300 hover:text-white':
               variant === 'outline',
-            'bg-transparent hover:bg-brand-bg-panelLight text-slate-400 hover:text-slate-200':
+            'bg-transparent hover:bg-brand-bg-panelLight text-slate-400 hover:text-white':
               variant === 'ghost',
-            'bg-brand-bg-dark border border-brand-accent-primary/50 text-brand-accent-primary hover:bg-brand-accent-primary/10 font-bold':
+            'bg-brand-bg-dark border border-emerald-500/50 text-brand-accent-primary hover:bg-brand-accent-primary/10 hover:border-brand-accent-primary font-semibold':
               variant === 'terminal',
           },
-          // Sizes
           {
             'px-2.5 py-1.5 text-xs': size === 'sm',
             'px-4 py-2 text-sm': size === 'md',
@@ -58,6 +58,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             className="animate-spin -ml-1 mr-2 h-4 w-4 text-current"
             fill="none"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <circle
               className="opacity-25"
@@ -74,9 +75,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             />
           </svg>
         )}
-        {!isLoading && leftIcon && <span className="mr-1.5">{leftIcon}</span>}
+        {!isLoading && leftIcon && <span className="mr-1.5 shrink-0">{leftIcon}</span>}
         {children}
-        {!isLoading && rightIcon && <span className="ml-1.5">{rightIcon}</span>}
+        {!isLoading && rightIcon && <span className="ml-1.5 shrink-0">{rightIcon}</span>}
       </button>
     );
   }

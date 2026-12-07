@@ -40,12 +40,13 @@ export function TechBackground() {
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    let animationId: number;
+    let animationId: number | null = null;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
     const isDark = resolvedTheme === 'dark';
     const colors = isDark ? PARTICLE_COLORS_DARK : PARTICLE_COLORS_LIGHT;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Handle high DPI screens for crisp rendering
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -56,8 +57,12 @@ export function TechBackground() {
       canvas.height = height * dpr;
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(dpr, dpr);
       initParticles();
+      if (prefersReducedMotion) {
+        render(false);
+      }
     };
 
     // Calculate dynamic particle count based on screen size
@@ -122,11 +127,16 @@ export function TechBackground() {
     const mouseRadius = 160;
     const mouseRadiusSq = mouseRadius * mouseRadius;
 
-    const render = () => {
+    const render = (shouldAnimate = true) => {
       ctx.clearRect(0, 0, width, height);
 
+      if (document.hidden && shouldAnimate) {
+        animationId = requestAnimationFrame(() => render(true));
+        return;
+      }
+
       // Smooth mouse position lerping
-      if (mouse.active) {
+      if (shouldAnimate && mouse.active) {
         mouse.x += (mouse.targetX - mouse.x) * 0.12;
         mouse.y += (mouse.targetY - mouse.y) * 0.12;
 
@@ -142,13 +152,13 @@ export function TechBackground() {
         );
 
         if (isDark) {
-          radialGrad.addColorStop(0, 'rgba(16, 185, 129, 0.07)');
-          radialGrad.addColorStop(0.5, 'rgba(6, 182, 212, 0.03)');
+          radialGrad.addColorStop(0, 'rgba(16, 185, 129, 0.06)');
+          radialGrad.addColorStop(0.5, 'rgba(6, 182, 212, 0.025)');
           radialGrad.addColorStop(1, 'rgba(6, 182, 212, 0)');
         } else {
-          radialGrad.addColorStop(0, 'rgba(16, 185, 129, 0.05)');
-          radialGrad.addColorStop(0.5, 'rgba(6, 182, 212, 0.02)');
-          radialGrad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+          radialGrad.addColorStop(0, 'rgba(4, 120, 87, 0.04)');
+          radialGrad.addColorStop(0.5, 'rgba(14, 116, 144, 0.02)');
+          radialGrad.addColorStop(1, 'rgba(14, 116, 144, 0)');
         }
 
         ctx.fillStyle = radialGrad;
@@ -161,33 +171,35 @@ export function TechBackground() {
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Organic position drift
-        p.x += p.vx;
-        p.y += p.vy;
+        if (shouldAnimate) {
+          // Organic position drift
+          p.x += p.vx;
+          p.y += p.vy;
 
-        // Bounce gently off boundaries
-        if (p.x < 0) {
-          p.x = 0;
-          p.vx = Math.abs(p.vx);
-        } else if (p.x > width) {
-          p.x = width;
-          p.vx = -Math.abs(p.vx);
+          // Bounce gently off boundaries
+          if (p.x < 0) {
+            p.x = 0;
+            p.vx = Math.abs(p.vx);
+          } else if (p.x > width) {
+            p.x = width;
+            p.vx = -Math.abs(p.vx);
+          }
+
+          if (p.y < 0) {
+            p.y = 0;
+            p.vy = Math.abs(p.vy);
+          } else if (p.y > height) {
+            p.y = height;
+            p.vy = -Math.abs(p.vy);
+          }
+
+          // Breathing pulse animation
+          p.pulsePhase += p.pulseSpeed;
+          p.radius = p.baseRadius + Math.sin(p.pulsePhase) * 0.5;
         }
-
-        if (p.y < 0) {
-          p.y = 0;
-          p.vy = Math.abs(p.vy);
-        } else if (p.y > height) {
-          p.y = height;
-          p.vy = -Math.abs(p.vy);
-        }
-
-        // Breathing pulse animation
-        p.pulsePhase += p.pulseSpeed;
-        p.radius = p.baseRadius + Math.sin(p.pulsePhase) * 0.5;
 
         // Interactive mouse reaction (soft elastic repulsion)
-        if (mouse.active) {
+        if (shouldAnimate && mouse.active) {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
           const distSq = dx * dx + dy * dy;
@@ -251,13 +263,21 @@ export function TechBackground() {
         ctx.globalAlpha = 1.0;
       }
 
-      animationId = requestAnimationFrame(render);
+      if (shouldAnimate) {
+        animationId = requestAnimationFrame(() => render(true));
+      }
     };
 
-    animationId = requestAnimationFrame(render);
+    if (prefersReducedMotion) {
+      render(false);
+    } else {
+      animationId = requestAnimationFrame(() => render(true));
+    }
 
     return () => {
-      cancelAnimationFrame(animationId);
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+      }
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseleave', onMouseLeave);
@@ -268,7 +288,7 @@ export function TechBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 select-none opacity-80 transition-opacity duration-700"
+      className="fixed inset-0 pointer-events-none z-0 select-none opacity-65 transition-opacity duration-700"
     />
   );
 }

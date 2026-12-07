@@ -57,19 +57,16 @@ export function AppLayout() {
   }, [resolvedTheme, setTheme]);
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-brand-bg-dark text-slate-300 relative pb-14 lg:pb-0">
-
+    <div className="h-screen h-[100dvh] overflow-hidden flex flex-col bg-brand-bg-dark text-slate-300 relative pb-14 lg:pb-0">
       {/* Floating dynamic Tech Stack background animation */}
       <TechBackground />
 
       {/* Subtle developer grid background pattern */}
-      <div className="fixed inset-0 pointer-events-none subtle-grid opacity-75 z-0" />
+      <div className="fixed inset-0 pointer-events-none subtle-grid opacity-60 z-0" />
 
-      {/* Subtle green ambient glow top-left */}
-      <div className="fixed top-0 left-0 w-[45vw] h-[45vw] glow-emerald pointer-events-none opacity-[0.15] z-0 blur-[80px]" />
-
-      {/* Subtle cyan ambient glow bottom-right */}
-      <div className="fixed bottom-0 right-0 w-[45vw] h-[45vw] glow-cyan pointer-events-none opacity-[0.12] z-0 blur-[80px]" />
+      {/* Subtle ambient accents */}
+      <div className="fixed top-0 left-0 w-[40vw] h-[40vw] glow-emerald pointer-events-none opacity-[0.09] z-0 blur-[90px]" />
+      <div className="fixed bottom-0 right-0 w-[40vw] h-[40vw] glow-cyan pointer-events-none opacity-[0.08] z-0 blur-[90px]" />
 
       {/* Terminal Header Bar */}
       <TerminalHeader
@@ -78,13 +75,13 @@ export function AppLayout() {
       />
 
       {/* Main Workspace Layout */}
-      <div className="flex-1 flex overflow-hidden relative z-10">
+      <div className="flex-1 min-h-0 flex overflow-hidden relative z-10">
 
         {/* Desktop Sidebar Panel */}
         <DesktopSidebar />
 
         {/* Content Explorer Panel */}
-        <main className="flex-1 flex flex-col min-w-0 overflow-y-auto px-4 md:px-8 py-6 select-text max-h-[calc(100vh-3.5rem-2.5rem)] lg:max-h-[calc(100vh-3.5rem-2.5rem)]">
+        <main className="flex-1 min-h-0 flex flex-col min-w-0 overflow-y-auto px-4 sm:px-6 md:px-8 py-6 pb-8 select-text">
           {/* Automatic page-specific Breadcrumbs */}
           <TerminalBreadcrumb />
 
