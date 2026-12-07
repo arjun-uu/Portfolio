@@ -1,48 +1,74 @@
-import { Experience } from '../types/experience';
+import { Experience } from "../types/experience";
 
 export const experienceData: Experience[] = [
   {
     id: "exp-1",
-    role: "Software Developer",
-    company: "TechCorp Global Solutions",
-    companyUrl: "https://google.com",
-    location: "Hyderabad, India",
-    duration: "Jan 2024 - Present",
+    role: "Associate Software Developer",
+    company: "Step2gen",
+    companyUrl: "",
+    location: "India",
+    duration: "Nov 2026 - Present",
     description: [
-      "Architected and deployed full-stack web portals using React, TypeScript, and .NET Core APIs.",
-      "Optimized database indexing in SQL Server, improving query retrieval times by 35% on high-traffic endpoints.",
-      "Implemented OAuth2/JWT authorization workflows to secure microservice client integrations.",
-      "Mentored junior engineers and instituted code review standards across a team of 6 developers."
+      "Transitioned from the training program to the role of Associate Software Developer.",
+      "Contributing to the development and maintenance of TeamBuilder.io, a scheduling software platform.",
+      "Working on frontend development using React, Next.js, TypeScript, and related technologies.",
+      "Collaborating with the development team to implement features, resolve bugs, and improve application functionality."
     ],
-    technologies: ["React", "TypeScript", ".NET Core", "SQL Server", "EF Core", "Docker"]
+    technologies: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Redux Toolkit",
+      "Tailwind CSS",
+      "Git"
+    ]
   },
   {
     id: "exp-2",
-    role: "Associate Developer",
-    company: "Innovate Software Systems",
-    companyUrl: "https://google.com",
-    location: "Bangalore, India",
-    duration: "Jun 2022 - Dec 2023",
+    role: "Live Project Training",
+    company: "Step2gen",
+    companyUrl: "",
+    location: "India",
+    duration: "Jun 2026 - Oct 2026",
     description: [
-      "Developed responsive user interfaces with React, improving site load times by 20% through lazy-loading and bundle split optimizations.",
-      "Integrated third-party REST APIs and managed client-side state using Redux Toolkit.",
-      "Wrote comprehensive unit tests using Jest and React Testing Library, boosting code coverage from 60% to 85%.",
-      "Collaborated closely with UX designers to convert Figma designs into pixel-perfect Tailwind layouts."
+      "Transitioned from core technical training to hands-on development in a live project environment.",
+      "Worked on TeamBuilder.io, gaining practical experience with real-world application development.",
+      "Applied frontend and backend concepts while working with React, Next.js, ASP.NET Core, and SQL Server.",
+      "Gained experience with Git workflows, code reviews, debugging, and team collaboration."
     ],
-    technologies: ["React", "JavaScript", "Redux", "Tailwind CSS", "Jest", "Git"]
+    technologies: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "C#",
+      "ASP.NET Core",
+      "SQL Server",
+      "Git"
+    ]
   },
   {
     id: "exp-3",
-    role: "Junior Engineer Intern",
-    company: "CloudCore Systems",
-    companyUrl: "https://google.com",
-    location: "Hyderabad, India",
-    duration: "Jul 2021 - May 2022",
+    role: "Software Developer Trainee",
+    company: "Step2gen",
+    companyUrl: "",
+    location: "India",
+    duration: "Jan 2026 - May 2026",
     description: [
-      "Assisted in maintaining backend API services built with ASP.NET Core.",
-      "Authored automated SQL migration scripts and managed local schema upgrades.",
-      "Designed utility C# scripts to parse large CSV feeds into active staging tables, reducing manual operator errors."
+      "Completed five months of structured technical training focused on full-stack development.",
+      "Built a foundation in frontend development, backend programming, database management, and API development.",
+      "Worked with HTML, CSS, JavaScript, React, C#, ASP.NET Core Web API, and SQL.",
+      "Learned software development fundamentals, object-oriented programming, and modern development practices."
     ],
-    technologies: ["C#", ".NET Core", "SQL Server", "Postman"]
+    technologies: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "C#",
+      "ASP.NET Core",
+      "SQL Server",
+      "ABP.io"
+    ]
   }
 ];

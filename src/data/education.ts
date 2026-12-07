@@ -1,3 +1,4 @@
+
 export interface EducationItem {
   type: 'college' | '12th' | '10th';
   institution: string;
@@ -15,11 +16,11 @@ export const educationData: EducationItem[] = [
     duration: "2022 - 2026",
     grade: "8.75 CGPA",
     details: [
-      "Focused on software engineering, full-stack development, database systems, and distributed systems.",
-      "Built full-stack applications using React, TypeScript, ASP.NET Core, Entity Framework Core, and SQL Server.",
-      "Developed projects involving REST APIs, authentication, role-based authorization, real-time communication, and database design.",
-      "Worked with Clean Architecture, Git, GitHub, CI/CD, and modern software development practices.",
-      "Explored SignalR, ABP.io, Redux Toolkit, RTK Query, and AI development tools."
+      "Studied core computer science subjects including Data Structures, Algorithms, Object-Oriented Programming, Database Management Systems, and Operating Systems.",
+      "Learned programming and software development using C, C++, JavaScript, and C#.",
+      "Explored web development concepts, including frontend development, backend programming, REST APIs, and database integration.",
+      "Applied academic concepts through practical assignments, programming exercises, and full-stack development projects.",
+      "Developed problem-solving, analytical thinking, and teamwork skills through coursework and collaborative learning."
     ]
   },
   {
@@ -29,8 +30,8 @@ export const educationData: EducationItem[] = [
     duration: "2019 - 2021",
     grade: "85.2%",
     details: [
-      "Subjects: Physics, Chemistry, Mathematics, English, and Hindi.",
-      "Developed a strong foundation in mathematics, problem-solving, and computer science."
+      "Studied Physics, Chemistry, Mathematics, English, and Hindi.",
+      "Strengthened mathematical reasoning, analytical thinking, and problem-solving skills."
     ]
   },
   {
@@ -40,8 +41,8 @@ export const educationData: EducationItem[] = [
     duration: "2018 - 2019",
     grade: "86.6%",
     details: [
-      "Subjects: Mathematics, Science, Social Science, English, and Hindi.",
-      "Built a strong foundation in mathematics, science, and analytical reasoning."
+      "Studied Mathematics, Science, Social Science, English, and Hindi.",
+      "Built a foundation in mathematics, science, logical reasoning, and communication."
     ]
   }
 ];
