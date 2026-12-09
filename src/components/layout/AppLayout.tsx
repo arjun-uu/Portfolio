@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { Toaster } from 'sonner';
+import { FiAlertCircle, FiAlertTriangle, FiCheckCircle, FiInfo } from 'react-icons/fi';
 
 import { TerminalHeader } from './TerminalHeader';
 import { DesktopSidebar } from './DesktopSidebar';
@@ -111,20 +111,33 @@ export function AppLayout() {
       />
 
       {/* Global Toast Alerts container */}
-      <ToastContainer
+      <Toaster
         position="bottom-right"
-        autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
         theme={resolvedTheme}
-        toastClassName="bg-brand-bg-panel border border-brand-border-dark font-mono text-xs text-slate-300 rounded-md"
-        bodyClassName="font-sans"
-        progressClassName="bg-brand-accent-primary"
+        duration={3500}
+        closeButton
+        offset={{ bottom: 56, right: 20 }}
+        mobileOffset={{ bottom: 72, left: 16, right: 16 }}
+        icons={{
+          success: <FiCheckCircle className="text-brand-accent-primary text-base shrink-0" />,
+          error: <FiAlertCircle className="text-rose-500 text-base shrink-0" />,
+          warning: <FiAlertTriangle className="text-brand-accent-orange text-base shrink-0" />,
+          info: <FiInfo className="text-brand-accent-secondary text-base shrink-0" />,
+        }}
+        toastOptions={{
+          classNames: {
+            toast:
+              '!bg-brand-bg-panel !border !border-brand-border-dark !text-white !font-mono !text-[12px] !rounded-lg !shadow-panel !px-3.5 !py-3 !gap-2.5',
+            title: '!text-white !font-semibold',
+            description: '!font-sans !text-slate-400 !text-[11px]',
+            closeButton:
+              '!bg-brand-bg-panelLight !border !border-brand-border-dark !text-slate-400 hover:!text-white',
+            success: '!border-emerald-500/40',
+            error: '!border-rose-500/40',
+            warning: '!border-orange-500/40',
+            info: '!border-cyan-500/40',
+          },
+        }}
       />
     </div>
   );

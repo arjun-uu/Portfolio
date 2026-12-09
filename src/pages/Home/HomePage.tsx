@@ -30,7 +30,7 @@ export function HomePage() {
           </div>
           <div className="flex items-center gap-2.5 text-slate-400 text-[11px]">
             <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-brand-bg-panel border border-brand-border-dark font-mono text-slate-300">
-              .NET 8.0 Core
+              .NET 10.0 Core
             </span>
             <span className="font-mono text-slate-500">utf-8</span>
           </div>

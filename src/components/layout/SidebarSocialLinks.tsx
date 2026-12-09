@@ -21,12 +21,22 @@ const HOVER_ACCENTS: Record<string, { bar: string; text: string }> = {
   },
 };
 
-export function SidebarSocialLinks() {
+interface SidebarSocialLinksProps {
+  showHeader?: boolean;
+  className?: string;
+}
+
+export function SidebarSocialLinks({
+  showHeader = true,
+  className,
+}: SidebarSocialLinksProps) {
   return (
-    <div className="flex flex-col gap-2 w-full font-mono text-xs select-none">
-      <div className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider px-2.5">
-        Quick Links
-      </div>
+    <div className={cn('flex flex-col gap-2 w-full font-mono text-xs select-none', className)}>
+      {showHeader && (
+        <div className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider px-2.5">
+          Quick Links
+        </div>
+      )}
 
       <div className="rounded-lg border border-brand-border-dark bg-brand-bg-dark/60 divide-y divide-brand-border-dark overflow-hidden">
         {socialLinks.map((link) => {

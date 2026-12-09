@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { FiGithub, FiSun, FiMoon, FiSearch, FiMenu } from 'react-icons/fi';
 import { useTheme } from '../../hooks/useTheme';
 import { siteConfig } from '../../constants/site';
@@ -19,22 +20,49 @@ export function TerminalHeader({ onMenuToggle, onCommandPaletteToggle }: Termina
 
   return (
     <header className="h-14 bg-brand-bg-panel/95 backdrop-blur-sm border-b border-brand-border-dark flex items-center justify-between px-3 sm:px-4 sticky top-0 z-40 select-none shrink-0">
-      <div className="flex items-center gap-3">
-        {/* Window Chrome Dots */}
-        <div className="flex items-center gap-1.5 mr-1.5" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/90 ring-1 ring-black/10" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/90 ring-1 ring-black/10" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]/90 ring-1 ring-black/10" />
-        </div>
+      {/* Left: Arjun Brand Logo */}
+      <Link
+        to="/"
+        aria-label="Arjun.dev — Go to home page"
+        className={`group flex items-center gap-2.5 rounded-lg pr-1.5 py-0.5 transition-colors ${focusRingClass}`}
+      >
+        <span className="relative w-7 h-7 rounded-lg bg-brand-bg-dark border border-brand-border-dark group-hover:border-emerald-500/50 flex items-center justify-center overflow-hidden transition-colors shadow-sm shrink-0">
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-br from-emerald-500/15 via-transparent to-cyan-500/15 opacity-70 group-hover:opacity-100 transition-opacity"
+          />
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            className="relative w-4 h-4"
+            aria-hidden="true"
+          >
+            <path
+              d="M7.5 24.5L16 6.5L24.5 24.5"
+              className="stroke-white"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M11.75 20L16 15.75L20.25 20"
+              className="stroke-brand-accent-primary"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
 
-        {/* Terminal Prompt */}
-        <div className="hidden sm:flex items-center font-mono text-xs text-slate-400">
-          <span className="text-brand-accent-primary font-semibold">{siteConfig.username}</span>
-          <span className="text-slate-500">@</span>
-          <span className="text-brand-accent-secondary font-semibold">{siteConfig.domain}</span>
-          <span className="text-slate-500 font-semibold ml-1">:~$</span>
-        </div>
-      </div>
+        <span className="flex items-baseline whitespace-nowrap leading-none">
+          <span className="font-display font-bold text-sm tracking-tight text-white group-hover:text-brand-accent-primary transition-colors">
+            Arjun
+          </span>
+          <span className="font-mono text-xs font-semibold text-brand-accent-secondary">
+            .dev
+          </span>
+        </span>
+      </Link>
 
       {/* Right: Actions */}
       <div className="flex items-center gap-2">
