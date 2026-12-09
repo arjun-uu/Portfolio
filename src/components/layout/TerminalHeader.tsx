@@ -107,7 +107,7 @@ export function TerminalHeader({ onMenuToggle, onCommandPaletteToggle }: Termina
           href={siteConfig.resumeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center justify-center font-mono text-xs px-3 py-1.5 rounded-md transition-colors bg-brand-accent-primary text-brand-accent-onAccent font-semibold hover:bg-brand-accent-primary/90 shadow-sm ${focusRingClass}`}
+          className={`hidden sm:inline-flex items-center justify-center font-mono text-xs px-3 py-1.5 rounded-md transition-colors bg-brand-accent-primary text-brand-accent-onAccent font-semibold hover:bg-brand-accent-primary/90 shadow-sm ${focusRingClass}`}
         >
           Resume
         </a>
