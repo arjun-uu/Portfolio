@@ -41,10 +41,10 @@ export function SkillsPage() {
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto animate-fade-in-up">
       <SectionHeading
-        title="skills --list"
-        subtitle="Core programming languages, technologies, databases, and environments I work with daily."
+        title="Skills"
+        subtitle="Core programming languages, frameworks, databases, and tools I work with daily."
         icon={FiCode}
-        badge="Data Driven"
+        badge={`${skillsData.length} Categories`}
       />
 
       {/* Category Filters */}

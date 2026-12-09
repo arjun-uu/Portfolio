@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, KeyboardEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   FiHome, FiCode, FiFolder, FiBookOpen, FiBriefcase,
-  FiFileText, FiMail, FiGithub, FiSun, FiMoon, FiCornerDownLeft, FiTerminal, FiAward
+  FiFileText, FiMail, FiGithub, FiSun, FiMoon, FiCornerDownLeft, FiTerminal, FiAward, FiSearch
 } from 'react-icons/fi';
 import { siteConfig } from '../../constants/site';
 import { useTheme } from '../../hooks/useTheme';
@@ -215,18 +215,18 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
       <div className="relative w-full max-w-lg bg-brand-bg-panel border border-brand-border-dark rounded-lg shadow-2xl flex flex-col overflow-hidden max-h-[65vh] z-10 animate-fade-in-up">
         {/* Input Bar */}
         <div className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 border-b border-brand-border-dark bg-brand-bg-dark/50">
-          <span className="text-brand-accent-primary font-mono text-sm font-bold">$</span>
+          <FiSearch className="text-brand-accent-primary text-sm shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
-            placeholder="Search commands (e.g. 'View Projects')..."
+            placeholder="Search pages or actions (e.g. 'Projects')..."
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
               setActiveIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            aria-label="Search commands"
+            aria-label="Search navigation and actions"
             className="w-full bg-transparent py-3 sm:py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none font-mono"
           />
           <kbd className="text-[11px] text-slate-400 font-mono bg-brand-bg-panelLight border border-brand-border-dark px-1.5 py-0.5 rounded uppercase">
@@ -242,7 +242,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         >
           {filteredCommands.length === 0 ? (
             <div className="py-8 px-4 text-center font-mono text-xs text-slate-500">
-              No commands matched your query.
+              No results matched your search.
             </div>
           ) : (
             filteredCommands.map((cmd, idx) => {
@@ -304,7 +304,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
               <kbd className="bg-brand-bg-panelLight border border-brand-border-dark px-1.5 py-0.5 rounded text-slate-400">Enter</kbd> Select
             </span>
           </div>
-          <span>Command Menu</span>
+          <span>Quick Menu</span>
         </div>
       </div>
     </div>

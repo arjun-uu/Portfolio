@@ -29,7 +29,7 @@ export function PasswordGeneratorTool() {
     <div className="flex flex-col gap-6 flex-1 font-mono justify-center">
       <div className="flex flex-col gap-2">
         <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
-          // Generated Key Code:
+          Generated Password
         </span>
         <div className="flex items-center justify-between bg-brand-bg-dark border border-brand-border-dark rounded-md p-2.5 sm:p-3.5 text-sm font-semibold select-text text-white gap-2.5 sm:gap-3">
           <span className="break-all tracking-wider font-mono">
@@ -97,7 +97,7 @@ export function PasswordGeneratorTool() {
 
       <div className="flex justify-end select-none">
         <Button variant="terminal" onClick={generatePassword} className="text-xs">
-          Regenerate key()
+          Generate New Password
         </Button>
       </div>
     </div>

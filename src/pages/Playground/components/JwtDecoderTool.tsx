@@ -23,7 +23,7 @@ export function JwtDecoderTool() {
           htmlFor="jwt-input"
           className="text-xs text-slate-400 font-semibold uppercase tracking-wider"
         >
-          // Enter Encoded JWT Token:
+          Encoded JWT Token
         </label>
         <textarea
           id="jwt-input"
@@ -47,7 +47,7 @@ export function JwtDecoderTool() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <span className="text-xs text-brand-accent-secondary font-semibold uppercase tracking-wider">
-                // Header (Algorithm &amp; Type):
+                Header (Algorithm &amp; Type)
               </span>
               <button
                 type="button"
@@ -72,7 +72,7 @@ export function JwtDecoderTool() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <span className="text-xs text-brand-accent-purple font-semibold uppercase tracking-wider">
-                // Payload (Claims):
+                Payload (Claims)
               </span>
               <button
                 type="button"

@@ -15,17 +15,17 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-brand-border-dark">
         <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
-          // CONTROL PANEL
+          Project Overview
         </span>
         <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
-          ID: {project.id}
+          {project.category}
         </span>
       </div>
 
       {/* Actions & Deployments */}
       <div className="flex flex-col gap-2.5">
         <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
-          // DEPLOYMENTS
+          Links
         </span>
         <div className="flex flex-col gap-2">
           {project.githubUrl && (
@@ -63,7 +63,7 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
       {/* System Metrics & Stats Grid */}
       <div className="flex flex-col gap-2.5">
         <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
-          // STATS GRID
+          Metrics
         </span>
         <div className="grid grid-cols-2 gap-[1px] bg-brand-border-dark border border-brand-border-dark rounded-lg overflow-hidden">
           <div className="bg-brand-bg-panelLight/60 p-2.5 sm:p-3 flex items-center justify-between gap-2">
@@ -105,7 +105,7 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
       {/* Tech Stack Specs */}
       <div className="flex flex-col gap-3">
         <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
-          // SPECIFICATION STACK
+          Tech Stack
         </span>
         <div className="flex flex-wrap gap-1.5">
           {project.technologies.map((tech) => (

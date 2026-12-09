@@ -3,116 +3,94 @@ import { Card } from './Card';
 import { cn } from '../../utils/cn';
 
 interface TimelineItemProps {
-  commandPath: string;
-  yearPill: string;
   title: string;
   subtitle: React.ReactNode;
-  meta: React.ReactNode;
+  meta?: React.ReactNode;
+  headerRight?: React.ReactNode;
+  eyebrow?: React.ReactNode;
   details: string[];
   accent?: 'primary' | 'secondary' | 'purple';
+  highlighted?: boolean;
   footer?: React.ReactNode;
 }
 
 export function TimelineItem({
-  commandPath,
-  yearPill,
   title,
   subtitle,
   meta,
+  headerRight,
+  eyebrow,
   details,
   accent = 'primary',
+  highlighted = false,
   footer,
 }: TimelineItemProps) {
-  const dotHoverClass =
+  const bulletColorClass =
     accent === 'secondary'
-      ? 'group-hover:border-brand-accent-secondary group-hover:bg-brand-accent-secondary/10'
+      ? 'bg-brand-accent-secondary/80'
       : accent === 'purple'
-        ? 'group-hover:border-brand-accent-purple group-hover:bg-brand-accent-purple/10'
-        : 'group-hover:border-brand-accent-primary group-hover:bg-brand-accent-primary/10';
-
-  const innerDotHoverClass =
-    accent === 'secondary'
-      ? 'group-hover:bg-brand-accent-secondary'
-      : accent === 'purple'
-        ? 'group-hover:bg-brand-accent-purple'
-        : 'group-hover:bg-brand-accent-primary';
+        ? 'bg-brand-accent-purple/80'
+        : 'bg-brand-accent-primary/80';
 
   return (
-    <div className="relative pl-0 md:pl-8 group">
-      {/* Timeline Bullet Dot (hidden on mobile, shown on md+) */}
+    <div className="relative group">
+      {/* Timeline Rail Node */}
       <span
         aria-hidden="true"
         className={cn(
-          'hidden md:flex absolute -left-[9px] top-2 h-4 w-4 items-center justify-center rounded-full border border-brand-border-dark bg-brand-bg-dark text-slate-500 transition-colors duration-200',
-          dotHoverClass
+          'absolute -left-[calc(1.5rem+0.375rem+0.5px)] sm:-left-[calc(2rem+0.375rem+0.5px)] top-5 w-3 h-3 rounded-full transition-colors duration-200',
+          highlighted
+            ? 'bg-brand-accent-primary border-2 border-brand-bg-panel ring-4 ring-emerald-500/15'
+            : 'bg-brand-bg-panel border-2 border-brand-border-light group-hover:border-brand-accent-primary'
         )}
-      >
-        <span
-          className={cn(
-            'h-1.5 w-1.5 rounded-full bg-slate-500 transition-colors duration-200',
-            innerDotHoverClass
-          )}
-        />
-      </span>
+      />
 
       <Card
         hoverGlow={true}
         glowColor={accent}
-        className="p-3.5 sm:p-4 md:p-5 flex flex-col gap-3.5 sm:gap-4 rounded-lg"
+        className="p-4 sm:p-5 flex flex-col gap-4 rounded-lg"
       >
-        {/* Simulated File Tab Bar */}
-        <div className="flex items-center justify-between gap-3 border-b border-brand-border-dark pb-3 select-none">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="font-mono text-xs text-brand-accent-secondary font-semibold shrink-0">
-              $ cat
-            </span>
-            <span className="font-mono text-xs text-slate-200 font-medium truncate">
-              {commandPath}
-            </span>
-          </div>
-          <span
-            className={cn(
-              'font-mono text-[11px] px-2 py-0.5 rounded border font-semibold uppercase tracking-wider shrink-0',
-              accent === 'secondary'
-                ? 'border-cyan-500/25 bg-brand-accent-secondary/10 text-brand-accent-secondary'
-                : accent === 'purple'
-                  ? 'border-violet-500/25 bg-brand-accent-purple/10 text-brand-accent-purple'
-                  : 'border-emerald-500/25 bg-brand-accent-primary/10 text-brand-accent-primary'
-            )}
-          >
-            {yearPill}
-          </span>
-        </div>
-
-        {/* Main Content Info */}
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
-            <div>
-              <h2 className="text-sm md:text-base font-bold text-white leading-tight font-sans">
-                {title}
-              </h2>
-              <div className="text-xs text-brand-accent-secondary mt-1 font-mono">{subtitle}</div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] md:text-xs text-slate-400 font-mono">
-              {meta}
+        {/* Header: Title, Institution/Company, and Right Badges */}
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3.5 border-b border-brand-border-dark">
+          <div className="flex flex-col gap-1 min-w-0">
+            {eyebrow && <div className="mb-0.5">{eyebrow}</div>}
+            <h2 className="text-base font-bold text-white leading-snug font-display tracking-tight">
+              {title}
+            </h2>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs mt-0.5">
+              <span className="text-brand-accent-secondary font-medium">{subtitle}</span>
+              {meta && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400 font-mono">
+                  {meta}
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Console Output Bullets */}
-          <div className="flex flex-col gap-2 font-mono text-xs text-slate-400 bg-brand-bg-dark/60 border border-brand-border-dark p-3 sm:p-3.5 rounded-md leading-relaxed">
-            {details.map((detail, idx) => (
-              <div key={idx} className="flex gap-2 items-start">
-                <span className="text-brand-accent-primary select-none font-bold mt-[1px]" aria-hidden="true">
-                  &gt;
-                </span>
-                <span className="flex-1 text-slate-300 font-sans">{detail}</span>
-              </div>
-            ))}
-          </div>
-
-          {footer}
+          {headerRight && (
+            <div className="flex flex-wrap sm:flex-col sm:items-end gap-1.5 shrink-0 select-none">
+              {headerRight}
+            </div>
+          )}
         </div>
+
+        {/* Highlights List */}
+        <ul className="flex flex-col gap-2">
+          {details.map((detail, idx) => (
+            <li
+              key={idx}
+              className="flex items-start gap-2.5 text-xs md:text-[13px] font-sans text-slate-300 leading-relaxed"
+            >
+              <span
+                aria-hidden="true"
+                className={cn('w-1.5 h-1.5 rounded-full mt-[7px] shrink-0', bulletColorClass)}
+              />
+              <span className="flex-1">{detail}</span>
+            </li>
+          ))}
+        </ul>
+
+        {footer}
       </Card>
     </div>
   );

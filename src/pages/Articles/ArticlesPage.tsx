@@ -8,10 +8,10 @@ export function ArticlesPage() {
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto animate-fade-in-up">
       <SectionHeading
-        title="articles --feed"
-        subtitle="Developer concepts, architecture essays, tutorial briefs, and tech writeups."
+        title="Articles"
+        subtitle="Engineering essays, architecture walkthroughs, and technical writeups."
         icon={FiFileText}
-        badge="Insights"
+        badge={`${articlesData.length} Articles`}
       />
 
       {/* Grid List */}
@@ -78,7 +78,7 @@ export function ArticlesPage() {
                 </a>
               ) : (
                 <span className="font-mono text-[11px] text-slate-500 italic">
-                  Draft local draft.xml
+                  Coming Soon
                 </span>
               )}
             </div>

@@ -30,10 +30,10 @@ export function ProjectDetailsPage() {
   }
 
   const tabs = [
-    { id: 'readme', name: 'README', icon: FiFileText, color: 'text-brand-accent-primary' },
-    { id: 'problem', name: 'problem_statement', icon: FiAlertCircle, color: 'text-amber-600 dark:text-amber-400' },
-    { id: 'architecture', name: 'architecture', icon: FiLayers, color: 'text-brand-accent-secondary' },
-    { id: 'challenges', name: 'challenges', icon: FiSliders, color: 'text-rose-500 dark:text-rose-400' },
+    { id: 'readme', name: 'Overview', icon: FiFileText, color: 'text-brand-accent-primary' },
+    { id: 'problem', name: 'Problem & Solution', icon: FiAlertCircle, color: 'text-amber-600 dark:text-amber-400' },
+    { id: 'architecture', name: 'Architecture', icon: FiLayers, color: 'text-brand-accent-secondary' },
+    { id: 'challenges', name: 'Challenges', icon: FiSliders, color: 'text-rose-500 dark:text-rose-400' },
   ];
 
   return (
@@ -46,10 +46,10 @@ export function ProjectDetailsPage() {
           className="flex items-center gap-1.5 font-mono text-xs text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60 rounded px-1 py-0.5 -ml-1"
         >
           <FiArrowLeft className="text-sm" aria-hidden="true" />
-          <span>cd ../projects</span>
+          <span>Back to Projects</span>
         </button>
         <span className="font-mono text-slate-500 text-[11px] hidden md:inline">
-          PATH: ~/portfolio/projects/{project.id}
+          {project.category} / {project.name}
         </span>
       </div>
 
@@ -94,9 +94,9 @@ export function ProjectDetailsPage() {
             })}
           </div>
 
-          {/* Sub-header Path Bar */}
+          {/* Sub-header Bar */}
           <div className="bg-brand-bg-panel px-3 sm:px-4 py-1.5 border-b border-brand-border-dark font-mono text-[11px] text-slate-500 select-none">
-            <span>src/projects/{project.id}/{tabs.find((t) => t.id === activeTab)?.name}</span>
+            <span>{project.name} · {tabs.find((t) => t.id === activeTab)?.name}</span>
           </div>
 
           {/* Editor Body */}

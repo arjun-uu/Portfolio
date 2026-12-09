@@ -23,13 +23,13 @@ export function ReadmeHighlight({ project }: ReadmeHighlightProps) {
         <div className="flex items-center gap-2">
           <FiFileText className="text-brand-accent-secondary text-sm shrink-0" aria-hidden="true" />
           <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
-            File: README.md
+            Overview
           </span>
         </div>
         <div className="flex items-center gap-2.5 text-[11px] text-slate-500 font-medium uppercase">
-          <span>Type: Markdown</span>
+          <span>{project.category}</span>
           <span aria-hidden="true">·</span>
-          <span>Status: Verified</span>
+          <span>{project.status}</span>
         </div>
       </div>
 
@@ -38,7 +38,7 @@ export function ReadmeHighlight({ project }: ReadmeHighlightProps) {
         <div className="flex flex-col gap-1.5 select-none">
           <div className="flex items-center gap-2.5 flex-wrap">
             <h2 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
-              # {project.name}
+              {project.name}
             </h2>
             <Badge variant="outline" size="sm" className="font-normal font-mono">
               v1.0.0
@@ -67,7 +67,7 @@ export function ReadmeHighlight({ project }: ReadmeHighlightProps) {
         {/* Specifications Grid */}
         <div className="flex flex-col gap-3 pt-1">
           <div className="text-[11px] font-mono text-slate-500 uppercase tracking-widest font-semibold select-none">
-            // Specifications Stack
+            Specifications
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">

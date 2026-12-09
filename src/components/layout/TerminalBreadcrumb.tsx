@@ -1,37 +1,53 @@
 import { useLocation } from 'react-router-dom';
+import { projectsData } from '../../data/projects';
 
-const ROUTE_FILE_SPECS: Record<string, string> = {
-  '/': 'home.md',
-  '/skills': 'skills.json',
-  '/certifications': 'certifications.json',
-  '/education': 'education.edu',
-  '/experience': 'experience.log',
-  '/articles': 'articles.db',
-  '/playground': 'playground.sh',
-  '/contact': 'contact.sh',
+const ROUTE_LABELS: Record<string, string> = {
+  '/': 'Home',
+  '/skills': 'Skills',
+  '/certifications': 'Certifications',
+  '/education': 'Education',
+  '/experience': 'Experience',
+  '/articles': 'Articles',
+  '/playground': 'Playground',
+  '/contact': 'Contact',
 };
 
 export function TerminalBreadcrumb() {
   const location = useLocation();
   const path = location.pathname;
 
-  let fileSpec = ROUTE_FILE_SPECS[path];
-  if (!fileSpec) {
+  let sectionLabel = ROUTE_LABELS[path];
+  let subLabel: string | undefined;
+
+  if (!sectionLabel) {
     if (path.startsWith('/projects')) {
+      sectionLabel = 'Projects';
       const segments = path.split('/').filter(Boolean);
-      fileSpec = segments.length > 1 ? `projects/${segments[1]}.json` : 'projects.json';
+      if (segments.length > 1) {
+        const matched = projectsData.find((p) => p.id === segments[1]);
+        subLabel = matched ? matched.name : segments[1];
+      }
     } else {
-      fileSpec = '404.sh';
+      sectionLabel = 'Not Found';
     }
   }
 
-  const pathDisplay = path === '/' ? '~/portfolio' : `~/portfolio${path}`;
-
   return (
-    <div className="flex items-center gap-2 font-mono text-[11px] md:text-xs text-slate-500 select-none pb-2.5 sm:pb-3 border-b border-brand-border-dark mb-4 sm:mb-5">
-      <span className="text-brand-accent-secondary truncate">{pathDisplay}</span>
-      <span className="text-slate-600" aria-hidden="true">·</span>
-      <span className="text-brand-accent-orange shrink-0">{fileSpec}</span>
-    </div>
+    <nav
+      aria-label="Breadcrumb"
+      className="flex items-center gap-2 font-mono text-[11px] md:text-xs text-slate-500 select-none pb-2.5 sm:pb-3 border-b border-brand-border-dark mb-4 sm:mb-5"
+    >
+      <span className="text-brand-accent-secondary shrink-0">Portfolio</span>
+      <span className="text-slate-600" aria-hidden="true">/</span>
+      <span className={subLabel ? 'text-slate-400 shrink-0' : 'text-white font-medium truncate'}>
+        {sectionLabel}
+      </span>
+      {subLabel && (
+        <>
+          <span className="text-slate-600" aria-hidden="true">/</span>
+          <span className="text-white font-medium truncate">{subLabel}</span>
+        </>
+      )}
+    </nav>
   );
 }

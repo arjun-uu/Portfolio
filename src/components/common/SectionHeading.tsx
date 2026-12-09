@@ -17,17 +17,20 @@ export function SectionHeading({
   iconColorClass = 'text-brand-accent-primary',
 }: SectionHeadingProps) {
   return (
-    <div className="mb-4 sm:mb-6 font-mono select-none">
-      <div className="flex items-center gap-2.5 flex-wrap">
-        {Icon && <Icon className={cn('text-xl md:text-2xl shrink-0', iconColorClass)} aria-hidden="true" />}
-        <h1 className="text-lg md:text-2xl font-bold tracking-tight text-white flex items-center">
-          {title}
-          <span className="text-brand-accent-primary ml-0.5" aria-hidden="true">
-            _
-          </span>
-        </h1>
+    <div className="pb-4 border-b border-brand-border-dark select-none">
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-3 min-w-0">
+          {Icon && (
+            <span className="w-9 h-9 rounded-lg bg-brand-bg-panelLight border border-brand-border-dark flex items-center justify-center shrink-0">
+              <Icon className={cn('text-lg', iconColorClass)} aria-hidden="true" />
+            </span>
+          )}
+          <h1 className="text-xl md:text-2xl font-display font-bold tracking-tight text-white">
+            {title}
+          </h1>
+        </div>
         {badge && (
-          <span className="ml-1 bg-brand-bg-panelLight text-slate-400 text-[11px] font-semibold px-2 py-0.5 rounded border border-brand-border-dark uppercase tracking-wider">
+          <span className="font-mono bg-brand-bg-panelLight text-slate-400 text-[11px] font-semibold px-2.5 py-1 rounded-md border border-brand-border-dark uppercase tracking-wider shrink-0">
             {badge}
           </span>
         )}

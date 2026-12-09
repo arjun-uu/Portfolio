@@ -8,11 +8,10 @@ export function CertificationsPage() {
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto animate-fade-in-up">
       <SectionHeading
-        title="certifications --list"
-        subtitle="Professional credentials, course certifications, and specializations validating my technical expertise."
+        title="Certifications"
+        subtitle="Professional credentials, certifications, and courses validating my technical expertise."
         icon={FiAward}
-        badge="Credentials"
-        iconColorClass="text-brand-accent-secondary"
+        badge={`${certificationsData.length} Earned`}
       />
 
       {/* Certifications Grid */}

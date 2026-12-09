@@ -21,7 +21,7 @@ export function JsonFormatterTool() {
           htmlFor="json-input"
           className="text-xs text-slate-400 font-semibold uppercase tracking-wider"
         >
-          // Enter JSON Input Payload:
+          JSON Input
         </label>
         <textarea
           id="json-input"
@@ -52,7 +52,7 @@ export function JsonFormatterTool() {
         <div className="flex flex-col gap-2 flex-1 mt-1">
           <div className="flex items-center justify-between">
             <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
-              // Formatted Output:
+              Formatted Output
             </span>
             <button
               type="button"

@@ -12,10 +12,10 @@ import { cn } from '../../utils/cn';
 type ToolTab = 'jwt' | 'regex' | 'password' | 'json';
 
 const TOOL_TABS: Array<{ id: ToolTab; label: string }> = [
-  { id: 'jwt', label: 'jwt_decoder.json' },
-  { id: 'regex', label: 'regex_tester.sh' },
-  { id: 'password', label: 'password_gen.bin' },
-  { id: 'json', label: 'json_formatter.json' },
+  { id: 'jwt', label: 'JWT Decoder' },
+  { id: 'regex', label: 'Regex Tester' },
+  { id: 'password', label: 'Password Generator' },
+  { id: 'json', label: 'JSON Formatter' },
 ];
 
 export function PlaygroundPage() {
@@ -25,10 +25,10 @@ export function PlaygroundPage() {
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto animate-fade-in-up">
       <SectionHeading
-        title="play --tools"
-        subtitle="An interactive playground containing essential mini-utilities for encoding, pattern testing, formatting, and cryptography."
+        title="Playground"
+        subtitle="Interactive developer utilities for encoding, pattern testing, formatting, and password generation."
         icon={FiTerminal}
-        badge="Dev utilities"
+        badge={`${TOOL_TABS.length} Tools`}
       />
 
       {/* Code Editor Style Tab Selector */}

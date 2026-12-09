@@ -87,7 +87,7 @@ export function RegexTesterTool() {
             htmlFor="regex-pattern"
             className="text-xs text-slate-400 font-semibold uppercase tracking-wider"
           >
-            // Regex Pattern:
+            Regex Pattern
           </label>
           <div className="flex items-center bg-brand-bg-dark border border-brand-border-dark focus-within:border-cyan-500/60 focus-within:ring-1 focus-within:ring-brand-accent-secondary/40 rounded-md px-3 py-2 transition-colors">
             <span className="text-slate-500 font-bold mr-1" aria-hidden="true">/</span>
@@ -105,7 +105,7 @@ export function RegexTesterTool() {
 
         <div className="flex flex-col gap-1.5">
           <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
-            // Flags:
+            Flags
           </span>
           <div className="flex items-center justify-around h-[38px] bg-brand-bg-dark border border-brand-border-dark rounded-md text-xs select-none">
             {FLAG_OPTIONS.map((item) => (
@@ -148,7 +148,7 @@ export function RegexTesterTool() {
             htmlFor="regex-target"
             className="text-xs text-slate-400 font-semibold uppercase tracking-wider"
           >
-            // Test Target String:
+            Test Target String
           </label>
           <textarea
             id="regex-target"
@@ -162,7 +162,7 @@ export function RegexTesterTool() {
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
             <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
-              // Highlights &amp; Matches ({regexMatches.length}):
+              Highlights &amp; Matches ({regexMatches.length})
             </span>
             <Badge variant={regexMatches.length > 0 ? 'primary' : 'outline'} size="sm">
               {regexMatches.length > 0 ? 'Match Found' : 'No Matches'}
@@ -177,7 +177,7 @@ export function RegexTesterTool() {
       {regexMatches.length > 0 && (
         <div className="flex flex-col gap-1.5 mt-1 max-h-32 overflow-y-auto">
           <div className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
-            // Match Capture Logs:
+            Match Captures
           </div>
           <div className="flex flex-col gap-1 text-[11px] font-sans">
             {regexMatches.slice(0, 10).map((match, idx) => (

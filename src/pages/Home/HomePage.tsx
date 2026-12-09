@@ -26,28 +26,19 @@ export function HomePage() {
         <div className="bg-brand-bg-panelLight/70 px-3 sm:px-4 py-2 sm:py-2.5 border-b border-brand-border-dark flex items-center justify-between select-none">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-brand-accent-primary" aria-hidden="true" />
-            <span className="text-slate-300 font-semibold text-xs tracking-wide">bash - hero.sh</span>
+            <span className="text-slate-300 font-semibold text-xs tracking-wide">Developer Profile</span>
           </div>
           <div className="flex items-center gap-2.5 text-slate-400 text-[11px]">
             <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-brand-bg-panel border border-brand-border-dark font-mono text-slate-300">
               .NET 10.0 Core
             </span>
-            <span className="font-mono text-slate-500">utf-8</span>
           </div>
         </div>
 
         {/* Terminal Body */}
         <div className="p-3.5 sm:p-6 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 text-slate-300 items-center">
-          {/* Left: Terminal Output / Details */}
+          {/* Left: Profile Details */}
           <div className="lg:col-span-7 flex flex-col gap-5 w-full">
-            <div>
-              <div className="text-slate-500 mb-1 select-none text-xs font-mono">~/portfolio</div>
-              <div className="flex items-center gap-2 font-mono text-xs sm:text-sm">
-                <span className="text-brand-accent-primary font-bold">$</span>
-                <span className="text-white font-semibold">whoami --verbose</span>
-              </div>
-            </div>
-
             <div className="font-sans flex flex-col gap-3.5">
               {/* Name & Active Status */}
               <div className="flex items-center gap-3 flex-wrap select-none">
@@ -56,7 +47,7 @@ export function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-brand-accent-primary font-semibold uppercase tracking-wider select-none">
                   <span className="inline-flex rounded-full h-1.5 w-1.5 bg-brand-accent-primary" aria-hidden="true" />
-                  <span>sys.active</span>
+                  <span>{siteConfig.availability.label}</span>
                 </span>
               </div>
 

@@ -28,10 +28,10 @@ export function ProjectsPage() {
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto animate-fade-in-up">
       <SectionHeading
-        title="projects --list"
-        subtitle="Explore my repositories, web services, microservices, and AI integrations."
+        title="Projects"
+        subtitle="Explore my full-stack applications, web services, microservices, and AI integrations."
         icon={FiFolder}
-        badge={`${projectsData.length} Total`}
+        badge={`${projectsData.length} Projects`}
       />
 
       {/* Controls Bar */}

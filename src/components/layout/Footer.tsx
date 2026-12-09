@@ -10,7 +10,6 @@ export function Footer() {
     <footer className="h-10 bg-brand-bg-panel border-t border-brand-border-dark flex items-center justify-between px-3 sm:px-4 text-[11px] font-mono text-slate-400 select-none z-10 shrink-0">
       {/* Left: Credit */}
       <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
-        <span className="text-brand-accent-primary font-semibold">$</span>
         <span className="text-brand-accent-primary">code</span>
         <span className="text-slate-500" aria-hidden="true">→</span>
         <span className="text-brand-accent-secondary">build</span>

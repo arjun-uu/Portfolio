@@ -46,10 +46,10 @@ export function ContactPage() {
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto animate-fade-in-up">
       <SectionHeading
-        title="contact --send"
-        subtitle="Establish a connection. Send me inquiries, contract proposals, or messages."
+        title="Contact"
+        subtitle="Reach out for software engineering roles, freelance projects, or collaborations."
         icon={FiMail}
-        badge="Socket"
+        badge={label}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -68,7 +68,7 @@ export function ContactPage() {
                   <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]/90 ring-1 ring-black/10" />
                 </span>
                 <span className="font-mono text-xs font-semibold text-slate-300 ml-1">
-                  contact.sh
+                  Send a Message
                 </span>
               </div>
               <span
@@ -93,7 +93,7 @@ export function ContactPage() {
                   />
                 )}
                 <span>
-                  {isSubmitting ? 'sending...' : isSent ? 'sent' : 'utf-8'}
+                  {isSubmitting ? 'sending...' : isSent ? 'sent' : 'Ready'}
                 </span>
               </span>
             </div>
@@ -262,7 +262,7 @@ export function ContactPage() {
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2 pb-3 border-b border-brand-border-dark select-none">
                 <h2 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                  // CONNECTION SPECS
+                  Connection Details
                 </h2>
                 <span
                   className={cn(
@@ -363,7 +363,7 @@ export function ContactPage() {
             {/* Bottom Section: Synced Quick Links & Resume */}
             <div className="flex flex-col gap-3">
               <h2 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider select-none">
-                // QUICK LINKS
+                Quick Links
               </h2>
 
               <SidebarSocialLinks showHeader={false} />
