@@ -78,7 +78,7 @@ export function ContactPage() {
                     ? 'text-brand-accent-secondary'
                     : isSent
                       ? 'text-brand-accent-primary font-semibold'
-                      : 'text-slate-500'
+                      : 'text-slate-400'
                 )}
               >
                 {(isSubmitting || isSent) && (
@@ -184,7 +184,7 @@ export function ContactPage() {
                   <textarea
                     id="message"
                     name="message"
-                    rows={6}
+                    rows={4}
                     value={form.message}
                     onChange={handleInputChange}
                     onBlur={handleBlur}
@@ -193,7 +193,7 @@ export function ContactPage() {
                     aria-describedby={errors.message ? 'message-error' : undefined}
                     className={cn(
                       inputBaseClass,
-                      'resize-none leading-relaxed',
+                      'resize-none leading-relaxed sm:min-h-[132px]',
                       getFieldClass(Boolean(errors.message))
                     )}
                   />
@@ -221,7 +221,7 @@ export function ContactPage() {
                         className="text-brand-accent-primary text-sm shrink-0"
                         aria-hidden="true"
                       />
-                      <span className="truncate font-medium">
+                      <span className="font-medium leading-snug">
                         Message sent successfully. Thanks for reaching out!
                       </span>
                     </div>
@@ -298,7 +298,7 @@ export function ContactPage() {
                       aria-hidden="true"
                     />
                     <div className="flex flex-col min-w-0">
-                      <span className="text-[10px] text-slate-500 uppercase tracking-wider">
+                      <span className="text-[10px] text-slate-400 uppercase tracking-wider">
                         Location
                       </span>
                       <span className="text-xs font-sans font-medium text-white truncate">
@@ -319,7 +319,7 @@ export function ContactPage() {
                       aria-hidden="true"
                     />
                     <div className="flex flex-col min-w-0 flex-1">
-                      <span className="text-[10px] text-slate-500 uppercase tracking-wider">
+                      <span className="text-[10px] text-slate-400 uppercase tracking-wider">
                         Email
                       </span>
                       <a

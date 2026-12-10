@@ -24,7 +24,7 @@ export function ArticlesPage() {
             className="flex flex-col p-3.5 sm:p-5 group"
           >
             {/* Top Meta Details */}
-            <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-slate-500 mb-2.5 select-none">
+            <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-slate-400 mb-2.5 select-none">
               <span className="text-brand-accent-secondary font-semibold uppercase tracking-wider">
                 {article.category}
               </span>
@@ -77,7 +77,7 @@ export function ArticlesPage() {
                   />
                 </a>
               ) : (
-                <span className="font-mono text-[11px] text-slate-500 italic">
+                <span className="font-mono text-[11px] text-slate-400 italic">
                   Coming Soon
                 </span>
               )}

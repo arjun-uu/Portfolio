@@ -1,8 +1,9 @@
-import { FiGithub, FiExternalLink, FiGitCommit, FiClock, FiActivity, FiTag } from 'react-icons/fi';
+import { FiGitCommit, FiClock, FiActivity, FiTag } from 'react-icons/fi';
 import { Project } from '../../../types/project';
 import { ProjectStats, getTechBadgeVariant } from '../hooks/useProjectDetails';
 import { Card } from '../../../components/common/Card';
 import { Badge } from '../../../components/common/Badge';
+import { ProjectActionLinks } from './ProjectActionLinks';
 
 interface ProjectControlPanelProps {
   project: Project;
@@ -17,52 +18,24 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
         <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
           Project Overview
         </span>
-        <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
+        <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">
           {project.category}
         </span>
       </div>
 
-      {/* Actions & Deployments */}
-      <div className="flex flex-col gap-2.5">
-        <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
+      {/* Actions & Deployments (Desktop sidebar; mobile renders quick links above tabs) */}
+      <div className="hidden lg:flex flex-col gap-2.5">
+        <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">
           Links
         </span>
-        <div className="flex flex-col gap-2">
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 bg-brand-bg-dark border border-brand-border-dark hover:border-brand-accent-secondary px-4 py-2.5 rounded-md text-xs text-white hover:bg-brand-bg-panelLight transition-colors w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-secondary/60"
-            >
-              <FiGithub className="text-sm text-slate-400" aria-hidden="true" />
-              <span>Explore Source Code</span>
-            </a>
-          )}
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 bg-brand-accent-primary hover:bg-brand-accent-primary/90 px-4 py-2.5 rounded-md text-xs text-brand-accent-onAccent font-semibold transition-colors w-full shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60"
-            >
-              <FiExternalLink className="text-sm" aria-hidden="true" />
-              <span>Launch Live Instance</span>
-            </a>
-          )}
-          {!project.githubUrl && !project.liveUrl && (
-            <p className="text-xs text-slate-500 text-center py-2">
-              No public deployment routes found.
-            </p>
-          )}
-        </div>
+        <ProjectActionLinks project={project} layout="stack" />
       </div>
 
-      <div className="border-t border-brand-border-dark" />
+      <div className="hidden lg:block border-t border-brand-border-dark" />
 
       {/* System Metrics & Stats Grid */}
       <div className="flex flex-col gap-2.5">
-        <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
+        <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">
           Metrics
         </span>
         <div className="grid grid-cols-2 gap-[1px] bg-brand-border-dark border border-brand-border-dark rounded-lg overflow-hidden">
@@ -104,7 +77,7 @@ export function ProjectControlPanel({ project, stats }: ProjectControlPanelProps
 
       {/* Tech Stack Specs */}
       <div className="flex flex-col gap-3">
-        <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
+        <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">
           Tech Stack
         </span>
         <div className="flex flex-wrap gap-1.5">

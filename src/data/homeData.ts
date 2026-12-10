@@ -1,41 +1,60 @@
+import { IconType } from 'react-icons';
 import { FiFolder, FiGithub, FiCode } from 'react-icons/fi';
 import { FaRocket } from 'react-icons/fa';
+import { siteConfig } from '../constants/site';
 
-export const homeStatsData = [
+export type StatAccent = 'primary' | 'secondary' | 'purple' | 'orange';
+
+export interface HomeStatItem {
+  id: string;
+  label: string;
+  count: string;
+  unit?: string;
+  subLabel: string;
+  subLabelAccent?: boolean;
+  icon: IconType;
+  accent: StatAccent;
+  to?: string;
+  href?: string;
+}
+
+export const homeStatsData: HomeStatItem[] = [
   {
+    id: 'projects',
     label: 'Projects',
     count: '18',
+    subLabel: '+5 this year',
+    subLabelAccent: true,
     icon: FiFolder,
-    subLabel: '+ 5 this year',
-    subLabelClass: 'text-brand-accent-primary font-semibold',
-    glowColor: 'secondary' as const,
-    color: 'text-brand-accent-secondary',
+    accent: 'secondary',
+    to: '/projects',
   },
   {
+    id: 'contributions',
     label: 'Contributions',
     count: '1,280',
-    icon: FiGithub,
     subLabel: 'This year',
-    subLabelClass: 'text-slate-500',
-    glowColor: 'primary' as const,
-    color: 'text-white',
+    icon: FiGithub,
+    accent: 'primary',
+    href: siteConfig.github,
   },
   {
-    label: 'Years Experience',
+    id: 'experience',
+    label: 'Experience',
     count: '2+',
-    icon: FiCode,
+    unit: 'yrs',
     subLabel: 'Software Engineer',
-    subLabelClass: 'text-slate-500',
-    glowColor: 'purple' as const,
-    color: 'text-brand-accent-purple',
+    icon: FiCode,
+    accent: 'purple',
+    to: '/experience',
   },
   {
+    id: 'tech-stack',
     label: 'Tech Stack',
     count: '12+',
-    icon: FaRocket,
     subLabel: 'Technologies',
-    subLabelClass: 'text-slate-500',
-    glowColor: 'orange' as const,
-    color: 'text-brand-accent-orange',
+    icon: FaRocket,
+    accent: 'orange',
+    to: '/skills',
   },
 ];

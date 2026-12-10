@@ -6,6 +6,7 @@ import { SectionHeading } from '../../components/common/SectionHeading';
 import { Card } from '../../components/common/Card';
 import { Badge } from '../../components/common/Badge';
 import { cn } from '../../utils/cn';
+import { getProjectStatusMeta } from '../../utils/projectStatus';
 
 type ProjectCategory = 'All' | 'Frontend' | 'Backend' | 'Full Stack' | 'AI' | 'Other';
 const CATEGORIES: ProjectCategory[] = ['All', 'Frontend', 'Backend', 'Full Stack', 'AI', 'Other'];
@@ -38,7 +39,7 @@ export function ProjectsPage() {
       <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between select-none">
         {/* Category Tabs */}
         <div
-          className="flex flex-wrap gap-1.5 font-mono text-[11px] md:text-xs"
+          className="flex flex-nowrap overflow-x-auto scrollbar-none sm:flex-wrap gap-1.5 pb-0.5 font-mono text-[11px] md:text-xs"
           role="group"
           aria-label="Filter projects by category"
         >
@@ -49,7 +50,7 @@ export function ProjectsPage() {
               onClick={() => setActiveCategory(cat)}
               aria-pressed={activeCategory === cat}
               className={cn(
-                'px-3 py-1.5 rounded-md transition-colors border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60',
+                'px-3 py-1.5 rounded-md transition-colors border cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-primary/60',
                 activeCategory === cat
                   ? 'bg-brand-accent-primary border-brand-accent-primary text-brand-accent-onAccent font-semibold shadow-sm'
                   : 'bg-brand-bg-panelLight border-brand-border-dark text-slate-400 hover:text-white hover:border-brand-border-light'
@@ -95,36 +96,31 @@ export function ProjectsPage() {
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {filteredProjects.map((project) => (
+          {filteredProjects.map((project) => {
+            const statusMeta = getProjectStatusMeta(project.status);
+
+            return (
             <Card
               key={project.id}
               hoverGlow={true}
               glowColor={project.featured ? 'secondary' : 'primary'}
               className="flex flex-col p-3.5 sm:p-5"
             >
-              {/* Featured Badge Decoration */}
-              {project.featured && (
-                <div className="absolute right-0 top-0 bg-brand-accent-secondary/10 text-brand-accent-secondary font-mono text-[10px] font-semibold px-2.5 py-0.5 border-l border-b border-brand-border-dark rounded-bl-md select-none uppercase tracking-wider">
-                  Featured
+              {/* Category / Meta & Featured Pill */}
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-slate-400 select-none mb-2">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span>{project.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className={cn('font-semibold uppercase tracking-wider', statusMeta.textClass)}>
+                    {project.status}
+                  </span>
                 </div>
-              )}
 
-              {/* Category / Meta */}
-              <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-500 select-none mb-2">
-                <span>{project.category}</span>
-                <span aria-hidden="true">·</span>
-                <span
-                  className={cn(
-                    'font-semibold uppercase tracking-wider',
-                    project.status === 'Completed'
-                      ? 'text-brand-accent-primary'
-                      : project.status === 'Building'
-                        ? 'text-brand-accent-orange'
-                        : 'text-slate-400'
-                  )}
-                >
-                  {project.status}
-                </span>
+                {project.featured && (
+                  <Badge variant="secondary" size="sm" className="text-[10px] uppercase tracking-wider shrink-0">
+                    Featured
+                  </Badge>
+                )}
               </div>
 
               {/* Title & Info */}
@@ -150,7 +146,7 @@ export function ProjectsPage() {
                   </Badge>
                 ))}
                 {project.technologies.length > 4 && (
-                  <span className="font-mono text-[11px] text-slate-500 px-1 py-0.5 leading-none">
+                  <span className="font-mono text-[11px] text-slate-400 px-1 py-0.5 leading-none">
                     +{project.technologies.length - 4} more
                   </span>
                 )}
@@ -195,7 +191,8 @@ export function ProjectsPage() {
                 </div>
               </div>
             </Card>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

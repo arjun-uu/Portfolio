@@ -3,6 +3,7 @@ import { useProjectDetails } from './hooks/useProjectDetails';
 import { useDragScroll } from '../../hooks/useDragScroll';
 import { ProjectHeroHeader } from './components/ProjectHeroHeader';
 import { ProjectControlPanel } from './components/ProjectControlPanel';
+import { ProjectActionLinks } from './components/ProjectActionLinks';
 import { ReadmeHighlight } from './components/ReadmeHighlight';
 import { JsonHighlight } from './components/JsonHighlight';
 import { YamlHighlight } from './components/YamlHighlight';
@@ -56,10 +57,15 @@ export function ProjectDetailsPage() {
       {/* Hero Header Area */}
       <ProjectHeroHeader project={project} />
 
+      {/* Mobile Quick Action Links (rendered above documentation tabs on < lg) */}
+      <div className="lg:hidden">
+        <ProjectActionLinks project={project} layout="row" />
+      </div>
+
       {/* Main Grid: IDE Editor Layout (Left) + Stats/Actions (Right) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         {/* Left Column: Interactive IDE Editor Workspace */}
-        <div className="lg:col-span-2 flex flex-col border border-brand-border-dark bg-brand-bg-panel rounded-lg overflow-hidden relative min-h-[460px] shadow-sm">
+        <div className="lg:col-span-2 flex flex-col border border-brand-border-dark bg-brand-bg-panel rounded-lg overflow-hidden relative min-h-[280px] lg:min-h-[460px] shadow-sm">
           {/* Code Editor Style Tab Selector */}
           <div
             ref={scrollRef}
@@ -94,13 +100,8 @@ export function ProjectDetailsPage() {
             })}
           </div>
 
-          {/* Sub-header Bar */}
-          <div className="bg-brand-bg-panel px-3 sm:px-4 py-1.5 border-b border-brand-border-dark font-mono text-[11px] text-slate-500 select-none">
-            <span>{project.name} · {tabs.find((t) => t.id === activeTab)?.name}</span>
-          </div>
-
           {/* Editor Body */}
-          <div className="flex-1 p-3.5 sm:p-5 md:p-6 overflow-y-auto max-h-[520px]" role="tabpanel">
+          <div className="flex-1 p-3.5 sm:p-5 md:p-6 overflow-x-auto" role="tabpanel">
             {activeTab === 'readme' && <ReadmeHighlight project={project} />}
             {activeTab === 'problem' && <JsonHighlight project={project} />}
             {activeTab === 'architecture' && <YamlHighlight project={project} />}

@@ -18,7 +18,6 @@
     --color-accent-purple: #6d28d9;
     --color-accent-orange: #c2410c;
     --color-on-accent: #ffffff;
-    --color-on-accent: #ffffff;
 
     --color-slate-50: #0f172a;
     --color-slate-100: #1e293b;
@@ -117,7 +116,19 @@
   }
 
   html {
-    font-size: 20px;
+    font-size: 16px;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 20px;
+    }
   }
 
   body {

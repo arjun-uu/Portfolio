@@ -21,7 +21,7 @@ export function EducationPage() {
       />
 
       {/* Academic Timeline */}
-      <div className="relative border-l border-brand-border-dark ml-2.5 sm:ml-4 pl-6 sm:pl-8 flex flex-col gap-5 select-text">
+      <div className="relative sm:border-l sm:border-brand-border-dark sm:ml-4 sm:pl-8 flex flex-col gap-0 sm:gap-5 select-text">
         {educationData.map((edu, index) => {
           const level = EDUCATION_LEVEL_META[edu.type];
 
@@ -44,7 +44,7 @@ export function EducationPage() {
               }
               meta={
                 <span className="inline-flex items-center gap-1">
-                  <FiCalendar className="shrink-0 text-slate-500" aria-hidden="true" />
+                  <FiCalendar className="shrink-0 text-slate-400" aria-hidden="true" />
                   <span>{edu.duration}</span>
                 </span>
               }

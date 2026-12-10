@@ -60,7 +60,7 @@ export function EditorMockup() {
               <span className="text-slate-300">stack</span>
               <span className="text-slate-500">:</span>
               <span className="text-slate-500">[</span>
-              <span className="text-brand-accent-primary font-medium">&quot;.NET 8&quot;</span>
+              <span className="text-brand-accent-primary font-medium">&quot;.NET 10&quot;</span>
               <span className="text-slate-500">,</span>
               <span className="text-brand-accent-secondary font-medium">&quot;C#&quot;</span>
               <span className="text-slate-500">,</span>

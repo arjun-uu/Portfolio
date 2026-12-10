@@ -2,32 +2,21 @@ import { Project } from '../../../types/project';
 import { Card } from '../../../components/common/Card';
 import { Badge } from '../../../components/common/Badge';
 import { cn } from '../../../utils/cn';
+import { getProjectStatusMeta } from '../../../utils/projectStatus';
 
 interface ProjectHeroHeaderProps {
   project: Project;
 }
 
 export function ProjectHeroHeader({ project }: ProjectHeroHeaderProps) {
-  const statusColorClass =
-    project.status === 'Completed'
-      ? 'text-brand-accent-primary'
-      : project.status === 'Building'
-        ? 'text-brand-accent-purple'
-        : 'text-brand-accent-orange';
-
-  const progressBarClass =
-    project.status === 'Completed'
-      ? 'bg-brand-accent-primary'
-      : project.status === 'Building'
-        ? 'bg-brand-accent-purple'
-        : 'bg-brand-accent-orange';
+  const { textClass: statusColorClass, barClass: progressBarClass } = getProjectStatusMeta(project.status);
 
   return (
     <Card hoverGlow={false} className="p-3.5 sm:p-5 md:p-6 flex flex-col gap-3.5 sm:gap-4 relative overflow-hidden">
       {/* Decorative corner grid */}
       <div className="absolute top-0 right-0 w-24 h-24 subtle-grid opacity-20 pointer-events-none" />
 
-      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-500 select-none uppercase tracking-wider">
+      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-400 select-none uppercase tracking-wider">
         <Badge
           variant={
             project.category === 'AI'

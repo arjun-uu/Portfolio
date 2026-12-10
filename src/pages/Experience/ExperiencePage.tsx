@@ -15,7 +15,7 @@ export function ExperiencePage() {
       />
 
       {/* Career Timeline */}
-      <div className="relative border-l border-brand-border-dark ml-2.5 sm:ml-4 pl-6 sm:pl-8 flex flex-col gap-5 select-text">
+      <div className="relative sm:border-l sm:border-brand-border-dark sm:ml-4 sm:pl-8 flex flex-col gap-0 sm:gap-5 select-text">
         {experienceData.map((exp) => {
           const isCurrent = exp.duration.toLowerCase().includes('present');
 
@@ -54,7 +54,7 @@ export function ExperiencePage() {
               }
               meta={
                 <span className="inline-flex items-center gap-1">
-                  <FiMapPin className="shrink-0 text-slate-500" aria-hidden="true" />
+                  <FiMapPin className="shrink-0 text-slate-400" aria-hidden="true" />
                   <span>{exp.location}</span>
                 </span>
               }

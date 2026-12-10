@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { FiX } from 'react-icons/fi';
 import { siteConfig } from '../../constants/site';
+import { useCurrentTime } from '../../hooks/useCurrentTime';
 import { SidebarContent } from './SidebarContent';
 
 interface MobileSidebarProps {
@@ -9,6 +10,8 @@ interface MobileSidebarProps {
 }
 
 export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
+  const { time, utcOffset } = useCurrentTime();
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -62,6 +65,17 @@ export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         </div>
 
         <SidebarContent onItemClick={onClose} />
+
+        {/* Mobile Drawer Footer: Location & Live Clock */}
+        <div className="mt-auto pt-3 border-t border-brand-border-dark flex items-center justify-between gap-2 font-mono text-[11px] text-slate-400 select-none">
+          <span className="truncate">{siteConfig.location}</span>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="text-brand-accent-primary font-semibold tabular-nums">{time}</span>
+            <span className="bg-brand-bg-dark border border-brand-border-dark px-1.5 py-0.5 rounded text-[10px] leading-none">
+              UTC {utcOffset}
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   );

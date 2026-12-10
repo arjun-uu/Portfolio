@@ -67,9 +67,12 @@ export function TechBackground() {
 
     // Calculate dynamic particle count based on screen size
     let particles: Particle[] = [];
+    const isSmallScreen = () => width < 640;
     const initParticles = () => {
       const area = width * height;
-      const count = Math.min(Math.max(Math.floor(area / 20000), 28), 70);
+      const count = isSmallScreen()
+        ? Math.min(Math.max(Math.floor(area / 28000), 12), 18)
+        : Math.min(Math.max(Math.floor(area / 20000), 28), 70);
       particles = [];
 
       for (let i = 0; i < count; i++) {
@@ -223,24 +226,26 @@ export function TechBackground() {
           }
         }
 
-        // Connect nearby particles with subtle cyber filament lines
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const distSq = dx * dx + dy * dy;
+        // Connect nearby particles with subtle cyber filament lines (skipped on small screens to save battery)
+        if (!isSmallScreen()) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const distSq = dx * dx + dy * dy;
 
-          if (distSq < connectionDistSq) {
-            const dist = Math.sqrt(distSq);
-            const alpha = (1 - dist / connectionDist) * (isDark ? 0.18 : 0.12);
-            ctx.strokeStyle = isDark
-              ? `rgba(148, 163, 184, ${alpha})`
-              : `rgba(100, 116, 139, ${alpha})`;
-            ctx.lineWidth = 0.65;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
+            if (distSq < connectionDistSq) {
+              const dist = Math.sqrt(distSq);
+              const alpha = (1 - dist / connectionDist) * (isDark ? 0.18 : 0.12);
+              ctx.strokeStyle = isDark
+                ? `rgba(148, 163, 184, ${alpha})`
+                : `rgba(100, 116, 139, ${alpha})`;
+              ctx.lineWidth = 0.65;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
           }
         }
 
